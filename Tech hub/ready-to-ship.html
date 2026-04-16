@@ -1,0 +1,3266 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ready to Ship | HubMart – Verified Global Sourcing</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="premium-common.css">
+    <script src="hubmart-shared.js"></script>
+
+
+
+    <style>
+        /* ══════════════════════════════════════════════════════
+
+           PREMIUM HERO — full-bleed background image
+
+        ══════════════════════════════════════════════════════ */
+
+
+
+        @keyframes meshShift {
+
+            0% {
+
+                background-position: 0% 50%;
+
+            }
+
+
+
+            50% {
+
+                background-position: 100% 50%;
+
+            }
+
+
+
+            100% {
+
+                background-position: 0% 50%;
+
+            }
+
+        }
+
+
+
+        @keyframes floatOrb1 {
+
+
+
+            0%,
+
+            100% {
+
+                transform: translate(0, 0) scale(1);
+
+            }
+
+
+
+            33% {
+
+                transform: translate(40px, -60px) scale(1.15);
+
+            }
+
+
+
+            66% {
+
+                transform: translate(-30px, 30px) scale(.9);
+
+            }
+
+        }
+
+
+
+        @keyframes floatOrb2 {
+
+
+
+            0%,
+
+            100% {
+
+                transform: translate(0, 0) scale(1);
+
+            }
+
+
+
+            40% {
+
+                transform: translate(-50px, 50px) scale(1.2);
+
+            }
+
+
+
+            70% {
+
+                transform: translate(30px, -40px) scale(.85);
+
+            }
+
+        }
+
+
+
+        @keyframes heroFadeUp {
+
+            from {
+
+                opacity: 0;
+
+                transform: translateY(28px);
+
+            }
+
+
+
+            to {
+
+                opacity: 1;
+
+                transform: translateY(0);
+
+            }
+
+        }
+
+
+
+        @keyframes shimmerBtn {
+
+            0% {
+
+                background-position: -200% center;
+
+            }
+
+
+
+            100% {
+
+                background-position: 200% center;
+
+            }
+
+        }
+
+
+
+        @keyframes pulseDot {
+
+
+
+            0%,
+
+            100% {
+
+                opacity: 1;
+
+                transform: scale(1);
+
+            }
+
+
+
+            50% {
+
+                opacity: .5;
+
+                transform: scale(1.6);
+
+            }
+
+        }
+
+
+
+        @keyframes borderGlow {
+
+
+
+            0%,
+
+            100% {
+
+                box-shadow: 0 0 0 0 rgba(96, 165, 250, .25);
+
+            }
+
+
+
+            50% {
+
+                box-shadow: 0 0 22px 6px rgba(96, 165, 250, .12);
+
+            }
+
+        }
+
+
+
+        @keyframes floatCard {
+
+
+
+            0%,
+
+            100% {
+
+                transform: translateY(0);
+
+            }
+
+
+
+            50% {
+
+                transform: translateY(-7px);
+
+            }
+
+        }
+
+
+
+        /* ── Hero wrapper ── */
+
+        .rts-hero {
+
+            position: relative;
+
+            min-height: 580px;
+
+            display: flex;
+
+            align-items: center;
+
+            color: #fff;
+
+            overflow: hidden;
+
+        }
+
+
+
+        /* Full-bleed background image
+
+           ─────────────────────────────────────────────────────────
+
+           REPLACE: swap  images/hero-bg.jpg  with your actual image
+
+           ───────────────────────────────────────────────────────── */
+
+        .rts-hero-bg {
+
+            position: absolute;
+
+            inset: 0;
+
+            background-image: url('https://dealectiblemommies.com/wp-content/uploads/2010/09/IMG_2502.jpg');
+
+            /* ← Loaded Premium Unsplash Warehouse Image */
+
+            background-size: cover;
+
+            background-position: center 40%;
+
+            background-repeat: no-repeat;
+
+            transform: scale(1.04);
+
+            /* slight scale for parallax room */
+
+            transition: transform 12s ease;
+
+        }
+
+
+
+        /* Layered dark gradient overlay — left heavier for text legibility */
+
+        .rts-hero-overlay {
+
+            position: absolute;
+
+            inset: 0;
+
+            background:
+
+                /* left panel: very dark for text */
+
+                linear-gradient(to right,
+
+                    rgba(4, 12, 36, .92) 0%,
+
+                    rgba(4, 12, 36, .78) 45%,
+
+                    rgba(4, 12, 36, .45) 70%,
+
+                    rgba(4, 12, 36, .15) 100%),
+
+                /* bottom vignette */
+
+                linear-gradient(to top,
+
+                    rgba(4, 12, 36, .7) 0%,
+
+                    transparent 50%);
+
+        }
+
+
+
+        /* Animated colour tint layer (subtle) */
+
+        .rts-hero-tint {
+
+            position: absolute;
+
+            inset: 0;
+
+            background: linear-gradient(-45deg, rgba(15, 44, 94, .55), rgba(14, 95, 212, .3), rgba(10, 77, 181, .4), rgba(7, 24, 64, .55));
+
+            background-size: 400% 400%;
+
+            animation: meshShift 14s ease infinite;
+
+            mix-blend-mode: multiply;
+
+        }
+
+
+
+        /* Floating glow orbs */
+
+        .hero-orb {
+
+            position: absolute;
+
+            border-radius: 50%;
+
+            pointer-events: none;
+
+            filter: blur(70px);
+
+            opacity: .25;
+
+        }
+
+
+
+        .hero-orb-1 {
+
+            width: 500px;
+
+            height: 500px;
+
+            background: radial-gradient(circle, #3b82f6, transparent 70%);
+
+            top: -150px;
+
+            left: -100px;
+
+            animation: floatOrb1 16s ease-in-out infinite;
+
+        }
+
+
+
+        .hero-orb-2 {
+
+            width: 420px;
+
+            height: 420px;
+
+            background: radial-gradient(circle, #6366f1, transparent 70%);
+
+            bottom: -120px;
+
+            right: -80px;
+
+            animation: floatOrb2 20s ease-in-out infinite;
+
+        }
+
+
+
+        /* Dot-grid texture */
+
+        .hero-dots {
+
+            position: absolute;
+
+            inset: 0;
+
+            background-image: radial-gradient(rgba(255, 255, 255, .07) 1px, transparent 1px);
+
+            background-size: 28px 28px;
+
+            pointer-events: none;
+
+        }
+
+
+
+        /* ── Inner layout ── */
+
+        .hero-inner {
+
+            position: relative;
+
+            z-index: 2;
+
+            display: grid;
+
+            grid-template-columns: 1fr 400px;
+
+            gap: 48px;
+
+            align-items: center;
+
+            width: 100%;
+
+            padding: 90px 0 80px;
+
+        }
+
+
+
+        @media (max-width: 960px) {
+
+            .hero-inner {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+
+            .hero-right {
+
+                display: none;
+
+            }
+
+
+
+            .rts-hero {
+
+                min-height: 480px;
+
+            }
+
+        }
+
+
+
+        /* ── Left: headline content ── */
+
+        .hero-eyebrow {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            background: rgba(255, 255, 255, .12);
+
+            border: 1px solid rgba(255, 255, 255, .22);
+
+            border-radius: 999px;
+
+            padding: 5px 16px;
+
+            font-size: .78rem;
+
+            font-weight: 700;
+
+            letter-spacing: .08em;
+
+            text-transform: uppercase;
+
+            margin-bottom: 22px;
+
+            -webkit-backdrop-filter: blur(10px);
+
+            backdrop-filter: blur(10px);
+
+            animation: heroFadeUp .6s ease both;
+
+        }
+
+
+
+        .eyebrow-dot {
+
+            width: 7px;
+
+            height: 7px;
+
+            border-radius: 50%;
+
+            background: #34d399;
+
+            animation: pulseDot 1.4s ease-in-out infinite;
+
+        }
+
+
+
+        .hero-left h1 {
+
+            font-family: 'Outfit', sans-serif;
+
+            font-size: clamp(2.2rem, 4.5vw, 3.7rem);
+
+            font-weight: 800;
+
+            line-height: 1.1;
+
+            margin-bottom: 18px;
+
+            text-shadow: 0 2px 20px rgba(0, 0, 0, .5);
+
+            animation: heroFadeUp .7s ease .1s both;
+
+        }
+
+
+
+        .hero-accent {
+
+            background: linear-gradient(90deg, #60a5fa, #a78bfa, #34d399);
+
+            -webkit-background-clip: text;
+
+            -webkit-text-fill-color: transparent;
+
+            background-clip: text;
+
+        }
+
+
+
+        .hero-left p {
+
+            font-size: 1.05rem;
+
+            line-height: 1.75;
+
+            opacity: .88;
+
+            max-width: 500px;
+
+            margin-bottom: 32px;
+
+            text-shadow: 0 1px 8px rgba(0, 0, 0, .4);
+
+            animation: heroFadeUp .7s ease .2s both;
+
+        }
+
+
+
+        /* ── CTA row ── */
+
+        .hero-cta-row {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 14px;
+
+            flex-wrap: wrap;
+
+            animation: heroFadeUp .7s ease .3s both;
+
+        }
+
+
+
+        .btn-primary-hero {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            padding: 14px 30px;
+
+            border-radius: 12px;
+
+            font-size: .95rem;
+
+            font-weight: 700;
+
+            color: #fff;
+
+            border: none;
+
+            background: linear-gradient(90deg, #2563eb, #4f46e5, #7c3aed, #2563eb);
+
+            background-size: 300% 100%;
+
+            animation: shimmerBtn 3s linear infinite, heroFadeUp .7s ease .3s both;
+
+            box-shadow: 0 8px 30px rgba(79, 70, 229, .5);
+
+            transition: transform .2s, box-shadow .2s;
+
+            text-decoration: none;
+
+            cursor: pointer;
+
+        }
+
+
+
+        .btn-primary-hero:hover {
+
+            transform: translateY(-2px);
+
+            box-shadow: 0 14px 40px rgba(79, 70, 229, .6);
+
+        }
+
+
+
+        .btn-ghost-hero {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            padding: 13px 26px;
+
+            border-radius: 12px;
+
+            font-size: .95rem;
+
+            font-weight: 600;
+
+            color: #fff;
+
+            border: 1.5px solid rgba(255, 255, 255, .4);
+
+            background: rgba(255, 255, 255, .1);
+
+            -webkit-backdrop-filter: blur(8px);
+
+            backdrop-filter: blur(8px);
+
+            text-decoration: none;
+
+            cursor: pointer;
+
+            transition: background .2s, border-color .2s, transform .2s;
+
+        }
+
+
+
+        .btn-ghost-hero:hover {
+
+            background: rgba(255, 255, 255, .2);
+
+            border-color: rgba(255, 255, 255, .65);
+
+            transform: translateY(-2px);
+
+        }
+
+
+
+        /* Home button */
+
+        .btn-home-hero {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 7px;
+
+            padding: 12px 22px;
+
+            border-radius: 12px;
+
+            font-size: .9rem;
+
+            font-weight: 600;
+
+            color: rgba(255, 255, 255, .85);
+
+            border: 1.5px solid rgba(255, 255, 255, .22);
+
+            background: rgba(255, 255, 255, .06);
+
+            -webkit-backdrop-filter: blur(8px);
+
+            backdrop-filter: blur(8px);
+
+            text-decoration: none;
+
+            cursor: pointer;
+
+            transition: background .2s, border-color .2s, color .2s, transform .2s;
+
+        }
+
+
+
+        .btn-home-hero svg {
+
+            width: 16px;
+
+            height: 16px;
+
+        }
+
+
+
+        .btn-home-hero:hover {
+
+            background: rgba(255, 255, 255, .16);
+
+            border-color: rgba(255, 255, 255, .5);
+
+            color: #fff;
+
+            transform: translateY(-2px);
+
+        }
+
+
+
+        /* ── Feature badge pills ── */
+
+        .hero-badges {
+
+            display: flex;
+
+            gap: 10px;
+
+            flex-wrap: wrap;
+
+            margin-top: 34px;
+
+            animation: heroFadeUp .7s ease .4s both;
+
+        }
+
+
+
+        .h-badge {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 6px;
+
+            background: rgba(255, 255, 255, .1);
+
+            border: 1px solid rgba(255, 255, 255, .2);
+
+            border-radius: 10px;
+
+            padding: 8px 13px;
+
+            font-size: .8rem;
+
+            font-weight: 600;
+
+            -webkit-backdrop-filter: blur(8px);
+
+            backdrop-filter: blur(8px);
+
+            transition: background .2s, transform .2s;
+
+        }
+
+
+
+        .h-badge:hover {
+
+            background: rgba(255, 255, 255, .2);
+
+            transform: translateY(-2px);
+
+        }
+
+
+
+        .h-badge svg {
+
+            width: 14px;
+
+            height: 14px;
+
+            color: #60a5fa;
+
+        }
+
+
+
+        /* ── Right: glassmorphism dispatch card ── */
+
+        .hero-right {
+
+            animation: heroFadeUp .8s ease .25s both;
+
+        }
+
+
+
+        .dispatch-card {
+
+            background: rgba(4, 12, 36, .55);
+
+            border: 1px solid rgba(255, 255, 255, .18);
+
+            border-radius: 24px;
+
+            padding: 30px 26px;
+
+            -webkit-backdrop-filter: blur(20px);
+
+            backdrop-filter: blur(20px);
+
+            animation: borderGlow 4s ease-in-out infinite, floatCard 7s ease-in-out infinite;
+
+        }
+
+
+
+        .dispatch-card-title {
+
+            font-size: .72rem;
+
+            font-weight: 700;
+
+            letter-spacing: .1em;
+
+            text-transform: uppercase;
+
+            opacity: .65;
+
+            margin-bottom: 5px;
+
+        }
+
+
+
+        .countdown-label {
+
+            font-size: .8rem;
+
+            opacity: .7;
+
+            margin-bottom: 16px;
+
+        }
+
+
+
+        .countdown-row {
+
+            display: flex;
+
+            gap: 10px;
+
+            margin-bottom: 26px;
+
+        }
+
+
+
+        .cd-block {
+
+            flex: 1;
+
+            background: rgba(255, 255, 255, .1);
+
+            border: 1px solid rgba(255, 255, 255, .14);
+
+            border-radius: 12px;
+
+            padding: 14px 6px;
+
+            text-align: center;
+
+        }
+
+
+
+        .cd-num {
+
+            display: block;
+
+            font-family: 'Outfit', sans-serif;
+
+            font-size: 2rem;
+
+            font-weight: 800;
+
+            line-height: 1;
+
+            color: #60a5fa;
+
+        }
+
+
+
+        .cd-unit {
+
+            display: block;
+
+            font-size: .63rem;
+
+            text-transform: uppercase;
+
+            letter-spacing: .08em;
+
+            opacity: .6;
+
+            margin-top: 4px;
+
+        }
+
+
+
+        .dispatch-features {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 12px;
+
+        }
+
+
+
+        .df-item {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            background: rgba(255, 255, 255, .07);
+
+            border-radius: 12px;
+
+            padding: 11px 14px;
+
+            font-size: .84rem;
+
+            font-weight: 500;
+
+            transition: background .2s;
+
+        }
+
+
+
+        .df-item:hover {
+
+            background: rgba(255, 255, 255, .14);
+
+        }
+
+
+
+        .df-icon {
+
+            width: 34px;
+
+            height: 34px;
+
+            border-radius: 9px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            flex-shrink: 0;
+
+        }
+
+
+
+        .df-icon svg {
+
+            width: 17px;
+
+            height: 17px;
+
+        }
+
+
+
+        .df-icon.blue {
+
+            background: rgba(59, 130, 246, .25);
+
+            color: #93c5fd;
+
+        }
+
+
+
+        .df-icon.green {
+
+            background: rgba(52, 211, 153, .25);
+
+            color: #6ee7b7;
+
+        }
+
+
+
+        .df-icon.purple {
+
+            background: rgba(167, 139, 250, .25);
+
+            color: #c4b5fd;
+
+        }
+
+
+
+        .df-icon.amber {
+
+            background: rgba(251, 191, 36, .25);
+
+            color: #fde68a;
+
+        }
+
+
+
+        .df-text strong {
+
+            display: block;
+
+            font-weight: 700;
+
+            font-size: .86rem;
+
+        }
+
+
+
+        .df-text small {
+
+            opacity: .65;
+
+            font-size: .73rem;
+
+        }
+
+
+
+        /* ══════════════════════════════════════════════════════
+
+           STATS STRIP
+
+        ══════════════════════════════════════════════════════ */
+
+        .rts-stats {
+
+            background: #0b1f4a;
+
+            padding: 28px 0;
+
+            color: #fff;
+
+            border-top: 1px solid rgba(255, 255, 255, .08);
+
+        }
+
+
+
+        .stats-inner {
+
+            display: grid;
+
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+
+            gap: 18px;
+
+            text-align: center;
+
+        }
+
+
+
+        .stat-box strong {
+
+            display: block;
+
+            font-family: 'Outfit', sans-serif;
+
+            font-size: 2rem;
+
+            font-weight: 800;
+
+            color: #60a5fa;
+
+        }
+
+
+
+        .stat-box span {
+
+            font-size: .84rem;
+
+            opacity: .75;
+
+        }
+
+
+
+        /* ══════════════════════════════════════════════════════
+
+           FILTER BAR
+
+        ══════════════════════════════════════════════════════ */
+
+        .filter-bar {
+
+            background: #fff;
+
+            border-bottom: 1px solid #e5e7eb;
+
+            padding: 14px 0;
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 90;
+
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
+
+        }
+
+
+
+        .filter-inner {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            flex-wrap: wrap;
+
+        }
+
+
+
+        .filter-label {
+
+            font-weight: 600;
+
+            font-size: .875rem;
+
+            color: #374151;
+
+            white-space: nowrap;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 5px;
+
+        }
+
+
+
+        .filter-label svg {
+
+            width: 14px;
+
+        }
+
+
+
+        .filter-chip {
+
+            padding: 6px 16px;
+
+            border-radius: 999px;
+
+            border: 1.5px solid #d1d5db;
+
+            background: #fff;
+
+            font-size: .82rem;
+
+            font-weight: 500;
+
+            cursor: pointer;
+
+            transition: all .2s;
+
+            color: #374151;
+
+        }
+
+
+
+        .filter-chip:hover {
+            border-color: #fb923c;
+            color: #fb923c;
+            transform: scale(1.05);
+        }
+
+        .filter-chip.active {
+            background: #fb923c;
+            color: #fff;
+            border-color: #fb923c;
+            box-shadow: 0 4px 12px rgba(251, 146, 60, 0.3);
+        }
+
+
+
+        /* ══════════════════════════════════════════════════════
+
+           PRODUCTS SECTION
+
+        ══════════════════════════════════════════════════════ */
+
+        .rts-section {
+
+            padding: 48px 0 64px;
+
+            background: #f7f8fc;
+
+        }
+
+
+
+        .rts-section .section-header {
+
+            margin-bottom: 32px;
+
+        }
+
+
+
+        .rts-section .section-title {
+
+            font-family: 'Outfit', sans-serif;
+
+            font-size: 1.75rem;
+
+            font-weight: 700;
+
+            color: #0f2c5e;
+
+        }
+
+
+
+        .rts-section .section-subtitle {
+
+            color: #6b7280;
+
+            margin-top: 4px;
+
+        }
+
+
+
+        /* Ship-fast badge on product cards */
+
+        .ship-badge {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 4px;
+
+            background: #dcfce7;
+
+            color: #15803d;
+
+            font-size: .72rem;
+
+            font-weight: 700;
+
+            padding: 3px 9px;
+
+            border-radius: 999px;
+
+            margin-top: 6px;
+
+        }
+
+
+
+        .ship-badge svg {
+
+            width: 11px;
+
+            height: 11px;
+
+        }
+
+
+
+        /* ══════════════════════════════════════════════════════
+
+           HOW IT WORKS SECTION
+
+        ══════════════════════════════════════════════════════ */
+
+        .how-it-works-section {
+
+            background: #fff;
+
+            padding: 80px 0;
+
+            border-bottom: 1px solid #e5e7eb;
+
+        }
+
+
+
+        .steps-container {
+
+            display: grid;
+
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+
+            gap: 30px;
+
+            margin-top: 50px;
+
+        }
+
+
+
+        .step-card {
+
+            background: #fdfdfd;
+
+            border: 1px solid #f3f4f6;
+
+            border-radius: 20px;
+
+            padding: 40px 30px;
+
+            text-align: center;
+
+            transition: all 0.3s ease;
+
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+
+            position: relative;
+
+        }
+
+
+
+        .step-card:hover {
+
+            transform: translateY(-8px);
+
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+
+            border-color: #bfdbfe;
+
+        }
+
+
+
+        .step-icon {
+
+            width: 72px;
+
+            height: 72px;
+
+            background: #eff6ff;
+
+            color: #3b82f6;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            margin: 0 auto 24px;
+
+            transition: all 0.3s ease;
+
+        }
+
+
+
+        .step-card:hover .step-icon {
+
+            background: #3b82f6;
+
+            color: #fff;
+
+            transform: scale(1.1);
+
+        }
+
+
+
+        .step-icon svg {
+
+            width: 32px;
+
+            height: 32px;
+
+        }
+
+
+
+        .step-card h3 {
+
+            font-family: 'Outfit', sans-serif;
+
+            font-size: 1.3rem;
+
+            color: #0f2c5e;
+
+            margin-bottom: 14px;
+
+            font-weight: 700;
+
+        }
+
+
+
+        .step-card p {
+
+            color: #6b7280;
+
+            font-size: 0.95rem;
+
+            line-height: 1.6;
+
+            margin: 0;
+
+        }
+
+
+
+        /* Connecting lines for desktop */
+
+        @media (min-width: 1024px) {
+
+            .steps-container {
+
+                position: relative;
+
+            }
+
+
+
+            .step-card:not(:last-child)::after {
+
+                content: '';
+
+                position: absolute;
+
+                top: 76px;
+
+                right: -25px;
+
+                width: 20px;
+
+                height: 2px;
+
+                background-image: linear-gradient(to right, #ccc 50%, transparent 50%);
+
+                background-size: 8px 2px;
+
+                background-repeat: repeat-x;
+
+            }
+
+        }
+    </style>
+
+</head>
+
+
+
+<body>
+
+
+
+    <!-- ── Top Info Bar ──────────────────────────────────── -->
+
+    <div class="top-bar">
+
+        <div class="container top-bar-inner">
+
+            <div class="top-bar-left" style="display: flex; align-items: center; gap: 20px;">
+
+                <span>The world's leading B2B e-commerce marketplace.</span>
+
+                <div class="ship-to-container" id="countrySelectorContainer">
+
+                    <div class="ship-to" id="countrySelector" onclick="toggleCountryDropdown(event)">
+
+                        <img id="currentFlag" src="https://flagcdn.com/w20/us.png" alt="US Flag" class="flag-icon">
+
+                        <span>Ship to: <strong id="currentCountry">United States / USD</strong></span>
+
+                        <i data-lucide="chevron-down" class="icon-w14"></i>
+
+                    </div>
+
+                    <div class="country-dropdown" id="countryDropdown">
+
+                        <div class="dropdown-header">Select Region & Currency</div>
+
+                        <div class="dropdown-list">
+
+                            <div class="dropdown-item" onclick="selectCountry('us', 'United States / USD')">
+
+                                <img src="https://flagcdn.com/w20/us.png" alt="US" class="flag-icon"> United States
+                                (USD)
+
+                            </div>
+
+                            <div class="dropdown-item" onclick="selectCountry('gb', 'United Kingdom / GBP')">
+
+                                <img src="https://flagcdn.com/w20/gb.png" alt="UK" class="flag-icon"> United Kingdom
+                                (GBP)
+
+                            </div>
+
+                            <div class="dropdown-item" onclick="selectCountry('eu', 'European Union / EUR')">
+
+                                <img src="https://flagcdn.com/w20/eu.png" alt="EU" class="flag-icon"> European Union
+                                (EUR)
+
+                            </div>
+
+                            <div class="dropdown-item" onclick="selectCountry('ca', 'Canada / CAD')">
+
+                                <img src="https://flagcdn.com/w20/ca.png" alt="Canada" class="flag-icon"> Canada (CAD)
+
+                            </div>
+
+                            <div class="dropdown-item" onclick="selectCountry('au', 'Australia / AUD')">
+
+                                <img src="https://flagcdn.com/w20/au.png" alt="Australia" class="flag-icon"> Australia
+                                (AUD)
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="top-links">
+                <a href="#" onclick="openHelp()">Help Center</a>
+                <a href="#" onclick="openAuth('login')">Log In</a>
+                <a href="#" onclick="openAuth('signup')">Sign Up</a>
+                <a href="#" onclick="openOrders()">My Orders</a>
+                <a href="#" onclick="openMessages()">Messages</a>
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ── Main Header ──────────────────────────────────── -->
+
+    <header class="main-header">
+
+        <div class="container header-inner">
+
+            <a href="Index.html" class="logo">Hub<span>Mart</span></a>
+
+            <div class="search-section">
+
+                <input type="text" class="search-input" id="searchInput" placeholder="What are you looking for today?">
+
+                <button class="search-btn" id="searchBtn">
+
+                    <i data-lucide="search" class="icon-w20"></i>
+
+                    Search
+
+                </button>
+
+                <div class="search-results-dropdown" id="searchResults"></div>
+
+            </div>
+
+            <div class="header-tools">
+                <a href="#" class="tool-item" onclick="openAuth()">
+                    <i data-lucide="user"></i><span>Sign In</span>
+                </a>
+                <a href="#" class="tool-item" onclick="openMessages()">
+                    <i data-lucide="mail"></i><span>Messages</span>
+                </a>
+                <a href="#" class="tool-item" onclick="openCart()">
+                    <i data-lucide="shopping-cart"></i><span>Cart</span>
+                    <span class="cart-counter-badge" id="cartCounter">0</span>
+                </a>
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- ── Secondary Navigation ─────────────────────────── -->
+
+    <nav class="nav-bottom">
+
+        <div class="container nav-bottom-inner">
+
+            <div class="all-cats">
+
+                <i data-lucide="menu" class="icon-w18"></i>
+
+                All Categories
+
+            </div>
+
+            <ul class="nav-list">
+                <li><a href="Index.html">Home</a></li>
+                <li><a href="ready-to-ship.html" class="active">Ready to Ship</a></li>
+                <li><a href="Todays deals.html">Today's Deals</a></li>
+                <li><a href="New arrival.html">New Arrivals</a></li>
+                <li><a href="Customer experience.html">Customer Service</a></li>
+                <li><a href="gift-cards.html">Gift Cards</a></li>
+            </ul>
+
+        </div>
+
+    </nav>
+
+
+
+
+    <!-- ══════════════════════════════════════════════════════
+
+         PREMIUM HERO — full-bleed background image
+
+    ══════════════════════════════════════════════════════ -->
+
+    <section class="rts-hero">
+
+        <!-- Background image -->
+
+        <div class="rts-hero-bg" id="heroBg"></div>
+
+        <!-- Overlay layers -->
+
+        <div class="rts-hero-overlay"></div>
+
+        <div class="rts-hero-tint"></div>
+
+        <!-- Glow orbs -->
+
+        <div class="hero-orb hero-orb-1"></div>
+
+        <div class="hero-orb hero-orb-2"></div>
+
+        <!-- Dot texture -->
+
+        <div class="hero-dots"></div>
+
+
+
+        <div class="container">
+
+            <div class="hero-inner">
+
+
+
+                <!-- ─── LEFT: copy ──────────────────────────── -->
+
+                <div class="hero-left">
+
+                    <div class="hero-eyebrow">
+
+                        <span class="eyebrow-dot"></span>
+
+                        Live Inventory · Verified Suppliers
+
+                    </div>
+
+
+
+                    <h1>
+
+                        Ship It<br>
+
+                        <span class="hero-accent">Fast. Globally.</span><br>
+
+                        Without Compromise.
+
+                    </h1>
+
+
+
+                    <p>
+
+                        Browse stock-confirmed products ready for immediate dispatch.
+
+                        Every item verified, every supplier certified —
+
+                        delivered to your door in 24–72 hours.
+
+                    </p>
+
+
+
+                    <div class="hero-cta-row">
+
+                        <a href="#rtsGrid" class="btn-primary-hero">
+
+                            <i data-lucide="package-check"></i>
+
+                            Shop Now
+
+                        </a>
+
+                        <a href="#" class="btn-ghost-hero">
+
+                            <i data-lucide="play-circle"></i>
+
+                            How It Works
+
+                        </a>
+
+                        <a href="Index.html" class="btn-home-hero">
+
+                            <i data-lucide="home"></i>
+
+                            Back to Home
+
+                        </a>
+
+                    </div>
+
+
+
+                    <div class="hero-badges">
+
+                        <span class="h-badge"><i data-lucide="zap"></i> 24h Dispatch</span>
+
+                        <span class="h-badge"><i data-lucide="shield-check"></i> Buyer Protection</span>
+
+                        <span class="h-badge"><i data-lucide="globe-2"></i> 80+ Countries</span>
+
+                        <span class="h-badge"><i data-lucide="refresh-cw"></i> Free Returns</span>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ─── RIGHT: glassmorphism dispatch card ──── -->
+
+                <div class="hero-right">
+
+                    <div class="dispatch-card">
+
+                        <div class="dispatch-card-title">⚡ Today's Dispatch Cutoff</div>
+
+                        <div class="countdown-label">Order within this window for same-day ship-out</div>
+
+
+
+                        <div class="countdown-row">
+
+                            <div class="cd-block">
+
+                                <span class="cd-num" id="cd-h">00</span>
+
+                                <span class="cd-unit">Hours</span>
+
+                            </div>
+
+                            <div class="cd-block">
+
+                                <span class="cd-num" id="cd-m">00</span>
+
+                                <span class="cd-unit">Mins</span>
+
+                            </div>
+
+                            <div class="cd-block">
+
+                                <span class="cd-num" id="cd-s">00</span>
+
+                                <span class="cd-unit">Secs</span>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="dispatch-features">
+
+                            <div class="df-item">
+
+                                <div class="df-icon blue"><i data-lucide="package-check"></i></div>
+
+                                <div class="df-text">
+
+                                    <strong>Stock Confirmed</strong>
+
+                                    <small>Inventory synced in real-time</small>
+
+                                </div>
+
+                            </div>
+
+                            <div class="df-item">
+
+                                <div class="df-icon green"><i data-lucide="truck"></i></div>
+
+                                <div class="df-text">
+
+                                    <strong>Global Logistics</strong>
+
+                                    <small>DHL, FedEx &amp; local carriers</small>
+
+                                </div>
+
+                            </div>
+
+                            <div class="df-item">
+
+                                <div class="df-icon purple"><i data-lucide="shield-check"></i></div>
+
+                                <div class="df-text">
+
+                                    <strong>Buyer Protection</strong>
+
+                                    <small>Full refund if order fails</small>
+
+                                </div>
+
+                            </div>
+
+                            <div class="df-item">
+
+                                <div class="df-icon amber"><i data-lucide="star"></i></div>
+
+                                <div class="df-text">
+
+                                    <strong>4.9 / 5 Rating</strong>
+
+                                    <small>From 120,000+ verified buyers</small>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+            </div><!-- /hero-inner -->
+
+        </div><!-- /container -->
+
+    </section>
+
+
+
+    <!-- ── Stats Strip ───────────────────────────────────── -->
+
+    <div class="rts-stats">
+
+        <div class="container stats-inner">
+
+            <div class="stat-box"><strong>12K+</strong><span>Products In Stock</span></div>
+
+            <div class="stat-box"><strong>500+</strong><span>Verified Suppliers</span></div>
+
+            <div class="stat-box"><strong>72h</strong><span>Max Dispatch Time</span></div>
+
+            <div class="stat-box"><strong>98%</strong><span>On-Time Delivery</span></div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ── How It Works ──────────────────────────────────── -->
+
+    <section class="how-rts-works" id="how-it-works">
+
+        <div class="container">
+
+            <div class="works-header">
+
+                <h2 class="works-title">How Ready-to-Ship Works</h2>
+
+                <p class="works-subtitle">Get your products delivered faster with our streamlined process</p>
+
+            </div>
+
+
+
+            <div class="works-steps">
+
+                <div class="step-card">
+
+                    <div class="step-number">
+
+                        <span>1</span>
+
+                    </div>
+
+                    <div class="step-icon">
+
+                        <i data-lucide="search"></i>
+
+                    </div>
+
+                    <h3 class="step-title">Browse Products</h3>
+
+                    <p class="step-desc">Explore our curated selection of in-stock items from verified suppliers</p>
+
+                </div>
+
+
+
+                <div class="step-card">
+
+                    <div class="step-number">
+
+                        <span>2</span>
+
+                    </div>
+
+                    <div class="step-icon">
+
+                        <i data-lucide="shopping-cart"></i>
+
+                    </div>
+
+                    <h3 class="step-title">Place Order</h3>
+
+                    <p class="step-desc">Select your items and complete your secure checkout process</p>
+
+                </div>
+
+
+
+                <div class="step-card">
+
+                    <div class="step-number">
+
+                        <span>3</span>
+
+                    </div>
+
+                    <div class="step-icon">
+
+                        <i data-lucide="package"></i>
+
+                    </div>
+
+                    <h3 class="step-title">Quick Dispatch</h3>
+
+                    <p class="step-desc">Products shipped within 24-72 hours from our global warehouses</p>
+
+                </div>
+
+
+
+                <div class="step-card">
+
+                    <div class="step-number">
+
+                        <span>4</span>
+
+                    </div>
+
+                    <div class="step-icon">
+
+                        <i data-lucide="truck"></i>
+
+                    </div>
+
+                    <h3 class="step-title">Fast Delivery</h3>
+
+                    <p class="step-desc">Receive your order with expedited shipping and real-time tracking</p>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="works-features">
+
+                <div class="feature-item">
+
+                    <i data-lucide="clock"></i>
+
+                    <span>24-72 Hour Dispatch</span>
+
+                </div>
+
+                <div class="feature-item">
+
+                    <i data-lucide="shield-check"></i>
+
+                    <span>Verified Suppliers</span>
+
+                </div>
+
+                <div class="feature-item">
+
+                    <i data-lucide="globe"></i>
+
+                    <span>Global Shipping</span>
+
+                </div>
+
+                <div class="feature-item">
+
+                    <i data-lucide="refresh-cw"></i>
+
+                    <span>Easy Returns</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <style>
+        /* ══════════════════════════════════════════════════════
+
+           HOW READY-TO-SHIP WORKS SECTION
+
+        ══════════════════════════════════════════════════════ */
+
+        .how-rts-works {
+
+            padding: 80px 0;
+
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 50%, #e2e8f0 100%);
+
+            position: relative;
+
+            overflow: hidden;
+
+        }
+
+
+
+        .how-rts-works::before {
+
+            content: '';
+
+            position: absolute;
+
+            top: 0;
+
+            left: 0;
+
+            right: 0;
+
+            height: 1px;
+
+            background: linear-gradient(90deg, transparent, #cbd5e1, transparent);
+
+        }
+
+
+
+        .works-header {
+
+            text-align: center;
+
+            margin-bottom: 60px;
+
+        }
+
+
+
+        .works-title {
+
+            font-family: 'Outfit', sans-serif;
+
+            font-size: 2.5rem;
+
+            font-weight: 700;
+
+            color: #1e293b;
+
+            margin-bottom: 16px;
+
+            background: linear-gradient(135deg, #2563eb, #4f46e5, #7c3aed);
+
+            -webkit-background-clip: text;
+
+            -webkit-text-fill-color: transparent;
+
+            background-clip: text;
+
+        }
+
+
+
+        .works-subtitle {
+
+            font-size: 1.125rem;
+
+            color: #64748b;
+
+            max-width: 600px;
+
+            margin: 0 auto;
+
+        }
+
+
+
+        .works-steps {
+
+            display: grid;
+
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+
+            gap: 32px;
+
+            margin-bottom: 60px;
+
+        }
+
+
+
+        .step-card {
+
+            background: #ffffff;
+
+            border-radius: 20px;
+
+            padding: 32px;
+
+            text-align: center;
+
+            position: relative;
+
+            border: 1px solid #e2e8f0;
+
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+
+        }
+
+
+
+        .step-card:hover {
+
+            transform: translateY(-8px);
+
+            box-shadow: 0 20px 40px rgba(79, 70, 229, 0.15);
+
+            border-color: #a5b4fc;
+
+        }
+
+
+
+        .step-number {
+
+            position: absolute;
+
+            top: -12px;
+
+            left: 50%;
+
+            transform: translateX(-50%);
+
+            width: 40px;
+
+            height: 40px;
+
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            color: white;
+
+            font-weight: 700;
+
+            font-size: 1.125rem;
+
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+
+        }
+
+
+
+        .step-icon {
+
+            width: 64px;
+
+            height: 64px;
+
+            margin: 8px auto 20px;
+
+            background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+
+            border-radius: 16px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            color: #2563eb;
+
+            transition: all 0.3s ease;
+
+        }
+
+
+
+        .step-card:hover .step-icon {
+
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+
+            color: white;
+
+            transform: scale(1.1);
+
+        }
+
+
+
+        .step-icon i {
+
+            width: 28px;
+
+            height: 28px;
+
+        }
+
+
+
+        .step-title {
+
+            font-family: 'Outfit', sans-serif;
+
+            font-size: 1.375rem;
+
+            font-weight: 600;
+
+            color: #1e293b;
+
+            margin-bottom: 12px;
+
+        }
+
+
+
+        .step-desc {
+
+            color: #64748b;
+
+            line-height: 1.6;
+
+            font-size: 0.95rem;
+
+        }
+
+
+
+        .works-features {
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            gap: 48px;
+
+            flex-wrap: wrap;
+
+        }
+
+
+
+        .feature-item {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            padding: 16px 24px;
+
+            background: rgba(255, 255, 255, 0.8);
+
+            border-radius: 50px;
+
+            border: 1px solid #e2e8f0;
+
+            font-weight: 600;
+
+            color: #475569;
+
+            transition: all 0.3s ease;
+
+        }
+
+
+
+        .feature-item:hover {
+
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+
+            color: white;
+
+            transform: translateY(-2px);
+
+            box-shadow: 0 8px 25px rgba(79, 70, 229, 0.3);
+
+        }
+
+
+
+        .feature-item i {
+
+            width: 20px;
+
+            height: 20px;
+
+            color: #2563eb;
+
+        }
+
+
+
+        .feature-item:hover i {
+
+            color: white;
+
+        }
+
+
+
+        @media (max-width: 768px) {
+
+            .how-rts-works {
+
+                padding: 60px 0;
+
+            }
+
+
+
+            .works-title {
+
+                font-size: 2rem;
+
+            }
+
+
+
+            .works-steps {
+
+                grid-template-columns: 1fr;
+
+                gap: 24px;
+
+            }
+
+
+
+            .step-card {
+
+                padding: 24px;
+
+            }
+
+
+
+            .works-features {
+
+                gap: 16px;
+
+            }
+
+
+
+            .feature-item {
+
+                padding: 12px 20px;
+
+                font-size: 0.9rem;
+
+            }
+
+        }
+    </style>
+
+
+
+    <!-- ── Filter Bar ────────────────────────────────────── -->
+
+    <div class="filter-bar">
+
+        <div class="container filter-inner">
+
+            <span class="filter-label">
+
+                <i data-lucide="sliders-horizontal"></i> Filter:
+
+            </span>
+
+            <button class="filter-chip active" onclick="filterProducts('all', this)">All Items</button>
+            <button class="filter-chip" onclick="filterProducts('Electronics', this)">Electronics</button>
+            <button class="filter-chip" onclick="filterProducts('Machinery', this)">Machinery</button>
+            <button class="filter-chip" onclick="filterProducts('Furniture', this)">Furniture</button>
+            <button class="filter-chip" onclick="filterProducts('Security', this)">Security</button>
+            <button class="filter-chip" onclick="filterProducts('Home & Garden', this)">Home &amp; Garden</button>
+            <button class="filter-chip" onclick="filterProducts('Womens Fashion', this)">Women's Fashion</button>
+            <button class="filter-chip" onclick="filterProducts('Mens Fashion', this)">Men's Fashion</button>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ── Products Section ──────────────────────────────── -->
+
+    <section class="rts-section">
+
+        <div class="container">
+
+            <div class="section-header">
+
+                <h2 class="section-title" id="rtsGridTitle">All Ready-to-Ship Products</h2>
+
+                <p class="section-subtitle">In-stock items dispatched within 24–72 hours from verified suppliers.</p>
+
+            </div>
+
+            <div class="products-grid" id="rtsGrid"></div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ── Ladies' Dresses Section ──────────────────────────────── -->
+
+
+    <section class="rts-section" id="ladiesSection">
+
+        <div class="container">
+
+            <div class="section-header">
+
+                <h2 class="section-title">Ladies' Dresses</h2>
+
+                <p class="section-subtitle">Discover the latest trends in women's fashion and elegant dresses.</p>
+
+            </div>
+
+            <div class="products-grid" id="ladiesGrid"></div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ── Men's Dresses / Suits Section ──────────────────────────────── -->
+
+    <section class="rts-section" id="mensSection" style="background: #f8f9fa;">
+
+        <div class="container">
+
+            <div class="section-header">
+
+                <h2 class="section-title">Men's Suits & Dresses</h2>
+
+                <p class="section-subtitle">Premium quality men's fashion and formal wear.</p>
+
+            </div>
+
+            <div class="products-grid" id="mensGrid"></div>
+
+        </div>
+
+    </section>
+
+
+
+
+
+    <!-- ── Membership CTA Section ────────────────────────── -->
+
+    <section class="membership-cta-section">
+        <div class="container membership-cta-inner">
+            <h2 class="membership-cta-title">Unlock Premium Benefits with HubMart Elite</h2>
+            <p class="membership-cta-desc">Join thousands of businesses worldwide. Get 0% transaction fees, priority
+                shipping, and a dedicated account manager.</p>
+            <button onclick="openMembership()" class="membership-cta-btn">
+                Join Membership Now <i data-lucide="arrow-right" class="icon-w18"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- ── Value Props Strip ──────────────────────────────── -->
+    <section class="footer-top-strip">
+        <div class="container">
+            <div class="props-grid">
+                <div class="prop-item">
+                    <i data-lucide="verified" class="prop-icon"></i>
+                    <div class="prop-text">
+                        <h5>Verified Suppliers</h5>
+                        <p>100% background checked</p>
+                    </div>
+                </div>
+                <div class="prop-item">
+                    <i data-lucide="shield-check" class="prop-icon"></i>
+                    <div class="prop-text">
+                        <h5>Secure Procurement</h5>
+                        <p>Escrow payment protection</p>
+                    </div>
+                </div>
+                <div class="prop-item">
+                    <i data-lucide="globe" class="prop-icon"></i>
+                    <div class="prop-text">
+                        <h5>Global Logistics</h5>
+                        <p>Shipping to 190+ countries</p>
+                    </div>
+                </div>
+                <div class="prop-item">
+                    <i data-lucide="headset" class="prop-icon"></i>
+                    <div class="prop-text">
+                        <h5>24/7 Trade Support</h5>
+                        <p>Dedicated account managers</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── Mega Footer ──────────────────────────────── -->
+    <footer class="mega-footer">
+        <div class="container">
+            <!-- Footer Content Grid -->
+            <div class="footer-grid">
+                <div class="footer-col col-main">
+                    <a href="Index.html" class="logo"
+                        style="color: white; margin-bottom: 20px; display: block;">Hub<span>Mart</span></a>
+                    <p>The world's leading B2B e-commerce marketplace. Connecting millions of buyers and suppliers
+                        around the world with verified quality and unbeatable prices.</p>
+                    <div class="social-links">
+                        <a href="#" title="Facebook"><i data-lucide="facebook"></i></a>
+                        <a href="#" title="Twitter"><i data-lucide="twitter"></i></a>
+                        <a href="#" title="LinkedIn"><i data-lucide="linkedin"></i></a>
+                        <a href="#" title="Instagram"><i data-lucide="instagram"></i></a>
+                    </div>
+
+                </div>
+
+                <div class="footer-col">
+
+                    <h4>Customer Care</h4>
+
+                    <ul>
+
+                        <li><a href="#">Help Center</a></li>
+
+                        <li><a href="#">Track Order</a></li>
+
+                        <li><a href="#">Returns &amp; Refunds</a></li>
+
+                        <li><a href="#">Shipping Info</a></li>
+
+                        <li><a href="#">Contact Us</a></li>
+
+                    </ul>
+
+                </div>
+
+                <div class="footer-col">
+
+                    <h4>About HubMart</h4>
+
+                    <ul>
+
+                        <li><a href="#">Our Story</a></li>
+
+                        <li><a href="#">Careers</a></li>
+
+                        <li><a href="#">Privacy Policy</a></li>
+
+                        <li><a href="#">Terms of Service</a></li>
+
+                    </ul>
+
+                </div>
+
+                <div class="footer-col">
+
+                    <h4>Shop With Us</h4>
+
+                    <ul>
+
+                        <li><a href="New arrival.html" style="color: #64748b; text-decoration: none; font-size: 0.9rem;">New Arrivals</a></li>
+
+                        <li><a href="#">Best Sellers</a></li>
+
+                        <li><a href="#">Deal of the Day</a></li>
+
+                        <li><a href="gift-cards.html">Gift Cards</a></li>
+
+                    </ul>
+
+                </div>
+
+                <div class="footer-col col-newsletter">
+
+                    <h4>Stay Updated</h4>
+
+                    <p>Receive weekly offers and style news directly in your inbox.</p>
+
+                    <form class="newsletter-form">
+
+                        <input type="email" placeholder="Your email address">
+
+                        <button type="submit">Subscribe</button>
+
+                    </form>
+
+                    <div class="payment-methods">
+
+                        <p>Secure Payments via</p>
+
+                        <div class="payment-icons">
+
+                            <i data-lucide="credit-card" title="Visa"></i>
+
+                            <i data-lucide="shield-check" title="Secure"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+
+                <p>&copy; 2026 HubMart. All rights reserved. | The Joy of Shopping.</p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+
+
+
+
+
+    </div>
+
+
+
+
+
+
+
+    <!-- ── Back to Top ───────────────────────────────────── -->
+
+    <button id="backToTop" class="back-to-top" title="Back to Top">
+
+        <i data-lucide="arrow-up"></i>
+
+    </button>
+
+
+
+    <script>
+
+        // ═══════════════════════════════════════════════════
+
+        // Product Data
+
+        // ═══════════════════════════════════════════════════
+
+        // ─────────────────────────────────────────────────────────────────
+
+        // PRODUCT IMAGES — replace each img path with your actual image file
+
+        // Place all product images inside the  images/products/  folder.
+
+        // Recommended size: 600 × 600 px, JPG or WebP format.
+
+        // ─────────────────────────────────────────────────────────────────
+
+        const rtsProducts = [
+
+            { id: 1, name: "Laptop", category: "Machinery", price: 899.00, img: "https://f.fcdn.app/imgs/9d118d/www.mel.com.uy/mueluy/1eb5/original/catalogo/SOP2_Negro_5/2000-2000/soporte-computadora-laptop-notebook-negro.jpg",  /* ← Replace with Drill Press image   */ rating: 4.8, reviews: 124, dispatch: "Ships in 24h" },
+
+            { id: 2, name: "Smart Hub Controller v2", category: "Electronics", price: 149.50, img: "https://scale.coolshop-cdn.com/product-media.coolshop-cdn.com/23KN58/2f22ba96f1c44022a9226b88026454bc.jpg/f/dualshock-wireless-controller-ps4-gold-v2-oem.jpg",  /* ← Replace with Hub Controller image */ rating: 4.5, reviews: 89, dispatch: "Ships in 48h" },
+
+            { id: 3, name: "Ergonomic Office Chair", category: "Furniture", price: 299.00, img: "https://tse2.mm.bing.net/th/id/OIP.fL2UwW3xtFfEvcxoTMNbrwHaHa?rs=1&pid=ImgDetMain&o=7&rm=3",  /* ← Replace with Office Chair image   */ rating: 4.9, reviews: 256, dispatch: "Ships in 24h" },
+
+            { id: 4, name: "4K Enterprise Monitor", category: "Electronics", price: 599.99, img: "https://tse2.mm.bing.net/th/id/OIP.eRF3mvKXL-sGuU4KheVjdQHaEK?rs=1&pid=ImgDetMain&o=7&rm=3",  /* ← Replace with Monitor image        */ rating: 4.7, reviews: 67, dispatch: "Ships in 48h" },
+
+            { id: 5, name: "Professional Security Camera", category: "Security", price: 120.00, img: "https://tse4.mm.bing.net/th/id/OIP.7USBZH1rMhJv6Lvcs6G9ZwHaGs?rs=1&pid=ImgDetMain&o=7&rm=3",  /* ← Replace with Security Cam image   */ rating: 4.4, reviews: 112, dispatch: "Ships in 72h" },
+
+            { id: 6, name: "Steel Warehouse Shelving", category: "Furniture", price: 450.00, img: "https://tse4.mm.bing.net/th/id/OIP.zZeNvfKdtWOiSM-_oDjHcAHaFj?rs=1&pid=ImgDetMain&o=7&rm=3",  /* ← Replace with Shelving image       */ rating: 4.6, reviews: 45, dispatch: "Ships in 48h" },
+
+            { id: 7, name: "Wireless Keyboard & Mouse", category: "Electronics", price: 85.00, img: "https://i5.walmartimages.com/asr/110b894f-6b11-420b-83ac-d16b1fe9aa0c.379c72091a2ae4ff8ef3c645e7fcc270.jpeg",  /* ← Replace with Keyboard & Mouse img */ rating: 4.3, reviews: 178, dispatch: "Ships in 24h" },
+
+            { id: 8, name: "Industrial Fan 24-inch", category: "Machinery", price: 180.00, img: "https://img.lazcdn.com/g/p/e7c7e36b27ea4910db6d9f685b471c95.jpg_720x720q80.jpg",  /* ← Replace with Industrial Fan image */ rating: 4.5, reviews: 34, dispatch: "Ships in 48h" },
+
+            { id: 9, name: "Smart LED Work Light", category: "Machinery", price: 65.00, img: "https://tse2.mm.bing.net/th/id/OIP.4lpXJtYJ-G_qCPI0KQ-brgHaHa?rs=1&pid=ImgDetMain&o=7&rm=3",  /* ← Replace with LED Work Light image */ rating: 4.2, reviews: 62, dispatch: "Ships in 24h" },
+
+            { id: 10, name: "IP67 Outdoor Security System", category: "Security", price: 340.00, img: "https://image.made-in-china.com/2f0j00UGwoMLKhnmrf/IP66-Waterproof-CCTV-System-Remote-Control-Surveillance-System-with-P6slite-Technology.jpg ", /* ← Replace with Security System img  */ rating: 4.6, reviews: 48, dispatch: "Ships in 72h" },
+
+            { id: 11, name: "Garden Sprinkler Kit", category: "Home & Garden", price: 55.00, img: "https://m.media-amazon.com/images/I/81waF3GiwGL._AC_SL1500_.jpg ", /* ← Replace with Sprinkler Kit image  */ rating: 4.4, reviews: 93, dispatch: "Ships in 24h" },
+
+            { id: 12, name: "Adjustable Standing Desk", category: "Furniture", price: 520.00, img: "https://tse1.mm.bing.net/th/id/OIP.Pqgnpd5JtjqGN7GL-SaXmQHaHa?rs=1&pid=ImgDetMain&o=7&rm=3", /* ← Replace with Standing Desk image  */ rating: 4.8, reviews: 201, dispatch: "Ships in 48h" },
+
+            // Ladies Dresses
+            { id: 13, name: "Elegant Evening Gown", category: "Womens Fashion", price: 120.00, img: "https://tse4.mm.bing.net/th/id/OIP.5ZkY-kza4TKLwfrz_DnBMwHaLu?rs=1&pid=ImgDetMain&o=7&rm=3", rating: 4.9, reviews: 310, dispatch: "Ships in 24h" },
+            { id: 14, name: "Floral Summer Dress", category: "Womens Fashion", price: 45.00, img: "https://th.bing.com/th/id/R.4197509787eb43dd4bb1541a8148c8cb?rik=F4hJ0wEkgxSTXA&riu=http%3a%2f%2fstylesweekly.com%2fwp-content%2fuploads%2f2016%2f06%2f10-best-floral-dresses-for-beautiful-summer-5.jpg&ehk=u1IPpKv3tcR617j6sgGJs6fC33ivOOvr56i%2bRvN26Iw%3d&risl=&pid=ImgRaw&r=0", rating: 4.6, reviews: 154, dispatch: "Ships in 48h" },
+            { id: 15, name: "Formal Office Dress", category: "Womens Fashion", price: 85.00, img: "https://tse2.mm.bing.net/th/id/OIP.zAuz7eLT3kF-mw7zvp-klwHaHa?rs=1&pid=ImgDetMain&o=7&rm=3", rating: 4.7, reviews: 88, dispatch: "Ships in 24h" },
+            { id: 16, name: "Velvet Maxi Dress", category: "Womens Fashion", price: 95.00, img: "https://tse4.mm.bing.net/th/id/OIP.q6chdI-rqFPxWzZJNjpsBQHaLH?w=1333&h=2000&rs=1&pid=ImgDetMain&o=7&rm=3", rating: 4.8, reviews: 220, dispatch: "Ships in 72h" },
+
+            // Mens Dresses / Suits
+            { id: 17, name: "Plaid Formal Suit", category: "Mens Fashion", price: 299.00, img: "https://tse1.mm.bing.net/th/id/OIP.EwRAOD9rZl8iTVAKLH7NWAHaKu?rs=1&pid=ImgDetMain&o=7&rm=3", rating: 4.8, reviews: 215, dispatch: "Ships in 48h" },
+            { id: 18, name: "Formal Black Tuxedo", category: "Mens Fashion", price: 450.00, img: "https://i.etsystatic.com/21889239/r/il/f040a7/6200814356/il_1080xN.6200814356_i5c3.jpg", rating: 4.9, reviews: 142, dispatch: "Ships in 24h" },
+            { id: 19, name: "Stylish Red Blazer", category: "Mens Fashion", price: 125.00, img: "https://3.bp.blogspot.com/-EB8vmgdFLWc/WFR-8zHe8nI/AAAAAAAAAEQ/W_17bF3G4xoguskv8MvkD8a7kmJ08vGEwCLcB/s1600/Single-Button-Stylish-Red-Long-Sleeve-Mens-Blazer-1-KJM27CX6.png", rating: 4.5, reviews: 97, dispatch: "Ships in 48h" },
+            { id: 20, name: "Slim Fit Dress Shirt", category: "Mens Fashion", price: 40.00, img: "https://goodsstores.com/cdn/shop/files/009SL_caribbean-blue-slim-fit-dress-shirt_1024x1024.jpg?v=1684179263", rating: 4.6, reviews: 305, dispatch: "Ships in 24h" }
+        ];
+
+
+
+        // ═══════════════════════════════════════════════════
+
+        // Render Products
+
+        // ═══════════════════════════════════════════════════
+
+        function renderRTS(items, title = "All Ready-to-Ship Products") {
+
+            const grid = document.getElementById('rtsGrid');
+
+            document.getElementById('rtsGridTitle').innerText = title;
+
+
+
+            if (items.length === 0) {
+
+                grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:60px;color:#6b7280;">
+
+                    <p style="font-size:1.1rem;">No products found in this category.</p>
+
+                    <button class="banner-btn" onclick="filterProducts('all',null)" style="margin-top:16px;">Show All</button>
+
+                </div>`;
+
+                lucide.createIcons();
+
+                return;
+
+            }
+
+
+
+            grid.innerHTML = items.map(p => {
+
+                let stars = '';
+
+                for (let i = 1; i <= 5; i++)
+
+                    stars += `<i data-lucide="star" class="star-icon ${i <= Math.round(p.rating) ? 'filled' : ''}"></i>`;
+
+
+
+                return `
+
+                <div class="product-card">
+
+                    <div class="product-img">
+
+                        <img src="${p.img}" alt="${p.name}" loading="lazy">
+
+                        <div class="product-badge">Ready to Ship</div>
+
+                    </div>
+
+                    <div class="product-content">
+
+                        <span class="product-category">${p.category}</span>
+
+                        <h4 class="product-title">${p.name}</h4>
+
+                        <div class="product-rating">
+
+                            <div class="stars">${stars}</div>
+
+                            <span class="review-count">(${p.reviews})</span>
+
+                        </div>
+
+                        <span class="ship-badge"><i data-lucide="truck"></i>${p.dispatch}</span>
+
+                        <div class="product-meta">
+
+                            <span class="product-price">$${p.price.toFixed(2)}</span>
+
+                            <button class="add-btn" title="Add to Cart"
+
+                                onclick="addToCart('${p.name}', ${p.price}, '${p.img}')">
+
+                                <i data-lucide="plus" class="btn-icon"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>`;
+
+            }).join('');
+
+            lucide.createIcons();
+
+        }
+
+        function renderSpecificGrid(items, gridId) {
+            const grid = document.getElementById(gridId);
+            if (!grid) return;
+
+            if (items.length === 0) {
+                grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:60px;color:#6b7280;">
+                    <p style="font-size:1.1rem;">No products found.</p>
+                </div>`;
+                lucide.createIcons();
+                return;
+            }
+
+            grid.innerHTML = items.map(p => {
+                let stars = '';
+                for (let i = 1; i <= 5; i++) {
+                    stars += `<i data-lucide="star" class="star-icon ${i <= Math.round(p.rating) ? 'filled' : ''}"></i>`;
+                }
+
+                return `
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&q=80&w=600'">
+                        <div class="product-badge">Ready to Ship</div>
+                    </div>
+                    <div class="product-content">
+                        <span class="product-category">${p.category}</span>
+                        <h4 class="product-title">${p.name}</h4>
+                        <div class="product-rating">
+                            <div class="stars">${stars}</div>
+                            <span class="review-count">(${p.reviews})</span>
+                        </div>
+                        <span class="ship-badge"><i data-lucide="truck"></i>${p.dispatch}</span>
+                        <div class="product-meta">
+                            <span class="product-price">$${p.price.toFixed(2)}</span>
+                            <button class="add-btn" title="Add to Cart"
+                                onclick="addToCart('${p.name}', ${p.price}, '${p.img}')">
+                                <i data-lucide="plus" class="btn-icon"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+            lucide.createIcons();
+        }
+
+
+
+        // ═══════════════════════════════════════════════════
+
+        // Filter
+
+        // ═══════════════════════════════════════════════════
+
+        function setFocusSections(visible) {
+            const lSection = document.getElementById('ladiesSection');
+            const mSection = document.getElementById('mensSection');
+            const display = visible ? 'block' : 'none';
+            if (lSection) lSection.style.display = display;
+            if (mSection) mSection.style.display = display;
+        }
+
+        function filterProducts(cat, btn) {
+            document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+
+            // Show/Hide specific focus sections
+            setFocusSections(cat === 'all');
+
+            // If cat is 'all', filter out focus categories from main grid to avoid repetition
+            const filtered = cat === 'all'
+                ? rtsProducts.filter(p => p.category !== 'Womens Fashion' && p.category !== 'Mens Fashion')
+                : rtsProducts.filter(p => p.category === cat);
+
+            renderRTS(filtered, cat === 'all' ? 'All Ready-to-Ship Products' : `${cat} – Ready to Ship`);
+
+            // Scroll to grid top
+            document.getElementById('rtsGridTitle')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+
+
+        // ═══════════════════════════════════════════════════
+
+        // Search
+
+        // ═══════════════════════════════════════════════════
+
+        const searchInput = document.getElementById('searchInput');
+
+        const searchBtn = document.getElementById('searchBtn');
+
+        const searchResults = document.getElementById('searchResults');
+
+
+
+        searchInput.addEventListener('input', e => {
+
+            const q = e.target.value.toLowerCase().trim();
+
+            if (q.length < 1) { searchResults.classList.remove('active'); return; }
+
+            const filtered = rtsProducts.filter(p =>
+
+                p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q)
+
+            ).slice(0, 5);
+
+
+
+            searchResults.innerHTML = filtered.length
+
+                ? filtered.map(p => `
+
+                    <div class="search-result-item" onclick="selectSearch('${p.name}')">
+
+                        <div class="result-thumb"><img src="${p.img}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;border-radius:4px;"></div>
+
+                        <div class="result-info">
+
+                            <span class="result-name">${p.name}</span>
+
+                            <span class="result-category">${p.category}</span>
+
+                        </div>
+
+                        <span class="result-price">$${p.price.toFixed(2)}</span>
+
+                    </div>`).join('')
+
+                : `<div class="no-results"><i data-lucide="search"></i> No matches for "${q}"</div>`;
+
+
+
+            searchResults.classList.add('active');
+
+            lucide.createIcons();
+
+        });
+
+
+
+        function selectSearch(name) {
+            searchInput.value = name;
+            searchResults.classList.remove('active');
+            const q = name.toLowerCase();
+            setFocusSections(false);
+            renderRTS(rtsProducts.filter(p => p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q)), `Search: "${name}"`);
+        }
+
+        searchBtn.addEventListener('click', () => {
+            const q = searchInput.value.toLowerCase().trim();
+            setFocusSections(!q);
+            renderRTS(rtsProducts.filter(p => p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q)),
+                q ? `Search: "${q}"` : 'All Ready-to-Ship Products');
+            searchResults.classList.remove('active');
+        });
+
+        searchInput.addEventListener('keypress', e => {
+            if (e.key === 'Enter') {
+                searchBtn.click();
+            }
+        });
+
+
+
+
+
+
+
+
+
+
+
+
+        // ═══════════════════════════════════════════════════
+
+        // Cart
+
+        // ═══════════════════════════════════════════════════
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </script>
+    <div class="premium-auth-modal" id="membershipModal">
+        <div class="premium-auth-content">
+            <i data-lucide="x" class="close-premium-modal" id="closeMembershipModal"></i>
+            <div class="premium-auth-left">
+                <h2>Join HubMart Elite</h2>
+                <p>Get exclusive access to verified global suppliers, wholesale pricing, and priority shipping.</p>
+                <ul class="premium-benefits">
+                    <li><i data-lucide="check-circle" class="benefit-icon"></i> 0% Transaction Fees</li>
+                    <li><i data-lucide="check-circle" class="benefit-icon"></i> Dedicated Account Manager</li>
+                    <li><i data-lucide="check-circle" class="benefit-icon"></i> 2-Day Air Freight</li>
+                </ul>
+            </div>
+            <div class="premium-auth-right">
+                <h3>Elite Application</h3>
+                <form id="membershipForm" class="premium-form">
+                    <div class="form-row">
+                        <div class="form-group-p">
+                            <label>Company Name</label>
+                            <input type="text" placeholder="Global Tech Ltd" required>
+                        </div>
+                        <div class="form-group-p">
+                            <label>Business Type</label>
+                            <select required aria-label="Business Type">
+                                <option>Retailer</option>
+                                <option>Wholesaler</option>
+                                <option>Distributor</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group-p">
+                        <label>Business Email</label>
+                        <input type="email" placeholder="purchasing@company.com" required>
+                    </div>
+                    <button type="submit" class="premium-submit">Apply for Elite Membership</button>
+                    <p class="terms-text">By applying, you agree to the Elite Terms & Conditions.</p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Page specific logic (Countdown, Elite Membership)
+        function updateCountdown() {
+            const now = new Date();
+            const target = new Date();
+            target.setHours(18, 0, 0, 0);
+            if (now > target) target.setDate(target.getDate() + 1);
+            const diff = target - now;
+            const h = Math.floor(diff / 3600000);
+            const m = Math.floor((diff % 3600000) / 60000);
+            const s = Math.floor((diff % 60000) / 1000);
+
+            const hEl = document.getElementById('cd-h');
+            const mEl = document.getElementById('cd-m');
+            const sEl = document.getElementById('cd-s');
+
+            if (hEl && mEl && sEl) {
+                hEl.innerText = h.toString().padStart(2, '0');
+                mEl.innerText = m.toString().padStart(2, '0');
+                sEl.innerText = s.toString().padStart(2, '0');
+            }
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Sticky Header & Back to Top Visibility
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('.main-header');
+            if (header) {
+                if (window.scrollY > 40) header.classList.add('sticky');
+                else header.classList.remove('sticky');
+            }
+
+            const btt = document.getElementById('backToTop');
+            if (btt) {
+                if (window.scrollY > 300) btt.classList.add('active');
+                else btt.classList.remove('active');
+            }
+        });
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Elite Membership logic
+        window.openMembership = function () {
+            const modal = document.getElementById('membershipModal');
+            if (modal) modal.classList.add('active');
+        };
+        window.closeMembership = function () {
+            const modal = document.getElementById('membershipModal');
+            if (modal) modal.classList.remove('active');
+        };
+
+        document.getElementById('closeMembershipModal')?.addEventListener('click', closeMembership);
+        document.getElementById('membershipForm')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const rightPane = document.querySelector('.premium-auth-right');
+            if (rightPane) {
+                rightPane.innerHTML = `
+                    <div style="text-align:center; padding: 20px 0;">
+                        <div style="width: 60px; height: 60px; background: #f0fdf4; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px;">
+                            <i data-lucide="check" style="width: 30px; height: 30px; color: #16a34a;"></i>
+                        </div>
+                        <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-bottom: 8px;">Welcome, Elite Member!</h2>
+                        <p style="color: #64748b; font-size: 0.95rem; line-height: 1.5; margin-bottom: 24px;">Your application is being processed.</p>
+                        <button onclick="closeMembership()" class="premium-submit">Start Exploring</button>
+                    </div>
+                `;
+                if (window.lucide) lucide.createIcons();
+            }
+        });
+
+        // Initialize Lucide
+        if (window.lucide) lucide.createIcons();
+
+        // Initial Render & Component Injection
+        window.addEventListener('load', () => {
+            // Re-initialize Lucide after all content is loaded
+            if (window.lucide) lucide.createIcons();
+
+            // Populate Grids
+            if (typeof renderRTS === 'function') {
+                // Initialize main grid by filtering out focus categories to avoid repetition on load
+                const initialItems = rtsProducts.filter(p => p.category !== 'Womens Fashion' && p.category !== 'Mens Fashion');
+                renderRTS(initialItems);
+            }
+            if (typeof renderSpecificGrid === 'function') {
+                renderSpecificGrid(rtsProducts.filter(p => p.category === 'Womens Fashion'), 'ladiesGrid');
+                renderSpecificGrid(rtsProducts.filter(p => p.category === 'Mens Fashion'), 'mensGrid');
+            }
+        });
+
+    </script>
+</body>
+
+</html>

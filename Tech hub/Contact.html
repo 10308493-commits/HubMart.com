@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Contact Us - ShopEase</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="global.css">
+    <link rel="stylesheet" href="contact.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <script>
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+    </script>
+</head>
+
+<body>
+
+    <header id="header">
+        <nav class="navbar">
+            <div class="logo">
+                <a href="Index.html">Shop<span>Ease</span></a>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="Index.html">Home</a></li>
+                <li class="shop-dropdown">
+                    <a href="Shop.html">Shop <i class="fas fa-chevron-down" style="font-size: 10px;"></i></a>
+                    <div class="dropdown-content">
+                        <a href="home-lighting.html">Lighting</a>
+                        <a href="lingerie.html">Fashion</a>
+                        <a href="superdeals.html">Super Deals</a>
+                    </div>
+                </li>
+                <li><a href="superdeals.html">Categories</a></li>
+                <li><a href="Deals.html">Deals</a></li>
+                <li><a href="Admin.html">Admin</a></li>
+                <li><a href="Contact.html" class="active">Contact</a></li>
+            </ul>
+            <div class="nav-icons">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search...">
+                </div>
+                <div class="cart" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cart-count">0</span>
+                </div>
+                <div class="account-wrapper" onclick="toggleAuthModal()">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="menu-toggle" onclick="toggleMenu()">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="contact-section">
+        <div class="contact-wrapper">
+            <div class="contact-header">
+                <h1><i class="fas fa-headset"></i> Get In Touch</h1>
+                <p>Have a question? We'd love to hear from you.</p>
+            </div>
+
+            <div class="contact-content">
+                <div class="contact-form-box">
+                    <h2>Send a Message</h2>
+                    <p>Fill out the form below and we'll respond within 24 hours.</p>
+
+                    <form id="contact-form" onsubmit="handleContactSubmit(event)">
+                        <div class="form-group">
+                            <label for="contact-name">Your Name</label>
+                            <input type="text" id="contact-name" placeholder="John Doe" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contact-email">Email Address</label>
+                            <input type="email" id="contact-email" placeholder="name@example.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contact-phone">Phone Number</label>
+                            <input type="tel" id="contact-phone" placeholder="+44 123 456 7890">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contact-subject">What can we help with?</label>
+                            <select id="contact-subject" required>
+                                <option value="">Choose a topic</option>
+                                <option value="general">General Question</option>
+                                <option value="order">Order Help</option>
+                                <option value="product">Product Inquiry</option>
+                                <option value="return">Returns</option>
+                                <option value="support">Technical Support</option>
+                                <option value="other">Something Else</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contact-message">Your Message</label>
+                            <textarea id="contact-message" placeholder="How can we help you?" required></textarea>
+                        </div>
+
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+
+                <div class="contact-info-box">
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="info-text">
+                            <h3>Our Location</h3>
+                            <p>ShopEase Store<br>123 Commerce Street<br>London NW1 1AA, UK</p>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <div class="info-text">
+                            <h3>Call Us</h3>
+                            <p><a href="tel:+441234567890">+44 123 456 7890</a><br>Mon-Fri: 9am-6pm<br>Sat: 10am-4pm</p>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="info-text">
+                            <h3>Email Us</h3>
+                            <p><a href="mailto:support@shopease.com">support@shopease.com</a><br><a
+                                    href="mailto:help@shopease.com">help@shopease.com</a></p>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="info-text">
+                            <h3>Business Hours</h3>
+                            <p>Monday - Friday: 9:00 AM - 6:00 PM<br>Saturday: 10:00 AM - 4:00 PM<br>Sunday: Closed</p>
+                        </div>
+                    </div>
+
+                    <div class="social-box">
+                        <h3>Follow Us</h3>
+                        <div class="social-icons">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="map-box">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2483.288903137276!2d-0.1277584!3d51.5074279!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x48761b323093d37d%3A0x925f8f2e9d8e2e2!2sOxford%20St%2C%20London%2C%20UK!5e0!3m2!1sen!2sus!4v1234567890!5m2!1sen!2sus"
+                    allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+
+
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3 class="logo" style="color: #fff; margin-bottom: 2rem;">Shop<span>Ease</span></h3>
+                <p>Your trusted online store for quality products at unbeatable prices.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="Index.html">Home</a></li>
+                    <li><a href="Shop.html">Shop</a></li>
+                    <li><a href="superdeals.html">Categories</a></li>
+                    <li><a href="Deals.html">Deals</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Customer Service</h4>
+                <ul>
+                    <li><a href="#">My Account</a></li>
+                    <li><a href="#">Order Tracking</a></li>
+                    <li><a href="#">Wishlist</a></li>
+                    <li><a href="#">Returns</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Newsletter</h4>
+                <p>Subscribe for the latest updates.</p>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); showSuccessPopup('Subscribed!')">
+                    <input type="email" placeholder="Your email">
+                    <button type="submit">Join</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 ShopEase. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <span class="close-cart" onclick="toggleCart()">&times;</span>
+        </div>
+        <div id="cart-items" class="cart-items">
+            <p class="empty-msg">Your cart is empty.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total-price">£0.00</span>
+            </div>
+            <button class="checkout-btn" onclick="openCheckout()">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <div id="wishlist-toast" class="wishlist-toast">Item added to wishlist!</div>
+
+    <div id="auth-modal" class="auth-modal">
+        <div class="auth-container">
+            <span class="close-auth" onclick="closeAuthModal()">&times;</span>
+            <div id="auth-progress-container" class="progress-container" style="display: none;">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <div class="progress-steps">
+                    <span class="step-dot active">1</span>
+                    <span class="step-dot">2</span>
+                </div>
+            </div>
+            <div id="login-form-container">
+                <h2>Login</h2>
+                <form id="login-form" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="login-email" placeholder="name@example.com" autocomplete="email"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="login-password" placeholder="••••••••"
+                            autocomplete="current-password" required>
+                    </div>
+                    <button type="submit" class="auth-btn">Sign In</button>
+                    <p class="auth-switch">New to ShopEase? <a href="#" onclick="toggleAuthForms('register')">Create an
+                            Account</a></p>
+                </form>
+            </div>
+            <div id="register-form-container" style="display: none;">
+                <div id="reg-step-1">
+                    <h2>Account Details</h2>
+                    <form onsubmit="nextRegStep(event)">
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" id="reg-email" placeholder="name@example.com" autocomplete="email"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="reg-password" placeholder="Min. 8 characters"
+                                autocomplete="new-password" required minlength="8">
+                        </div>
+                        <button type="submit" class="auth-btn">Next Step</button>
+                    </form>
+                </div>
+                <div id="reg-step-2" style="display: none;">
+                    <h2>Complete Profile</h2>
+                    <form onsubmit="handleRegister(event)">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="reg-name" placeholder="John Doe" autocomplete="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number (Optional)</label>
+                            <input type="tel" id="reg-phone" placeholder="+44 123 456 7890">
+                        </div>
+                        <div class="auth-buttons-row">
+                            <button type="button" class="btn-back" onclick="prevRegStep()">Back</button>
+                            <button type="submit" class="auth-btn">Create Account</button>
+                        </div>
+                    </form>
+                </div>
+                <p class="auth-switch">Already have an account? <a href="#" onclick="toggleAuthForms('login')">Sign
+                        In</a></p>
+            </div>
+        </div>
+    </div>
+
+    <div id="success-popup" class="success-popup">
+        <div class="success-content">
+            <div class="success-icon">✓</div>
+            <h3 id="success-msg">Message Sent!</h3>
+        </div>
+    </div>
+
+    <div id="global-loader" class="loader-overlay">
+        <div class="loader"></div>
+        <p>Processing...</p>
+    </div>
+
+    <div id="checkout-modal" class="auth-modal">
+        <div class="auth-container checkout-container">
+            <span class="close-auth" onclick="closeCheckout()">&times;</span>
+            <div id="checkout-steps-container">
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="checkout-progress-fill"></div>
+                    </div>
+                    <div class="progress-labels">
+                        <span>Shipping</span>
+                        <span>Payment</span>
+                    </div>
+                </div>
+                <div id="checkout-step-1">
+                    <h2>Shipping Details</h2>
+                    <form onsubmit="nextCheckoutStep(event)">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="ship-name" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Address</label>
+                            <input type="text" id="ship-address" placeholder="123 Street Name" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>City</label>
+                                <input type="text" id="ship-city" placeholder="London" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Postcode</label>
+                                <input type="text" id="ship-post" placeholder="NW1 1AA" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="auth-btn">Next: Payment</button>
+                    </form>
+                </div>
+                <div id="checkout-step-2" style="display: none;">
+                    <h2>Payment Details</h2>
+                    <form onsubmit="handlePayment(event)">
+                        <div class="form-group">
+                            <label>Cardholder Name</label>
+                            <input type="text" id="card-name" placeholder="JOHN DOE" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Card Number</label>
+                            <input type="text" id="card-num" placeholder="0000 0000 0000 0000" maxlength="19" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Expiry Date</label>
+                                <input type="text" id="card-exp" placeholder="MM/YY" maxlength="5" required>
+                            </div>
+                            <div class="form-group">
+                                <label>CVV</label>
+                                <input type="text" id="card-cvv" placeholder="123" maxlength="3" required>
+                            </div>
+                        </div>
+                        <div class="order-summary-box">
+                            <div class="total-row">
+                                <span>Order Total:</span>
+                                <span id="checkout-total">£0.00</span>
+                            </div>
+                        </div>
+                        <div class="auth-buttons-row">
+                            <button type="button" class="btn-back" onclick="prevCheckoutStep()">Back</button>
+                            <button type="submit" class="auth-btn">Pay Now</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        function handleContactSubmit(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('contact-name').value;
+            const email = document.getElementById('contact-email').value;
+            const phone = document.getElementById('contact-phone').value;
+            const subject = document.getElementById('contact-subject').value;
+            const message = document.getElementById('contact-message').value;
+
+            showProcessing(() => {
+                const contactMessages = JSON.parse(localStorage.getItem('shopease-contact-messages')) || [];
+                contactMessages.push({
+                    name: name,
+                    email: email,
+                    phone: phone,
+                    subject: subject,
+                    message: message,
+                    date: new Date().toISOString()
+                });
+                localStorage.setItem('shopease-contact-messages', JSON.stringify(contactMessages));
+                document.getElementById('contact-form').reset();
+                showSuccessPopup('Message Sent Successfully!');
+            });
+        }
+    </script>
+</body>
+
+</html>

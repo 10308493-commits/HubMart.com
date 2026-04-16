@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Business Hub - ShopEase</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="global.css">
+    <link rel="stylesheet" href="business.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <script>
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+    </script>
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <a href="Index.html">ShopEase</a>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="Index.html">Home</a></li>
+                <li><a href="Shop.html" class="active">Shop</a></li>
+                <li><a href="#">Categories</a></li>
+                <li><a href="Deals.html">Deals</a></li>
+                <li><a href="Admin.html">Admin</a></li>
+                <li><a href="Contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-icons">
+                <div class="cart" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cart-count">0</span>
+                </div>
+                <div class="account-wrapper" onclick="handleAccountClick()">
+                    <div class="account">
+                        <i class="fas fa-user"></i>
+                        <span id="nav-user-name" class="nav-user-name"></span>
+                    </div>
+                </div>
+                <div class="menu-toggle" onclick="toggleMenu()">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="category-nav-container">
+        <div class="all-categories-btn">
+            <i class="fas fa-bars"></i>
+            <span>All Categories</span>
+        </div>
+        <nav class="cat-links">
+            <a href="superdeals.html" class="cat-link special">SuperDeals</a>
+            <a href="business.html" class="cat-link">AliExpress Business</a>
+            <a href="home-lighting.html" class="cat-link">Home Improvement & Lighting</a>
+            <a href="lingerie.html" class="cat-link">Lingerie & Loungewear</a>
+            <a href="#" class="cat-link">More <i class="fas fa-chevron-down" style="font-size: 10px;"></i></a>
+        </nav>
+    </div>
+
+    <!-- Business Hero Section -->
+    <section class="business-hero">
+        <div class="business-hero-overlay"></div>
+        <div class="business-hero-content">
+            <div class="business-hero-text">
+                <h1>Grow Your Business With Us</h1>
+                <p>Unlock new opportunities and maximize your revenue with our trusted B2B platform. Join thousands of
+                    successful businesses partnering with ShopEase.</p>
+                <div class="business-hero-buttons">
+                    <a href="#" class="business-btn primary">Become a Partner</a>
+                    <a href="#" class="business-btn secondary">Sell With Us</a>
+                    <a href="#" class="business-btn tertiary">Bulk Orders</a>
+                </div>
+            </div>
+            <div class="business-hero-visual">
+                <div class="hero-stats-card">
+                    <div class="stat-item">
+                        <i class="fas fa-store"></i>
+                        <span class="stat-number">50K+</span>
+                        <span class="stat-label">Partners</span>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-box"></i>
+                        <span class="stat-number">2M+</span>
+                        <span class="stat-label">Products</span>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-globe"></i>
+                        <span class="stat-number">190+</span>
+                        <span class="stat-label">Countries</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Partner With Us Section -->
+    <section class="why-partner-section">
+        <div class="container">
+            <h2>Why Partner With Us</h2>
+            <p class="section-subtitle">Join our network and enjoy these exclusive benefits</p>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Large Customer Base</h3>
+                    <p>Access millions of active shoppers ready to discover your products</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Secure Payments</h3>
+                    <p>Protected transactions with advanced fraud prevention technology</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-bullhorn"></i>
+                    </div>
+                    <h3>Marketing Support</h3>
+                    <p>Promotional tools and advertising credits to boost your visibility</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Fast Payouts</h3>
+                    <p>Quick and reliable payments with flexible withdrawal options</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-globe-americas"></i>
+                    </div>
+                    <h3>Global Reach</h3>
+                    <p>Expand your business to international markets with ease</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Business Opportunities Section -->
+    <section class="business-opportunities-section">
+        <div class="container">
+            <h2>Business Opportunities</h2>
+            <p class="section-subtitle">Break into categories:</p>
+            <div class="opportunities-grid">
+                <!-- Vendor Program -->
+                <div class="opportunity-card">
+                    <div class="opportunity-header">
+                        <div class="opportunity-icon">
+                            <i class="fas fa-store"></i>
+                        </div>
+                        <h3>Vendor Program</h3>
+                    </div>
+                    <ul class="opportunity-features">
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Sell products on the platform</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Easy dashboard management</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Commission details</span>
+                        </li>
+                    </ul>
+                    <a href="#" class="opportunity-btn" onclick="openAuthModal('register'); return false;">Join Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wholesale / Bulk Buying Section -->
+    <section class="wholesale-section">
+        <div class="container">
+            <h2>Wholesale / Bulk Buying</h2>
+            <p class="section-subtitle">Unlock exclusive benefits for business customers</p>
+
+            <div class="wholesale-grid">
+                <!-- Discount Tiers -->
+                <div class="wholesale-card">
+                    <div class="wholesale-icon">
+                        <i class="fas fa-percentage"></i>
+                    </div>
+                    <h3>Discount Tiers</h3>
+                    <p>Get tiered pricing based on your order volume. The more you buy, the more you save with our
+                        competitive wholesale rates.</p>
+                    <ul class="wholesale-features">
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Up to 15% off for orders over $1,000</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Up to 25% off for orders over $5,000</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Up to 35% off for orders over $10,000</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Custom Pricing -->
+                <div class="wholesale-card">
+                    <div class="wholesale-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3>Custom Pricing</h3>
+                    <p>Negotiate personalized deals tailored to your business needs. Dedicated account managers for
+                        high-volume buyers.</p>
+                    <ul class="wholesale-features">
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Custom quotes for large orders</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Flexible payment terms</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Priority shipping options</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Business Invoicing -->
+                <div class="wholesale-card">
+                    <div class="wholesale-icon">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                    </div>
+                    <h3>Business Invoicing</h3>
+                    <p>Streamlined invoicing solutions designed for businesses. Net-30, Net-60, and Net-90 payment terms
+                        available.</p>
+                    <ul class="wholesale-features">
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Professional invoicing</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Detailed purchase orders</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Tax-exempt ordering</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Discount Tiers Visual -->
+            <div class="discount-tiers">
+                <h3>Volume Discount Tiers</h3>
+                <div class="tiers-container">
+                    <div class="tier-item">
+                        <h4>Starter</h4>
+                        <span class="tier-discount">10%</span>
+                        <span class="tier-range">$500 - $999</span>
+                        <p class="tier-desc">Perfect for small businesses</p>
+                    </div>
+                    <div class="tier-item">
+                        <h4>Professional</h4>
+                        <span class="tier-discount">20%</span>
+                        <span class="tier-range">$1,000 - $4,999</span>
+                        <p class="tier-desc">Growing businesses</p>
+                    </div>
+                    <div class="tier-item featured">
+                        <h4>Enterprise</h4>
+                        <span class="tier-discount">30%</span>
+                        <span class="tier-range">$5,000 - $9,999</span>
+                        <p class="tier-desc">Most popular choice</p>
+                    </div>
+                    <div class="tier-item">
+                        <h4>Partner</h4>
+                        <span class="tier-discount">35%+</span>
+                        <span class="tier-range">$10,000+</span>
+                        <p class="tier-desc">Maximum savings</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA Section -->
+            <div class="wholesale-cta">
+                <p>Ready to start saving? Join our wholesale program today!</p>
+                <div class="cta-buttons">
+                    <a href="#" class="cta-btn primary" onclick="openWholesaleModal(); return false;">
+                        <i class="fas fa-user-plus"></i> Apply for Wholesale
+                    </a>
+                    <a href="#" class="cta-btn secondary">
+                        <i class="fas fa-envelope"></i> Contact Sales
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Auth Modal -->
+    <div id="auth-modal" class="auth-modal">
+        <div class="auth-container">
+            <span class="close-auth" onclick="closeAuthModal()">&times;</span>
+
+            <!-- Login Form -->
+            <div id="login-form-container">
+                <h2>Welcome Back</h2>
+                <form id="login-form" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="login-email">Email Address</label>
+                        <input type="email" id="login-email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" placeholder="Enter your password" required>
+                    </div>
+                    <button type="submit" class="auth-btn">Login</button>
+                </form>
+                <p class="auth-switch">Don't have an account? <a href="#"
+                        onclick="toggleAuthForms('register'); return false;">Register Now</a></p>
+            </div>
+
+            <!-- Register Form -->
+            <div id="register-form-container" style="display: none;">
+                <h2>Create Account</h2>
+                <div id="auth-progress-container" style="display: none;">
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill"></div>
+                        </div>
+                        <div class="progress-steps">
+                            <span class="step-dot active">1</span>
+                            <span class="step-dot">2</span>
+                        </div>
+                    </div>
+                </div>
+
+                <form id="register-form" onsubmit="handleRegister(event)">
+                    <!-- Step 1 -->
+                    <div id="reg-step-1">
+                        <div class="form-group">
+                            <label for="reg-name">Full Name</label>
+                            <input type="text" id="reg-name" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-email">Email Address</label>
+                            <input type="email" id="reg-email" placeholder="Enter your email" required>
+                        </div>
+                        <button type="button" class="auth-btn" onclick="nextRegStep(event)">Continue</button>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div id="reg-step-2" style="display: none;">
+                        <div class="form-group">
+                            <label for="reg-password">Password</label>
+                            <input type="password" id="reg-password" placeholder="Create a password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-confirm">Confirm Password</label>
+                            <input type="password" id="reg-confirm" placeholder="Confirm your password" required>
+                        </div>
+                        <div class="auth-buttons-row">
+                            <button type="button" class="btn-back" onclick="prevRegStep()">Back</button>
+                            <button type="submit" class="auth-btn" style="flex: 1;">Register</button>
+                        </div>
+                    </div>
+                </form>
+                <p class="auth-switch">Already have an account? <a href="#"
+                        onclick="toggleAuthForms('login'); return false;">Login</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Wholesale Application Modal -->
+    <div id="wholesale-modal" class="auth-modal">
+        <div class="auth-container wholesale-container">
+            <span class="close-auth" onclick="closeWholesaleModal()">&times;</span>
+
+            <div class="wholesale-header">
+                <div class="wholesale-icon">
+                    <i class="fas fa-building"></i>
+                </div>
+                <h2>Wholesale Application</h2>
+                <p>Join our wholesale program and enjoy exclusive bulk pricing</p>
+            </div>
+
+            <form id="wholesale-form" onsubmit="handleWholesaleSubmit(event)">
+                <div class="wholesale-form-grid">
+                    <div class="form-group">
+                        <label for="wholesale-company">Company/Business Name *</label>
+                        <input type="text" id="wholesale-company" placeholder="Enter your company name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="wholesale-contact">Contact Person *</label>
+                        <input type="text" id="wholesale-contact" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="wholesale-email">Email Address *</label>
+                        <input type="email" id="wholesale-email" placeholder="Enter your business email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="wholesale-phone">Phone Number *</label>
+                        <input type="tel" id="wholesale-phone" placeholder="Enter your phone number" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="wholesale-type">Business Type *</label>
+                        <select id="wholesale-type" required>
+                            <option value="">Select business type</option>
+                            <option value="retailer">Retailer</option>
+                            <option value="distributor">Distributor</option>
+                            <option value="reseller">Reseller</option>
+                            <option value="manufacturer">Manufacturer</option>
+                            <option value="online-store">Online Store</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="wholesale-volume">Expected Monthly Order Volume *</label>
+                        <select id="wholesale-volume" required>
+                            <option value="">Select order volume</option>
+                            <option value="500-1000">$500 - $1,000</option>
+                            <option value="1000-5000">$1,000 - $5,000</option>
+                            <option value="5000-10000">$5,000 - $10,000</option>
+                            <option value="10000-25000">$10,000 - $25,000</option>
+                            <option value="25000+">$25,000+</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="wholesale-address">Business Address</label>
+                    <textarea id="wholesale-address" rows="2" placeholder="Enter your business address"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="wholesale-comments">Additional Comments</label>
+                    <textarea id="wholesale-comments" rows="3"
+                        placeholder="Tell us more about your business or any specific requirements"></textarea>
+                </div>
+
+                <div class="form-group wholesale-terms">
+                    <input type="checkbox" id="wholesale-terms" required>
+                    <label for="wholesale-terms">I agree to the Terms & Conditions and Privacy Policy for wholesale
+                        accounts</label>
+                </div>
+
+                <button type="submit" class="auth-btn wholesale-submit-btn">
+                    <i class="fas fa-paper-plane"></i> Submit Application
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Popup -->
+    <div id="success-popup" class="success-popup">
+        <div class="success-content">
+            <div class="success-icon">
+                <i class="fas fa-check"></i>
+            </div>
+            <h3 id="success-msg">Success!</h3>
+        </div>
+    </div>
+
+    <!-- Global Loader -->
+    <div id="global-loader" class="loader-overlay">
+        <div class="loader"></div>
+        <p>Processing...</p>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

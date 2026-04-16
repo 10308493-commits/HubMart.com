@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Arrivals | HubMart – Verified Global Sourcing</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="premium-common.css">
+    <script src="hubmart-shared.js"></script>
+    <style>
+        /* ══════════════════════════════════════════════════════
+           NEW ARRIVALS HERO
+        ══════════════════════════════════════════════════════ */
+        .arrival-hero {
+            position: relative;
+            min-height: 520px;
+            display: flex;
+            align-items: center;
+            color: #fff;
+            overflow: hidden;
+            margin: 20px 0;
+            border-radius: 24px;
+            background: #0f172a;
+        }
+
+        .arrival-hero-bg {
+            position: absolute;
+            inset: 0;
+            background-image: url('https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.7;
+            transition: transform 10s ease;
+        }
+
+        .arrival-hero:hover .arrival-hero-bg {
+            transform: scale(1.05);
+        }
+
+        .arrival-hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg,
+                    rgba(15, 23, 42, 0.95) 0%,
+                    rgba(15, 23, 42, 0.7) 40%,
+                    rgba(15, 23, 42, 0.2) 100%);
+        }
+
+        .arrival-hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 80px;
+            max-width: 650px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .arrival-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(251, 146, 60, 0.2);
+            border: 1px solid rgba(251, 146, 60, 0.3);
+            color: #fb923c;
+            padding: 6px 16px;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 24px;
+        }
+
+        .arrival-hero h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 20px;
+        }
+
+        .arrival-hero h1 span {
+            display: block;
+            background: linear-gradient(to right, #fb923c, #ffedd5);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .arrival-hero p {
+            font-size: 1.2rem;
+            color: #94a3b8;
+            margin-bottom: 32px;
+            line-height: 1.6;
+        }
+
+        .arrival-cta-row {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-arrival-primary {
+            background: #fb923c;
+            color: white;
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(251, 146, 60, 0.2);
+        }
+
+        .btn-arrival-primary:hover {
+            background: #f97316;
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(251, 146, 60, 0.3);
+        }
+
+        .btn-arrival-outline {
+            background: rgba(255, 255, 255, 0.1);
+            -webkit-backdrop-filter: blur(8px);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-arrival-outline:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* ══════════════════════════════════════════════════════
+           PRODUCT GRID
+        ══════════════════════════════════════════════════════ */
+        .section-header {
+            margin-top: 60px;
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #0f172a;
+            letter-spacing: -0.02em;
+        }
+
+        .section-subtitle {
+            color: #64748b;
+            font-size: 1.1rem;
+            margin-top: 8px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+
+        .product-card {
+            background: #fff;
+            border-radius: 20px;
+            border: 1px solid #f1f5f9;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            border-color: #fb923c;
+        }
+
+        .product-img-wrapper {
+            position: relative;
+            height: 320px;
+            background: #f8fafc;
+            overflow: hidden;
+        }
+
+        .product-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .product-card:hover .product-img-wrapper img {
+            transform: scale(1.08);
+        }
+
+        .new-label {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: #fb923c;
+            color: #fff;
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            z-index: 2;
+        }
+
+        .new-label.trending {
+            background: #ef4444 !important;
+        }
+
+        .new-label.eco,
+        .new-label.gaming,
+        .new-label.wellness,
+        .new-label.top-rated,
+        .new-label.creator {
+            background: #fb923c;
+        }
+
+        .search-results-dropdown.active {
+            display: block;
+            animation: modalPop 0.3s ease;
+        }
+
+        .wishlist-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 36px;
+            height: 36px;
+            background: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #94a3b8;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            z-index: 2;
+        }
+
+        .wishlist-btn:hover {
+            color: #ef4444;
+            transform: scale(1.1);
+        }
+
+        .product-info {
+            padding: 24px;
+        }
+
+        .product-cat {
+            font-size: 0.75rem;
+            color: #fb923c;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .product-name {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 12px;
+            line-height: 1.4;
+            height: 2.8em;
+            overflow: hidden;
+        }
+
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .product-price {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #fb923c;
+        }
+
+        .add-to-cart-btn {
+            background: #0f172a;
+            color: #fff;
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .add-to-cart-btn:hover {
+            background: #fb923c;
+            transform: rotate(90deg);
+        }
+
+        @media (max-width: 768px) {
+            .arrival-hero-content {
+                padding: 40px;
+            }
+
+            .arrival-hero h1 {
+                font-size: 2.8rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ── Top Info Bar ── -->
+    <div class="top-bar">
+        <div class="container top-bar-inner">
+            <div class="top-bar-left">
+                <span>The world's leading B2B e-commerce marketplace.</span>
+                <div class="ship-to-container" id="countrySelectorContainer">
+                    <div class="ship-to" id="countrySelector" onclick="toggleCountryDropdown(event)">
+                        <img id="currentFlag" src="https://flagcdn.com/w20/us.png" alt="US Flag" class="flag-icon">
+                        <span>Ship to: <strong id="currentCountry">United States / USD</strong></span>
+                        <i data-lucide="chevron-down" class="icon-w14"></i>
+                    </div>
+                    <div class="country-dropdown" id="countryDropdown">
+                        <div class="dropdown-header">Select Region & Currency</div>
+                        <div class="dropdown-list">
+                            <div class="dropdown-item" onclick="selectCountry('us', 'United States / USD')">
+                                <img src="https://flagcdn.com/w20/us.png" alt="US" class="flag-icon"> United States
+                                (USD)
+                            </div>
+                            <div class="dropdown-item" onclick="selectCountry('gb', 'United Kingdom / GBP')">
+                                <img src="https://flagcdn.com/w20/gb.png" alt="UK" class="flag-icon"> United Kingdom
+                                (GBP)
+                            </div>
+                            <div class="dropdown-item" onclick="selectCountry('eu', 'European Union / EUR')">
+                                <img src="https://flagcdn.com/w20/eu.png" alt="EU" class="flag-icon"> European Union
+                                (EUR)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="top-links">
+                <a href="#" onclick="openHelp()">Help Center</a>
+                <a href="#" onclick="openAuth('login')">Log In</a>
+                <a href="#" onclick="openAuth('signup')">Sign Up</a>
+                <a href="#" onclick="openOrders()">My Orders</a>
+                <a href="#" onclick="openMessages()">Messages</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── Main Header ── -->
+    <header class="main-header">
+        <div class="container header-inner">
+            <a href="Index.html" class="logo">Hub<span>Mart</span></a>
+            <div class="search-section">
+                <input type="text" class="search-input" id="searchInput"
+                    placeholder="Search for new trends and technology...">
+                <button class="search-btn" id="searchBtn">
+                    <i data-lucide="search" class="icon-w20"></i>
+                    Search
+                </button>
+                <div class="search-results-dropdown" id="searchResults"></div>
+            </div>
+            <div class="header-tools">
+                <a href="#" class="tool-item" onclick="openAuth()">
+                    <i data-lucide="user"></i><span>Sign In</span>
+                </a>
+                <a href="#" class="tool-item" onclick="openMessages()">
+                    <i data-lucide="mail"></i><span>Messages</span>
+                </a>
+                <a href="#" class="tool-item" onclick="openCart()">
+                    <i data-lucide="shopping-cart"></i><span>Cart</span>
+                    <span class="cart-counter-badge" id="cartCounter">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ── Secondary Navigation ── -->
+    <nav class="nav-bottom">
+        <div class="container nav-bottom-inner">
+            <div class="all-cats">
+                <i data-lucide="menu" class="icon-w18"></i>
+                All Categories
+            </div>
+            <ul class="nav-list">
+                <li><a href="Index.html">Home</a></li>
+                <li><a href="ready-to-ship.html">Ready to Ship</a></li>
+                <li><a href="Todays deals.html">Today's Deals</a></li>
+                <li><a href="New arrival.html" class="active">New Arrivals</a></li>
+                <li><a href="Customer experience.html">Customer Service</a></li>
+                <li><a href="gift-cards.html">Gift Cards</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ── Main Content ── -->
+    <main class="container">
+
+        <!-- Premium Hero -->
+        <section class="arrival-hero">
+            <div class="arrival-hero-bg"></div>
+            <div class="arrival-hero-overlay"></div>
+            <div class="arrival-hero-content">
+                <div class="arrival-badge">
+                    <span class="live-dot"
+                        style="display:inline-block; width:8px; height:8px; background:#fb923c; border-radius:50%; margin-right:8px; box-shadow:0 0 10px #fb923c;"></span>
+                    New 2026 Collections
+                </div>
+                <h1>Explore the <span>Next Frontier</span> of Global Sourcing</h1>
+                <p>Curated new arrivals from verified manufacturers worldwide. Be the first to secure next-season
+                    inventory before it hits the mass market.</p>
+                <div class="arrival-cta-row">
+                    <a href="#newProducts" class="btn-arrival-primary">View New Collection</a>
+                    <a href="#" class="btn-arrival-outline" onclick="openMembership()">Join HubMart Elite</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fresh Arrivals Section -->
+        <section id="newProducts">
+            <div class="section-header">
+                <h2 class="section-title">Fresh Arrivals</h2>
+                <p class="section-subtitle">Exclusively released in the last 24 hours.</p>
+            </div>
+
+            <div class="product-grid" id="arrivalGrid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <span class="new-label">New</span>
+                    <div class="wishlist-btn"><i data-lucide="heart"></i></div>
+                    <div class="product-img-wrapper">
+                        <img src="https://tse3.mm.bing.net/th/id/OIP.n_eDAqxoAjRtOoTR-UXbnAHaFj?rs=1&pid=ImgDetMain&o=7&rm=3"
+                            alt="Premium Sneakers">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-cat">Footwear</span>
+                        <h3 class="product-name">Hyper-Speed Performance Athletic Sneakers</h3>
+                        <div class="product-meta">
+                            <span class="product-price">$84.99</span>
+                            <div class="add-to-cart-btn"
+                                onclick="addToCart('Hyper-Speed Sneakers', 84.99, 'https://tse3.mm.bing.net/th/id/OIP.n_eDAqxoAjRtOoTR-UXbnAHaFj?rs=1&pid=ImgDetMain&o=7&rm=3')">
+                                <i data-lucide="plus"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <span class="new-label">New</span>
+                    <div class="wishlist-btn"><i data-lucide="heart"></i></div>
+                    <div class="product-img-wrapper">
+                        <img src="https://tse1.mm.bing.net/th/id/OIP.R2qu_dCDdZ2t4z04RZoU_AHaHa?rs=1&pid=ImgDetMain&o=7&rm=3"
+                            alt="Smart Watch">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-cat">Electronics</span>
+                        <h3 class="product-name">Elite Series V2 Smartwatch with AMOLED Display</h3>
+                        <div class="product-meta">
+                            <span class="product-price">$129.50</span>
+                            <div class="add-to-cart-btn"
+                                onclick="addToCart('Elite Smartwatch V2', 129.50, 'https://tse1.mm.bing.net/th/id/OIP.R2qu_dCDdZ2t4z04RZoU_AHaHa?rs=1&pid=ImgDetMain&o=7&rm=3')">
+                                <i data-lucide="plus"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <span class="new-label">New</span>
+                    <div class="wishlist-btn"><i data-lucide="heart"></i></div>
+                    <div class="product-img-wrapper">
+                        <img src="https://media.4rgos.it/i/Argos/3131536_R_Z001A?w=750&h=440&qlt=70"
+                            alt=" Wireless Headphones">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-cat">Audio</span>
+                        <h3 class="product-name">Studio Pro ANC Wireless Over-Ear Headphones</h3>
+                        <div class="product-meta">
+                            <span class="product-price">$210.00</span>
+                            <div class="add-to-cart-btn"
+                                onclick="addToCart('Studio Pro ANC Headphones', 210.00, 'https://media.4rgos.it/i/Argos/3131536_R_Z001A?w=750&h=440&qlt=70')">
+                                <i data-lucide="plus"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <span class="new-label">New</span>
+                    <div class="wishlist-btn"><i data-lucide="heart"></i></div>
+                    <div class="product-img-wrapper">
+                        <img src="https://tse4.mm.bing.net/th/id/OIP.D3TtMxdmaOxVCf4KKd2CagHaHa?w=500&h=500&rs=1&pid=ImgDetMain&o=7&rm=3"
+                            alt="Fashion Sunglasses">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-cat">Accessories</span>
+                        <h3 class="product-name">Nomad Polarized Aviator Sunglasses</h3>
+                        <div class="product-meta">
+                            <span class="product-price">$45.00</span>
+                            <div class="add-to-cart-btn"
+                                onclick="addToCart('Nomad Aviators', 45.00, 'https://tse4.mm.bing.net/th/id/OIP.D3TtMxdmaOxVCf4KKd2CagHaHa?w=500&h=500&rs=1&pid=ImgDetMain&o=7&rm=3')">
+                                <i data-lucide="plus"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trending Innovations Section -->
+        <section id="trendingTech">
+            <div class="section-header">
+                <h2 class="section-title">Trending Innovations</h2>
+                <p class="section-subtitle">The latest breakthroughs in tech and lifestyle.</p>
+            </div>
+
+            <div class="product-grid" id="trendingGrid">
+                <!-- Product 5 -->
+                <div class="product-card">
+                    <span class="new-label trending">Trending</span>
+                    <div class="wishlist-btn"><i data-lucide="heart"></i></div>
+                    <div class="product-img-wrapper">
+                        <img src="https://tse1.mm.bing.net/th/id/OIP.cWAXVot4HEJWHjB-1gvAAwHaE8?rs=1&pid=ImgDetMain&o=7&rm=3"
+                            alt="Smart Home Hub">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-cat">Smart Home</span>
+                        <h3 class="product-name">OmniConnect AI Smart Home Hub & Speaker</h3>
+                        <div class="product-meta">
+                            <span class="product-price">$159.00</span>
+                            <div class="add-to-cart-btn"
+                                onclick="addToCart('OmniConnect Hub', 159.00, 'https://tse1.mm.bing.net/th/id/OIP.cWAXVot4HEJWHjB-1gvAAwHaE8?rs=1&pid=ImgDetMain&o=7&rm=3')">
+                                <i data-lucide="plus"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="product-card">
+                    <span class="new-label trending">Trending</span>
+                    <div class="wishlist-btn"><i data-lucide="heart"></i></div>
+                    <div class="product-img-wrapper">
+                        <img src="https://www.maxgaming.com/bilder/artiklar/zoom/S1243_2.jpg?m=1669389612"
+                            alt="Mechanical Keyboard">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-cat">PC Parts</span>
+                        <h3 class="product-name">Quantum RGB Wireless Mechanical Keyboard</h3>
+                        <div class="product-meta">
+                            <span class="product-price">$89.99</span>
+                            <div class="add-to-cart-btn"
+                                onclick="addToCart('Quantum Keyboard', 89.99, 'https://www.maxgaming.com/bilder/artiklar/zoom/S1243_2.jpg?m=1669389612')">
+                                <i data-lucide="plus"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 7 -->
+                <div class="product-card">
+                    <span class="new-label trending">Trending</span>
+                    <div class="wishlist-btn"><i data-lucide="heart"></i></div>
+                    <div class="product-img-wrapper">
+                        <img src="https://tse4.mm.bing.net/th/id/OIP.mTa9yn98lJcWZ0HECG_8ogHaDa?rs=1&pid=ImgDetMain&o=7&rm=3"
+                            alt="4K Action Drone">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-cat">Photography</span>
+                        <h3 class="product-name">SkyGuard 4K AI Cinema Action Drone</h3>
+                        <div class="product-meta">
+                            <span class="product-price">$499.00</span>
+                            <div class="add-to-cart-btn"
+                                onclick="addToCart('SkyGuard Drone', 499.00, 'https://tse4.mm.bing.net/th/id/OIP.mTa9yn98lJcWZ0HECG_8ogHaDa?rs=1&pid=ImgDetMain&o=7&rm=3')">
+                                <i data-lucide="plus"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 8 -->
+                <div class="product-card">
+                    <span class="new-label trending">Trending</span>
+                    <div class="wishlist-btn"><i data-lucide="heart"></i></div>
+                    <div class="product-img-wrapper">
+                        <img src="https://static0.gamerantimages.com/wordpress/wp-content/uploads/2023/06/apple-vision-pro-mixed-reality-headset-announcement.jpg"
+                            alt="VR Headset">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-cat">Gaming</span>
+                        <h3 class="product-name">Vision X Pro Mixed Reality VR Headset</h3>
+                        <div class="product-meta">
+                            <span class="product-price">$599.00</span>
+                            <div class="add-to-cart-btn"
+                                onclick="addToCart('Vision X Pro VR', 599.00, 'https://static0.gamerantimages.com/wordpress/wp-content/uploads/2023/06/apple-vision-pro-mixed-reality-headset-announcement.jpg')">
+                                <i data-lucide="plus"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Global Top-Rated Finds Section -->
+        <section id="topRated">
+            <div class="section-header">
+                <h2 class="section-title">Global Top-Rated Finds</h2>
+                <p class="section-subtitle">Highest rated by our global network of verified buyers.</p>
+            </div>
+
+            <div class="product-grid" id="topRatedGrid">
+                <!-- Product 9 -->
+                <div class="product-card">
+                    <span class="new-label top-rated">Top Rated</span>
+                    <div class="wishlist-btn"><i data-lucide="heart"></i></div>
+                    <div class="product-img-wrapper">
+                        <img src="https://tse3.mm.bing.net/th/id/OIP.r2q8hLcE_IHpvAWnhYNQXgHaHa?rs=1&pid=ImgDetMain&o=7&rm=3"
+                            alt="Portable Projector">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-cat">Entertainment</span>
+                        <h3 class="product-name">Lumina Pro 4K Portable Mini Projector</h3>
+                        <div class="product-meta">
+                            <span class="product-price">$299.00</span>
+                            <div class="add-to-cart-btn"
+                                onclick="addToCart('Lumina Pro 4K Projector', 299.00, 'https://tse3.mm.bing.net/th/id/OIP.r2q8hLcE_IHpvAWnhYNQXgHaHa?rs=1&pid=ImgDetMain&o=7&rm=3')">
+                                <i data-lucide="plus"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 10 -->
+                <div class="product-card">
+                    <span class="new-label top-rated">Top Rated</span>
+                    <div class="wishlist-btn"><i data-lucide="heart"></i></div>
+                    <div class="product-img-wrapper">
+                        <img src="https://tse2.mm.bing.net/th/id/OIP.d-rdAbict4fkE5yEJJPByAHaHa?rs=1&pid=ImgDetMain&o=7&rm=3"
+                            alt="Ergonomic Chair">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-cat">Office</span>
+                        <h3 class="product-name">Zenith Ergonomic Mesh Office Chair</h3>
+                        <div class="product-meta">
+                            <span class="product-price">$345.50</span>
+                            <div class="add-to-cart-btn"
+                                onclick="addToCart('Zenith Office Chair', 345.50, 'https://tse2.mm.bing.net/th/id/OIP.d-rdAbict4fkE5yEJJPByAHaHa?rs=1&pid=ImgDetMain&o=7&rm=3')">
+                                <i data-lucide="plus"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 11 -->
+                <div class="product-card">
+                    <span class="new-label top-rated">Top Rated</span>
+                    <div class="wishlist-btn"><i data-lucide="heart"></i></div>
+                    <div class="product-img-wrapper">
+                        <img src="https://tse1.mm.bing.net/th/id/OIP.3BA4jpmWpdtQbCJXAKvxqwHaE8?rs=1&pid=ImgDetMain&o=7&rm=3"
+                            alt="Electric Scooter">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-cat">Mobility</span>
+                        <h3 class="product-name">VoltDrive S3 Foldable Electric Scooter</h3>
+                        <div class="product-meta">
+                            <span class="product-price">$420.00</span>
+                            <div class="add-to-cart-btn"
+                                onclick="addToCart('VoltDrive S3 Scooter', 420.00, 'https://tse1.mm.bing.net/th/id/OIP.3BA4jpmWpdtQbCJXAKvxqwHaE8?rs=1&pid=ImgDetMain&o=7&rm=3')">
+                                <i data-lucide="plus"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 12 -->
+                <div class="product-card">
+                    <span class="new-label top-rated">Top Rated</span>
+                    <div class="wishlist-btn"><i data-lucide="heart"></i></div>
+                    <div class="product-img-wrapper">
+                        <img src="https://tse1.mm.bing.net/th/id/OIP.48JBQ3JdMVqKUm-CwglKmgHaHa?rs=1&pid=ImgDetMain&o=7&rm=3"
+                            alt="Solar Backpack">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-cat">Outdoor</span>
+                        <h3 class="product-name">Soltrek 40L Solar Charging Backpack</h3>
+                        <div class="product-meta">
+                            <span class="product-price">$115.00</span>
+                            <div class="add-to-cart-btn"
+                                onclick="addToCart('Soltrek Solar Backpack', 115.00, 'https://tse1.mm.bing.net/th/id/OIP.48JBQ3JdMVqKUm-CwglKmgHaHa?rs=1&pid=ImgDetMain&o=7&rm=3')">
+                                <i data-lucide="plus"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Personal Wellness Tech Section -->
+        <section id="wellnessTech">
+            <div class="section-header">
+                <h2 class="section-title">Personal Wellness Tech</h2>
+                <p class="section-subtitle">Bio-hacking and recovery tools for the modern high-performer.</p>
+            </div>
+
+            <div class="product-grid" id="wellnessGrid">
+                <!-- Product 13 -->
+                <div class="product-card">
+                    <span class="new-label wellness">Wellness</span>
+                    <div class="wishlist-btn"><i data-lucide="heart"></i></div>
+                    <div class="product-img-wrapper">
+                        <img src="https://tse4.mm.bing.net/th/id/OIP.e3ororaKMHUqKAO_NkHA3QHaD1?rs=1&pid=ImgDetMain&o=7&rm=3"
+                            alt="Massage Gun">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-cat">Recovery</span>
+                        <h3 class="product-name">TheraFlow Elite Percussion Massage Gun</h3>
+                        <div class="product-meta">
+                            <span class="product-price">$189.00</span>
+                            <div class="add-to-cart-btn"
+                                onclick="addToCart('TheraFlow Massage Gun', 189.00, 'https://tse4.mm.bing.net/th/id/OIP.e3ororaKMHUqKAO_NkHA3QHaD1?rs=1&pid=ImgDetMain&o=7&rm=3')">
+                                <i data-lucide="plus"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 14 -->
+                <div class="product-card">
+                    <span class="new-label wellness">Wellness</span>
+                    <div class="wishlist-btn"><i data-lucide="heart"></i></div>
+                    <div class="product-img-wrapper">
+                        <img src="https://m.media-amazon.com/images/I/71Mlo1cLp8L.jpg" alt="Walking Pad">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-cat">Fitness</span>
+                        <h3 class="product-name">SwiftStep Pro Foldable Under-Desk Walking Pad</h3>
+                        <div class="product-meta">
+                            <span class="product-price">$320.99</span>
+                            <div class="add-to-cart-btn"
+                                onclick="addToCart('SwiftStep Walking Pad', 320.99, 'https://m.media-amazon.com/images/I/71Mlo1cLp8L.jpg')">
+                                <i data-lucide="plus"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 15 -->
+                <div class="product-card">
+                    <span class="new-label wellness">Wellness</span>
+                    <div class="wishlist-btn"><i data-lucide="heart"></i></div>
+                    <div class="product-img-wrapper">
+                        <img src="https://image.made-in-china.com/2f0j00rfsklupFgbzW/2023-Trending-Self-Cleaning-Water-Bottle-with-UV-C-Light-Sanitizer-for-Travel.webp"
+                            alt="Smart Bottle">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-cat">Hydration</span>
+                        <h3 class="product-name">HydroSmart UV-C Self-Cleaning Water Bottle</h3>
+                        <div class="product-meta">
+                            <span class="product-price">$75.00</span>
+                            <div class="add-to-cart-btn"
+                                onclick="addToCart('HydroSmart Bottle', 75.00, 'https://image.made-in-china.com/2f0j00rfsklupFgbzW/2023-Trending-Self-Cleaning-Water-Bottle-with-UV-C-Light-Sanitizer-for-Travel.webp')">
+                                <i data-lucide="plus"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 16 -->
+                <div class="product-card">
+                    <span class="new-label wellness">Wellness</span>
+                    <div class="wishlist-btn"><i data-lucide="heart"></i></div>
+                    <div class="product-img-wrapper">
+                        <img src="https://tse3.mm.bing.net/th/id/OIP.fVj4TA4AWAFSidH7vaacsAHaEp?rs=1&pid=ImgDetMain&o=7&rm=3"
+                            alt="Sleep Tracker">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-cat">Sleep</span>
+                        <h3 class="product-name">RestFull AI Under-Mattress Sleep Tracker</h3>
+                        <div class="product-meta">
+                            <span class="product-price">$149.00</span>
+                            <div class="add-to-cart-btn"
+                                onclick="addToCart('RestFull Sleep Tracker', 149.00, 'https://tse3.mm.bing.net/th/id/OIP.fVj4TA4AWAFSidH7vaacsAHaEp?rs=1&pid=ImgDetMain&o=7&rm=3')">
+                                <i data-lucide="plus"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Digital Creator Studio Section -->
+        <section id="creatorStudio">
+            <div class="section-header">
+                <h2 class="section-title">Digital Creator Studio</h2>
+                <p class="section-subtitle">Professional-grade equipment for streamers, podcasters, and designers.</p>
+            </div>
+
+            <div class="product-grid" id="creatorGrid">
+                <!-- Product 17 -->
+                <div class="product-card">
+                    <span class="new-label creator">Creator</span>
+                    <div class="wishlist-btn"><i data-lucide="heart"></i></div>
+                    <div class="product-img-wrapper">
+                        <img src="https://d1aeri3ty3izns.cloudfront.net/media/89/896482/1200/preview.jpg"
+                            alt="Creator Microphone">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-cat">Audio</span>
+                        <h3 class="product-name">ProCast USB Condenser Studio Microphone</h3>
+                        <div class="product-meta">
+                            <span class="product-price">$129.00</span>
+                            <div class="add-to-cart-btn"
+                                onclick="addToCart('ProCast Microphone', 129.00, 'https://d1aeri3ty3izns.cloudfront.net/media/89/896482/1200/preview.jpg')">
+                                <i data-lucide="plus"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 18 -->
+                <div class="product-card">
+                    <span class="new-label creator">Creator</span>
+                    <div class="wishlist-btn"><i data-lucide="heart"></i></div>
+                    <div class="product-img-wrapper">
+                        <img src="https://tse1.mm.bing.net/th/id/OIP.a24CWVe8PIOSeJOfjj0j6wHaHa?rs=1&pid=ImgDetMain&o=7&rm=3"
+                            alt="Ring Light">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-cat">Lighting</span>
+                        <h3 class="product-name">AuraLight 18" Pro RGB Ring Light</h3>
+                        <div class="product-meta">
+                            <span class="product-price">$89.50</span>
+                            <div class="add-to-cart-btn"
+                                onclick="addToCart('AuraLight Ring Light', 89.50, 'https://tse1.mm.bing.net/th/id/OIP.a24CWVe8PIOSeJOfjj0j6wHaHa?rs=1&pid=ImgDetMain&o=7&rm=3')">
+                                <i data-lucide="plus"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 19 -->
+                <div class="product-card">
+                    <span class="new-label creator">Creator</span>
+                    <div class="wishlist-btn"><i data-lucide="heart"></i></div>
+                    <div class="product-img-wrapper">
+                        <img src="https://static.slickdealscdn.com/attachment/2/5/4/6/2/4/15781164.attach"
+                            alt="Pro Monitor">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-cat">Computing</span>
+                        <h3 class="product-name">UltraVision 34" Curved 4K Content Studio Monitor</h3>
+                        <div class="product-meta">
+                            <span class="product-price">$549.00</span>
+                            <div class="add-to-cart-btn"
+                                onclick="addToCart('UltraVision Monitor', 549.00, 'https://static.slickdealscdn.com/attachment/2/5/4/6/2/4/15781164.attach')">
+                                <i data-lucide="plus"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 20 -->
+                <div class="product-card">
+                    <span class="new-label creator">Creator</span>
+                    <div class="wishlist-btn"><i data-lucide="heart"></i></div>
+                    <div class="product-img-wrapper">
+                        <img src="https://tse3.mm.bing.net/th/id/OIP.d3ubeyGKfLCPBi0Q6fR3SAHaHa?rs=1&pid=ImgDetMain&o=7&rm=3"
+                            alt="Pro Headphones">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-cat">Audio</span>
+                        <h3 class="product-name">SonicMaster Reference Studio Headphones</h3>
+                        <div class="product-meta">
+                            <span class="product-price">$210.00</span>
+                            <div class="add-to-cart-btn"
+                                onclick="addToCart('SonicMaster Headphones', 210.00, 'https://tse3.mm.bing.net/th/id/OIP.d3ubeyGKfLCPBi0Q6fR3SAHaHa?rs=1&pid=ImgDetMain&o=7&rm=3')">
+                                <i data-lucide="plus"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Eco-Friendly Essentials Section -->
+        <section id="ecoFriendly">
+            <div class="section-header">
+                <h2 class="section-title">Eco-Friendly Essentials</h2>
+                <p class="section-subtitle">Sustainable technology and accessories for a greener future.</p>
+            </div>
+
+            <div class="product-grid" id="ecoGrid">
+                <!-- Product 21 -->
+                <div class="product-card">
+                    <span class="new-label eco">Eco-Friendly</span>
+                    <div class="wishlist-btn"><i data-lucide="heart"></i></div>
+                    <div class="product-img-wrapper">
+                        <img src="https://th.bing.com/th/id/R.e39363281dc69eb12214b5bd74869d75?rik=ZExjUueWPj1zAw&riu=http%3a%2f%2fabrandz.com%2fcdn%2fshop%2fproducts%2fa5f242612c03d4131bc1dea4ad4d62dc_grande.jpg%3fv%3d1613550386&ehk=Tr7zj1isd4nnxD72vbv9UqhW2aALJnA31p8lMKKo0WQ%3d&risl=&pid=ImgRaw&r=0"
+                            alt="Bamboo Mouse">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-cat">Computing</span>
+                        <h3 class="product-name">Eco-Cycle Bamboo Wood Ergonomic Mouse</h3>
+                        <div class="product-meta">
+                            <span class="product-price">$45.00</span>
+                            <div class="add-to-cart-btn"
+                                onclick="addToCart('Eco-Cycle Bamboo Mouse', 45.00, 'https://th.bing.com/th/id/R.e39363281dc69eb12214b5bd74869d75?rik=ZExjUueWPj1zAw&riu=http%3a%2f%2fabrandz.com%2fcdn%2fshop%2fproducts%2fa5f242612c03d4131bc1dea4ad4d62dc_grande.jpg%3fv%3d1613550386&ehk=Tr7zj1isd4nnxD72vbv9UqhW2aALJnA31p8lMKKo0WQ%3d&risl=&pid=ImgRaw&r=0')">
+                                <i data-lucide="plus"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 22 -->
+                <div class="product-card">
+                    <span class="new-label eco">Eco-Friendly</span>
+                    <div class="wishlist-btn"><i data-lucide="heart"></i></div>
+                    <div class="product-img-wrapper">
+                        <img src="https://tse1.mm.bing.net/th/id/OIP.k6WXZkQrFcilLYmx8JghngHaHa?rs=1&pid=ImgDetMain&o=7&rm=3"
+                            alt="Solar Power Station">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-cat">Energy</span>
+                        <h3 class="product-name">Solar-Powered 500W Portable Power Station</h3>
+                        <div class="product-meta">
+                            <span class="product-price">$249.00</span>
+                            <div class="add-to-cart-btn"
+                                onclick="addToCart('Solar Power Station', 249.00, 'https://tse1.mm.bing.net/th/id/OIP.k6WXZkQrFcilLYmx8JghngHaHa?rs=1&pid=ImgDetMain&o=7&rm=3')">
+                                <i data-lucide="plus"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 23 -->
+                <div class="product-card">
+                    <span class="new-label eco">Eco-Friendly</span>
+                    <div class="wishlist-btn"><i data-lucide="heart"></i></div>
+                    <div class="product-img-wrapper">
+                        <img src="https://tse4.mm.bing.net/th/id/OIP.0Z7ARWBbsPzExySTdR2teAHaHa?rs=1&pid=ImgDetMain&o=7&rm=3"
+                            alt="Vegan Leather Sleeve">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-cat">Accessories</span>
+                        <h3 class="product-name">Compostable Vegan Leather Laptop Sleeve</h3>
+                        <div class="product-meta">
+                            <span class="product-price">$59.00</span>
+                            <div class="add-to-cart-btn"
+                                onclick="addToCart('Vegan Leather Sleeve', 59.00, 'https://tse4.mm.bing.net/th/id/OIP.0Z7ARWBbsPzExySTdR2teAHaHa?rs=1&pid=ImgDetMain&o=7&rm=3')">
+                                <i data-lucide="plus"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 24 -->
+                <div class="product-card">
+                    <span class="new-label eco">Eco-Friendly</span>
+                    <div class="wishlist-btn"><i data-lucide="heart"></i></div>
+                    <div class="product-img-wrapper">
+                        <img src="https://tse3.mm.bing.net/th/id/OIP.PpBUV2fpFWKhpWOVALh35QHaEK?rs=1&pid=ImgDetMain&o=7&rm=3"
+                            alt="Recycled Phone Case">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-cat">Mobile</span>
+                        <h3 class="product-name">Recycled Ocean Plastic Waterproof Phone Case</h3>
+                        <div class="product-meta">
+                            <span class="product-price">$29.99</span>
+                            <div class="add-to-cart-btn"
+                                onclick="addToCart('Ocean Plastic Case', 29.99, 'https://tse3.mm.bing.net/th/id/OIP.PpBUV2fpFWKhpWOVALh35QHaEK?rs=1&pid=ImgDetMain&o=7&rm=3')">
+                                <i data-lucide="plus"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Next-Gen Gaming Gear Section -->
+        <section id="gamingGear">
+            <div class="section-header">
+                <h2 class="section-title">Next-Gen Gaming Gear</h2>
+                <p class="section-subtitle">Level up your performance with professional-grade gaming peripherals.</p>
+            </div>
+
+            <div class="product-grid" id="gamingGrid">
+                <!-- Product 25 -->
+                <div class="product-card">
+                    <span class="new-label gaming">Gaming</span>
+                    <div class="wishlist-btn"><i data-lucide="heart"></i></div>
+                    <div class="product-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?q=80&w=2070&auto=format&fit=crop"
+                            alt="OLED Gaming Monitor">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-cat">Displays</span>
+                        <h3 class="product-name">Ultrawide 49" Curved OLED 240Hz Gaming Monitor</h3>
+                        <div class="product-meta">
+                            <span class="product-price">$1,299.00</span>
+                            <div class="add-to-cart-btn"
+                                onclick="addToCart('49 inch OLED Monitor', 1299.00, 'https://images.unsplash.com/photo-1593305841991-05c297ba4575?q=80&w=2070&auto=format&fit=crop')">
+                                <i data-lucide="plus"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 26 -->
+                <div class="product-card">
+                    <span class="new-label gaming">Gaming</span>
+                    <div class="wishlist-btn"><i data-lucide="heart"></i></div>
+                    <div class="product-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=2070&auto=format&fit=crop"
+                            alt="Racing Simulator">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-cat">Sim-Racing</span>
+                        <h3 class="product-name">Haptic Feedback Racing Simulator Pro Cockpit</h3>
+                        <div class="product-meta">
+                            <span class="product-price">$850.00</span>
+                            <div class="add-to-cart-btn"
+                                onclick="addToCart('Racing Sim Cockpit', 850.00, 'https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=2070&auto=format&fit=crop')">
+                                <i data-lucide="plus"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 27 -->
+                <div class="product-card">
+                    <span class="new-label gaming">Gaming</span>
+                    <div class="wishlist-btn"><i data-lucide="heart"></i></div>
+                    <div class="product-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?q=80&w=2070&auto=format&fit=crop"
+                            alt="Capture Card">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-cat">Streaming</span>
+                        <h3 class="product-name">ProStream 4K Ultra-Low Latency Capture Card</h3>
+                        <div class="product-meta">
+                            <span class="product-price">$175.00</span>
+                            <div class="add-to-cart-btn"
+                                onclick="addToCart('ProStream Capture Card', 175.00, 'https://images.unsplash.com/photo-1587202372775-e229f172b9d7?q=80&w=2070&auto=format&fit=crop')">
+                                <i data-lucide="plus"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 28 -->
+                <div class="product-card">
+                    <span class="new-label gaming">Gaming</span>
+                    <div class="wishlist-btn"><i data-lucide="heart"></i></div>
+                    <div class="product-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1614624532983-4ce03382d63d?q=80&w=2070&auto=format&fit=crop"
+                            alt="Gaming PC Case">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-cat">PC Hardware</span>
+                        <h3 class="product-name">Nebula RGB Fluid-Cooled Studio Gaming PC Case</h3>
+                        <div class="product-meta">
+                            <span class="product-price">$210.00</span>
+                            <div class="add-to-cart-btn"
+                                onclick="addToCart('Nebula PC Case', 210.00, 'https://images.unsplash.com/photo-1614624532983-4ce03382d63d?q=80&w=2070&auto=format&fit=crop')">
+                                <i data-lucide="plus"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ── Footer ── -->
+    <footer style="background: #fff; padding: 80px 0 40px; border-top: 1px solid #e5e7eb;">
+        <div class="container footer-inner"
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px;">
+            <div class="footer-col">
+                <a href="Index.html" class="logo" style="margin-bottom: 20px; display: block;">Hub<span>Mart</span></a>
+                <p style="color: #64748b; font-size: 0.9rem; line-height: 1.6;">Global sourcing simplified. Connect with
+                    verified manufacturers and secure your supply chain today.</p>
+                <div style="display: flex; gap: 15px; margin-top: 20px;">
+                    <i data-lucide="facebook" style="width: 20px; color: #64748b; cursor: pointer;"></i>
+                    <i data-lucide="twitter" style="width: 20px; color: #64748b; cursor: pointer;"></i>
+                    <i data-lucide="linkedin" style="width: 20px; color: #64748b; cursor: pointer;"></i>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4 style="font-family: 'Outfit', sans-serif; font-weight: 700; margin-bottom: 20px;">Platform</h4>
+                <ul style="list-style: none; padding: 0; line-height: 2;">
+                    <li><a href="Index.html" style="color: #64748b; text-decoration: none; font-size: 0.9rem;">Home</a>
+                    </li>
+                    <li><a href="ready-to-ship.html"
+                            style="color: #64748b; text-decoration: none; font-size: 0.9rem;">Ready to Ship</a></li>
+                    <li><a href="Todays deals.html"
+                            style="color: #64748b; text-decoration: none; font-size: 0.9rem;">Deals</a></li>
+                    <li><a href="New arrival.html" style="color: #64748b; text-decoration: none; font-size: 0.9rem;">New
+                            Arrivals</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 style="font-family: 'Outfit', sans-serif; font-weight: 700; margin-bottom: 20px;">Resources</h4>
+                <ul style="list-style: none; padding: 0; line-height: 2;">
+                    <li><a href="#" style="color: #64748b; text-decoration: none; font-size: 0.9rem;">Help Center</a>
+                    </li>
+                    <li><a href="#" style="color: #64748b; text-decoration: none; font-size: 0.9rem;">Verified
+                            Suppliers</a></li>
+                    <li><a href="#" style="color: #64748b; text-decoration: none; font-size: 0.9rem;">Logistics
+                            Partners</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 style="font-family: 'Outfit', sans-serif; font-weight: 700; margin-bottom: 20px;">Newsletter</h4>
+                <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 15px;">Get the latest product news and
+                    market trends.</p>
+                <div style="display: flex; gap: 10px;">
+                    <input type="email" placeholder="Email" class="form-control" style="background: #f8fafc;">
+                    <button class="confirm-btn">Join</button>
+                </div>
+            </div>
+        </div>
+        <div class="container"
+            style="margin-top: 60px; padding-top: 30px; border-top: 1px solid #f1f5f9; text-align: center; color: #94a3b8; font-size: 0.8rem;">
+            &copy; 2026 HubMart Global. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- ── Elite Membership Modal ── -->
+    <div class="premium-auth-modal" id="membershipModal">
+        <div class="premium-auth-content">
+            <i data-lucide="x" class="close-premium-modal" id="closeMembershipModal"></i>
+            <div class="premium-auth-left">
+                <h2>Join HubMart Elite</h2>
+                <p>Get exclusive access to verified global suppliers, wholesale pricing, and priority shipping.</p>
+                <ul class="premium-benefits">
+                    <li><i data-lucide="check-circle" class="benefit-icon"></i> 0% Transaction Fees</li>
+                    <li><i data-lucide="check-circle" class="benefit-icon"></i> Dedicated Account Manager</li>
+                    <li><i data-lucide="check-circle" class="benefit-icon"></i> 2-Day Air Freight</li>
+                </ul>
+            </div>
+            <div class="premium-auth-right">
+                <h3>Elite Application</h3>
+                <form id="membershipForm" class="premium-form">
+                    <div class="form-row">
+                        <div class="form-group-p" style="flex:1">
+                            <label>Company Name</label>
+                            <input type="text" placeholder="Global Tech Ltd" required>
+                        </div>
+                        <div class="form-group-p" style="flex:1">
+                            <label>Business Type</label>
+                            <select required>
+                                <option>Retailer</option>
+                                <option>Wholesaler</option>
+                                <option>Distributor</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group-p" style="margin-top:15px">
+                        <label>Business Email</label>
+                        <input type="email" placeholder="purchasing@company.com" required>
+                    </div>
+                    <button type="submit" class="premium-submit" style="margin-top:20px">Apply for Elite
+                        Membership</button>
+                    <p class="terms-text">By applying, you agree to the Elite Terms & Conditions.</p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── Back to Top ── -->
+    <button id="backToTop" class="back-to-top" title="Back to Top" onclick="scrollToTop()">
+        <i data-lucide="arrow-up"></i>
+    </button>
+
+    <script>
+        // Initialize Lucide
+        lucide.createIcons();
+
+        // Header Sticky & Back to Top
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('.main-header');
+            if (header) {
+                if (window.scrollY > 40) header.classList.add('sticky');
+                else header.classList.remove('sticky');
+            }
+
+            const btt = document.getElementById('backToTop');
+            if (btt) {
+                if (window.scrollY > 300) btt.classList.add('active');
+                else btt.classList.remove('active');
+            }
+        });
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Elite Modal
+        window.openMembership = function () {
+            document.getElementById('membershipModal').classList.add('active');
+        };
+        window.closeMembership = function () {
+            document.getElementById('membershipModal').classList.remove('active');
+        };
+        document.getElementById('closeMembershipModal').onclick = closeMembership;
+
+        // Form Submit
+        document.getElementById('membershipForm').onsubmit = (e) => {
+            e.preventDefault();
+            const right = document.querySelector('.premium-auth-right');
+            right.innerHTML = `
+                <div style="text-align:center; padding: 40px 0;">
+                    <div style="width: 60px; height: 60px; background: #f0fdf4; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+                        <i data-lucide="check" style="color: #16a34a; width: 30px;"></i>
+                    </div>
+                    <h2>Application Sent!</h2>
+                    <p style="color: #64748b; margin-top: 10px;">Our account managers will review your application within 24 hours.</p>
+                    <button onclick="closeMembership()" class="confirm-btn" style="margin-top: 25px;">Done</button>
+                </div>
+            `;
+            lucide.createIcons();
+        };
+
+        // Search Suggestions Implementation
+        const searchInput = document.getElementById('searchInput');
+        const searchResults = document.getElementById('searchResults');
+
+        if (searchInput) {
+            searchInput.addEventListener('input', (e) => {
+                const query = e.target.value.toLowerCase().trim();
+                if (query.length < 1) {
+                    searchResults.classList.remove('active');
+                    return;
+                }
+
+                // Mock search for categories and popular items
+                const categories = ['Gaming', 'Eco-Friendly', 'Wellness', 'Electronics', 'Footwear'];
+                const matchedCats = categories.filter(c => c.toLowerCase().includes(query));
+
+                let suggestions = matchedCats.map(cat => `
+                    <div class="search-result-item" style="padding: 12px; cursor: pointer; border-bottom: 1px solid rgba(0,0,0,0.05);" onclick="location.href='#'">
+                        <div style="display:flex; align-items:center; gap:12px;">
+                            <i data-lucide="tag" style="width:16px; opacity:0.6;"></i>
+                            <span>Browse <strong>${cat}</strong> in New Arrivals</span>
+                        </div>
+                    </div>
+                `).join('');
+
+                if (suggestions === '') {
+                    suggestions = `
+                        <div class="search-result-item" style="padding: 12px; cursor: pointer; border-bottom: 1px solid rgba(0,0,0,0.05);" onclick="location.href='#'">
+                            <div style="display:flex; align-items:center; gap:12px;">
+                                <i data-lucide="search" style="width:16px; opacity:0.6;"></i>
+                                <span>Search for "<strong>${query}</strong>"</span>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                searchResults.innerHTML = suggestions;
+                if (window.lucide) lucide.createIcons();
+                searchResults.classList.add('active');
+            });
+        }
+
+    </script>
+</body>
+
+</html>

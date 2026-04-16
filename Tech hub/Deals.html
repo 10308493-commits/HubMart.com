@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Deals - ShopEase</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="global.css">
+    <link rel="stylesheet" href="shop.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <script>
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+    </script>
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <a href="Index.html">ShopEase</a>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="Index.html">Home</a></li>
+                <li><a href="Shop.html">Shop</a></li>
+                <li><a href="Category.html">Categories</a></li>
+                <li><a href="Deals.html" class="active">Deals</a></li>
+                <li><a href="#">Admin</a></li>
+                <li><a href="Contact.html">Contact</a></li>
+            </ul>
+            <div class="search-box">
+                <div class="search-input-wrapper">
+                    <input type="text" id="product-search" placeholder="Search deals..."
+                        oninput="handleSearch(this.value)">
+                    <div id="search-results" class="search-results-dropdown"></div>
+                </div>
+                <button onclick="performSearch()"><i class="fas fa-search"></i></button>
+            </div>
+            <div class="nav-icons">
+                <div class="cart" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cart-count">0</span>
+                </div>
+                <div class="account-wrapper" onclick="handleAccountClick()">
+                    <div class="account">
+                        <i class="fas fa-user"></i>
+                        <span id="nav-user-name" class="nav-user-name"></span>
+                        <div class="dropdown" id="account-dropdown">
+                            <div id="guest-options">
+                                <a href="#" onclick="event.stopPropagation(); openAuthModal('login')">Login</a>
+                                <a href="#" onclick="event.stopPropagation(); openAuthModal('register')">Register</a>
+                            </div>
+                            <div id="user-options" style="display: none;">
+                                <a href="#">My Orders</a>
+                                <a href="#" onclick="logout()">Logout</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-toggle" onclick="toggleMenu()">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Flash Deals Section -->
+    <section class="flash-deals">
+        <div class="container">
+            <div class="flash-deals-header">
+                <h2><i class="fas fa-bolt"></i> Flash Deals</h2>
+                <p class="flash-subtitle">Limited time offers - Hurry before they're gone!</p>
+            </div>
+            <div class="flash-deals-grid">
+                <!-- Flash Deal 1 -->
+                <article class="flash-deal-card">
+                    <div class="flash-discount">-50%</div>
+                    <div class="flash-image">
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e"
+                            alt="Premium Headphones">
+                    </div>
+                    <div class="flash-info">
+                        <h3>Premium Headphones</h3>
+                        <div class="flash-price">
+                            <span class="flash-current">£49.99</span>
+                            <span class="flash-original">£99.99</span>
+                        </div>
+                        <div class="flash-stock">
+                            <span class="stock-indicator"><i class="fas fa-box"></i> Only 5 left!</span>
+                            <div class="stock-progress">
+                                <div class="stock-bar" style="width: 15%;"></div>
+                            </div>
+                        </div>
+                        <div class="flash-countdown">
+                            <span class="countdown-label">Ends in:</span>
+                            <div class="countdown-timer" data-endtime="2026-01-15T23:59:59">
+                                <span class="hours">02</span>:<span class="minutes">45</span>:<span
+                                    class="seconds">30</span>
+                            </div>
+                        </div>
+                        <button class="flash-add-btn"
+                            onclick="addToCart('Premium Headphones', 49.99, 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e')">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Flash Deal 2 -->
+                <article class="flash-deal-card">
+                    <div class="flash-discount">-40%</div>
+                    <div class="flash-image">
+                        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30" alt="Smart Watch">
+                    </div>
+                    <div class="flash-info">
+                        <h3>Smart Watch Pro</h3>
+                        <div class="flash-price">
+                            <span class="flash-current">£89.99</span>
+                            <span class="flash-original">£149.99</span>
+                        </div>
+                        <div class="flash-stock">
+                            <span class="stock-indicator"><i class="fas fa-box"></i> Only 3 left!</span>
+                            <div class="stock-progress">
+                                <div class="stock-bar" style="width: 8%;"></div>
+                            </div>
+                        </div>
+                        <div class="flash-countdown">
+                            <span class="countdown-label">Ends in:</span>
+                            <div class="countdown-timer" data-endtime="2026-01-15T23:59:59">
+                                <span class="hours">01</span>:<span class="minutes">22</span>:<span
+                                    class="seconds">15</span>
+                            </div>
+                        </div>
+                        <button class="flash-add-btn"
+                            onclick="addToCart('Smart Watch Pro', 89.99, 'https://images.unsplash.com/photo-1523275335684-37898b6baf30')">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Flash Deal 3 -->
+                <article class="flash-deal-card">
+                    <div class="flash-discount">-60%</div>
+                    <div class="flash-image">
+                        <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f" alt="Camera">
+                    </div>
+                    <div class="flash-info">
+                        <h3>Digital Camera</h3>
+                        <div class="flash-price">
+                            <span class="flash-current">£119.99</span>
+                            <span class="flash-original">£299.99</span>
+                        </div>
+                        <div class="flash-stock">
+                            <span class="stock-indicator"><i class="fas fa-box"></i> Only 2 left!</span>
+                            <div class="stock-progress">
+                                <div class="stock-bar" style="width: 5%;"></div>
+                            </div>
+                        </div>
+                        <div class="flash-countdown">
+                            <span class="countdown-label">Ends in:</span>
+                            <div class="countdown-timer" data-endtime="2026-01-15T23:59:59">
+                                <span class="hours">00</span>:<span class="minutes">58</span>:<span
+                                    class="seconds">45</span>
+                            </div>
+                        </div>
+                        <button class="flash-add-btn"
+                            onclick="addToCart('Digital Camera', 119.99, 'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f')">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Flash Deal 4 -->
+                <article class="flash-deal-card">
+                    <div class="flash-discount">-35%</div>
+                    <div class="flash-image">
+                        <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12" alt="Smart Watch">
+                    </div>
+                    <div class="flash-info">
+                        <h3>Fitness Tracker</h3>
+                        <div class="flash-price">
+                            <span class="flash-current">£64.99</span>
+                            <span class="flash-original">£99.99</span>
+                        </div>
+                        <div class="flash-stock">
+                            <span class="stock-indicator"><i class="fas fa-box"></i> Only 8 left!</span>
+                            <div class="stock-progress">
+                                <div class="stock-bar" style="width: 25%;"></div>
+                            </div>
+                        </div>
+                        <div class="flash-countdown">
+                            <span class="countdown-label">Ends in:</span>
+                            <div class="countdown-timer" data-endtime="2026-01-15T23:59:59">
+                                <span class="hours">03</span>:<span class="minutes">12</span>:<span
+                                    class="seconds">08</span>
+                            </div>
+                        </div>
+                        <button class="flash-add-btn"
+                            onclick="addToCart('Fitness Tracker', 64.99, 'https://images.unsplash.com/photo-1546868871-7041f2a55e12')">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Discounted Products Grid Section -->
+    <section class="discounted-products">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-tag"></i> Discounted Products</h2>
+                <p class="section-subtitle">Great deals on premium products - Save big!</p>
+            </div>
+            <div class="discounted-products-grid">
+                <!-- Product 1 -->
+                <article class="discount-product-card">
+                    <div class="discount-product-image">
+                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff" alt="Red Nike Shoes">
+                        <span class="discount-badge">-30% OFF</span>
+                        <button class="wishlist-btn" onclick="toggleWishlist(this)">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="discount-product-info">
+                        <h3>Red Nike Running Shoes</h3>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span>(124 reviews)</span>
+                        </div>
+                        <div class="price-container">
+                            <span class="original-price">£129.99</span>
+                            <span class="discounted-price">£90.99</span>
+                            <span class="save-badge">Save £39</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="add-to-cart-btn"
+                                onclick="addToCart('Red Nike Running Shoes', 90.99, 'https://images.unsplash.com/photo-1542291026-7eec264c27ff')">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                            <button class="view-details-btn">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Product 2 -->
+                <article class="discount-product-card">
+                    <div class="discount-product-image">
+                        <img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad" alt="Perfume">
+                        <span class="discount-badge">-45% OFF</span>
+                        <button class="wishlist-btn" onclick="toggleWishlist(this)">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="discount-product-info">
+                        <h3>Luxury Perfume Set</h3>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>(89 reviews)</span>
+                        </div>
+                        <div class="price-container">
+                            <span class="original-price">£79.99</span>
+                            <span class="discounted-price">£43.99</span>
+                            <span class="save-badge">Save £36</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="add-to-cart-btn"
+                                onclick="addToCart('Luxury Perfume Set', 43.99, 'https://images.unsplash.com/photo-1585386959984-a4155224a1ad')">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                            <button class="view-details-btn">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Product 3 -->
+                <article class="discount-product-card">
+                    <div class="discount-product-image">
+                        <img src="https://m.media-amazon.com/images/I/715ZUL-xNCL._SL1500_.jpg" alt="Cosmetics">
+                        <span class="discount-badge">-25% OFF</span>
+                        <button class="wishlist-btn" onclick="toggleWishlist(this)">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="discount-product-info">
+                        <h3>Premium Cosmetics Kit</h3>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                            <span>(56 reviews)</span>
+                        </div>
+                        <div class="price-container">
+                            <span class="original-price">£59.99</span>
+                            <span class="discounted-price">£44.99</span>
+                            <span class="save-badge">Save £15</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="add-to-cart-btn"
+                                onclick="addToCart('Premium Cosmetics Kit', 44.99, 'https://m.media-amazon.com/images/I/715ZUL-xNCL._SL1500_.jpg')">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                            <button class="view-details-btn">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Product 4 -->
+                <article class="discount-product-card">
+                    <div class="discount-product-image">
+                        <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f" alt="Sunglasses">
+                        <span class="discount-badge">-50% OFF</span>
+                        <button class="wishlist-btn" onclick="toggleWishlist(this)">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="discount-product-info">
+                        <h3>Designer Sunglasses</h3>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span>(203 reviews)</span>
+                        </div>
+                        <div class="price-container">
+                            <span class="original-price">£199.99</span>
+                            <span class="discounted-price">£99.99</span>
+                            <span class="save-badge">Save £100</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="add-to-cart-btn"
+                                onclick="addToCart('Designer Sunglasses', 99.99, 'https://images.unsplash.com/photo-1572635196237-14b3f281503f')">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                            <button class="view-details-btn">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Product 5 -->
+                <article class="discount-product-card">
+                    <div class="discount-product-image">
+                        <img src="https://static.vecteezy.com/system/resources/previews/021/594/313/large_2x/white-running-sport-shoes-png.png"
+                            alt="Sports Shoes">
+                        <span class="discount-badge">-35% OFF</span>
+                        <button class="wishlist-btn" onclick="toggleWishlist(this)">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="discount-product-info">
+                        <h3>White Sports Shoes</h3>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>(312 reviews)</span>
+                        </div>
+                        <div class="price-container">
+                            <span class="original-price">£89.99</span>
+                            <span class="discounted-price">£58.49</span>
+                            <span class="save-badge">Save £31.50</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="add-to-cart-btn"
+                                onclick="addToCart('White Sports Shoes', 58.49, 'https://static.vecteezy.com/system/resources/previews/021/594/313/large_2x/white-running-sport-shoes-png.png')">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                            <button class="view-details-btn">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Product 6 -->
+                <article class="discount-product-card">
+                    <div class="discount-product-image">
+                        <img src="https://i5.walmartimages.com/seo/Worgeous-Assorted-Tool-Set-Educational-Children-Toy-for-Playing-ABS-Material-Fun-Learning-Experience-3-Pieces_41a8631f-83c2-4382-a5b2-aa4cd107d38a.341d44d0c71045b87b8b59b3efc99eaa.jpeg"
+                            alt="Kids Toys">
+                        <span class="discount-badge">-40% OFF</span>
+                        <button class="wishlist-btn" onclick="toggleWishlist(this)">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="discount-product-info">
+                        <h3>Educational Kids Toys Set</h3>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                            <span>(78 reviews)</span>
+                        </div>
+                        <div class="price-container">
+                            <span class="original-price">£49.99</span>
+                            <span class="discounted-price">£29.99</span>
+                            <span class="save-badge">Save £20</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="add-to-cart-btn"
+                                onclick="addToCart('Educational Kids Toys Set', 29.99, 'https://i5.walmartimages.com/seo/Worgeous-Assorted-Tool-Set-Educational-Children-Toy-for-Playing-ABS-Material-Fun-Learning-Experience-3-Pieces_41a8631f-83c2-4382-a5b2-aa4cd107d38a.341d44d0c71045b87b8b59b3efc99eaa.jpeg')">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                            <button class="view-details-btn">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Product 7 -->
+                <article class="discount-product-card">
+                    <div class="discount-product-image">
+                        <img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400/64412f102341239.5f342fad4b812.jpg"
+                            alt="Water Bottle">
+                        <span class="discount-badge">-20% OFF</span>
+                        <button class="wishlist-btn" onclick="toggleWishlist(this)">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="discount-product-info">
+                        <h3>Premium Water Bottle</h3>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>(445 reviews)</span>
+                        </div>
+                        <div class="price-container">
+                            <span class="original-price">£24.99</span>
+                            <span class="discounted-price">£19.99</span>
+                            <span class="save-badge">Save £5</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="add-to-cart-btn"
+                                onclick="addToCart('Premium Water Bottle', 19.99, 'https://mir-s3-cdn-cf.behance.net/project_modules/1400/64412f102341239.5f342fad4b812.jpg')">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                            <button class="view-details-btn">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Product 8 -->
+                <article class="discount-product-card">
+                    <div class="discount-product-image">
+                        <img src="https://asset.scott-sports.com/276/2767351561_1575524_png_zoom_5.jpg?signature=8d994516d8b2896c833b165ed6909b1dab1ae20f7a4efef654a11d3051ce6fdb"
+                            alt="Backpack">
+                        <span class="discount-badge">-55% OFF</span>
+                        <button class="wishlist-btn" onclick="toggleWishlist(this)">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="discount-product-info">
+                        <h3>Travel Backpack Pro</h3>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <i class="far fa-star"></i>
+                            <span>(167 reviews)</span>
+                        </div>
+                        <div class="price-container">
+                            <span class="original-price">£149.99</span>
+                            <span class="discounted-price">£67.49</span>
+                            <span class="save-badge">Save £82.50</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="add-to-cart-btn"
+                                onclick="addToCart('Travel Backpack Pro', 67.49, 'https://asset.scott-sports.com/276/2767351561_1575524_png_zoom_5.jpg?signature=8d994516d8b2896c833b165ed6909b1dab1ae20f7a4efef654a11d3051ce6fdb')">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                            <button class="view-details-btn">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Free Shipping / Bonus Offers Banner -->
+    <section class="shipping-banner">
+        <div class="container">
+            <div class="shipping-offers">
+                <div class="shipping-offer">
+                    <i class="fas fa-truck"></i>
+                    <div class="offer-text">
+                        <span class="offer-title">Free Shipping</span>
+                        <span class="offer-desc">On orders over £50</span>
+                    </div>
+                </div>
+                <div class="shipping-offer">
+                    <i class="fas fa-gift"></i>
+                    <div class="offer-text">
+                        <span class="offer-title">Free Gift</span>
+                        <span class="offer-desc">On orders over £100</span>
+                    </div>
+                </div>
+                <div class="shipping-offer">
+                    <i class="fas fa-bolt"></i>
+                    <div class="offer-text">
+                        <span class="offer-title">Express Delivery</span>
+                        <span class="offer-desc">Get it tomorrow - £9.99</span>
+                    </div>
+                </div>
+                <div class="shipping-offer">
+                    <i class="fas fa-undo"></i>
+                    <div class="offer-text">
+                        <span class="offer-title">Easy Returns</span>
+                        <span class="offer-desc">30-day return policy</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Coupon & Promo Code Section -->
+    <section class="coupon-section">
+        <div class="container">
+            <div class="coupon-container">
+                <div class="coupon-header">
+                    <i class="fas fa-tag"></i>
+                    <h3>Have a Promo Code?</h3>
+                </div>
+                <div class="coupon-input-group">
+                    <input type="text" id="promo-code" placeholder="Enter your promo code">
+                    <button onclick="applyPromoCode()">Apply</button>
+                </div>
+                <div id="coupon-message" class="coupon-message"></div>
+                <div class="coupon-terms">
+                    <details>
+                        <summary>Terms & Conditions</summary>
+                        <ul>
+                            <li>Only one promo code can be used per order</li>
+                            <li>Promo codes cannot be combined with other offers</li>
+                            <li>Discount applies to eligible items only</li>
+                            <li>Promo codes have expiration dates</li>
+                        </ul>
+                    </details>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Top Rated Deals Section -->
+    <section class="top-rated-section">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-star"></i> Top Rated Deals</h2>
+                <p class="section-subtitle">Best-reviewed products at amazing prices</p>
+            </div>
+            <div class="top-rated-grid">
+                <!-- Top Rated Product 1 -->
+                <article class="top-rated-card">
+                    <div class="top-rated-image">
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e"
+                            alt="Wireless Headphones">
+                        <div class="rating-badge">
+                            <i class="fas fa-star"></i>
+                            <span>4.9</span>
+                        </div>
+                    </div>
+                    <div class="top-rated-info">
+                        <h4>Wireless Headphones Pro</h4>
+                        <div class="customer-testimonial">
+                            <p>"Amazing sound quality! Best purchase I've made this year."</p>
+                            <span class="reviewer">- Sarah M., Verified Buyer</span>
+                        </div>
+                        <div class="top-rated-pricing">
+                            <span class="top-original">£79.99</span>
+                            <span class="top-discounted">£59.99</span>
+                            <span class="top-savings">Save £20</span>
+                        </div>
+                        <button class="quick-add-btn"
+                            onclick="addToCart('Wireless Headphones Pro', 59.99, 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e')">
+                            <i class="fas fa-shopping-cart"></i> Quick Add
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Top Rated Product 2 -->
+                <article class="top-rated-card">
+                    <div class="top-rated-image">
+                        <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12" alt="Smart Watch">
+                        <div class="rating-badge">
+                            <i class="fas fa-star"></i>
+                            <span>4.8</span>
+                        </div>
+                    </div>
+                    <div class="top-rated-info">
+                        <h4>Smart Watch Ultra</h4>
+                        <div class="customer-testimonial">
+                            <p>"Perfect for tracking my fitness goals. Highly recommended!"</p>
+                            <span class="reviewer">- James K., Verified Buyer</span>
+                        </div>
+                        <div class="top-rated-pricing">
+                            <span class="top-original">£129.99</span>
+                            <span class="top-discounted">£89.99</span>
+                            <span class="top-savings">Save £40</span>
+                        </div>
+                        <button class="quick-add-btn"
+                            onclick="addToCart('Smart Watch Ultra', 89.99, 'https://images.unsplash.com/photo-1546868871-7041f2a55e12')">
+                            <i class="fas fa-shopping-cart"></i> Quick Add
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Top Rated Product 3 -->
+                <article class="top-rated-card">
+                    <div class="top-rated-image">
+                        <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f" alt="Sunglasses">
+                        <div class="rating-badge">
+                            <i class="fas fa-star"></i>
+                            <span>4.7</span>
+                        </div>
+                    </div>
+                    <div class="top-rated-info">
+                        <h4>Designer Sunglasses</h4>
+                        <div class="customer-testimonial">
+                            <p>"Stylish and durable. Got so many compliments!"</p>
+                            <span class="reviewer">- Emma R., Verified Buyer</span>
+                        </div>
+                        <div class="top-rated-pricing">
+                            <span class="top-original">£149.99</span>
+                            <span class="top-discounted">£74.99</span>
+                            <span class="top-savings">Save £75</span>
+                        </div>
+                        <button class="quick-add-btn"
+                            onclick="addToCart('Designer Sunglasses', 74.99, 'https://images.unsplash.com/photo-1572635196237-14b3f281503f')">
+                            <i class="fas fa-shopping-cart"></i> Quick Add
+                        </button>
+                    </div>
+                </article>
+
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Deal Alerts Subscription Section -->
+    <section class="deal-alerts-section">
+        <div class="container">
+            <div class="deal-alerts-container">
+                <div class="deal-alerts-icon">
+                    <i class="fas fa-bell"></i>
+                </div>
+                <div class="deal-alerts-content">
+                    <h3><i class="fas fa-bell"></i> Get Notified About Upcoming Deals!</h3>
+                    <p>Be the first to know about flash sales, exclusive discounts, and special offers.</p>
+                    <form class="deal-alerts-form" onsubmit="subscribeToDealAlerts(event)">
+                        <input type="email" id="deal-alert-email" placeholder="Enter your email address" required>
+                        <button type="submit"><i class="fas fa-paper-plane"></i> Subscribe</button>
+                    </form>
+                    <div class="notification-opt-in">
+                        <label>
+                            <input type="checkbox" id="push-notifications">
+                            <span>Also enable push notifications</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Personalized Deals Section -->
+    <section class="personalized-deals-section">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-heart"></i> Recommended for You</h2>
+                <p class="section-subtitle">Based on your browsing history and cart behavior</p>
+            </div>
+            <div class="personalized-grid" id="personalized-products">
+                <!-- Personalized Product 1 -->
+                <article class="personalized-card">
+                    <div class="personalized-badge">For You</div>
+                    <div class="personalized-image">
+                        <img src="https://irfe.com/wp-content/uploads/2024/04/serluk_The_For_Her_luxury_perfume_set_includes_five_exquisite_3130f38b-1266-4845-979c-0b11292c5c5a_2.png"
+                            alt="Perfume">
+                    </div>
+                    <div class="personalized-info">
+                        <h4>Luxury Perfume Set</h4>
+                        <div class="personalized-pricing">
+                            <span class="pers-original">£79.99</span>
+                            <span class="pers-discounted">£43.99</span>
+                        </div>
+                        <button class="quick-add-btn"
+                            onclick="addToCart('Luxury Perfume Set', 43.99, 'https://irfe.com/wp-content/uploads/2024/04/serluk_The_For_Her_luxury_perfume_set_includes_five_exquisite_3130f38b-1266-4845-979c-0b11292c5c5a_2.png')">
+                            <i class="fas fa-plus"></i> Add to Cart
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Personalized Product 2 -->
+                <article class="personalized-card">
+                    <div class="personalized-badge">Trending</div>
+                    <div class="personalized-image">
+                        <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f" alt="Camera">
+                    </div>
+                    <div class="personalized-info">
+                        <h4>Digital Camera HD</h4>
+                        <div class="personalized-pricing">
+                            <span class="pers-original">£299.99</span>
+                            <span class="pers-discounted">£199.99</span>
+                        </div>
+                        <button class="quick-add-btn"
+                            onclick="addToCart('Digital Camera HD', 199.99, 'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f')">
+                            <i class="fas fa-plus"></i> Add to Cart
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Personalized Product 3 -->
+                <article class="personalized-card">
+                    <div class="personalized-badge">Popular</div>
+                    <div class="personalized-image">
+                        <img src="https://papicr.nyc3.cdn.digitaloceanspaces.com/products/herschel-classic-water-bottle.jpg"
+                            alt="Water Bottle">
+                    </div>
+                    <div class="personalized-info">
+                        <h4>Premium Water Bottle</h4>
+                        <div class="personalized-pricing">
+                            <span class="pers-original">£24.99</span>
+                            <span class="pers-discounted">£14.99</span>
+                        </div>
+                        <button class="quick-add-btn"
+                            onclick="addToCart('Premium Water Bottle', 14.99, 'https://papicr.nyc3.cdn.digitaloceanspaces.com/products/herschel-classic-water-bottle.jpg')">
+                            <i class="fas fa-plus"></i> Add to Cart
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Personalized Product 4 -->
+                <article class="personalized-card">
+                    <div class="personalized-badge">Limited Time</div>
+                    <div class="personalized-image">
+                        <img src="https://m.media-amazon.com/images/I/611GyR9cmxL.jpg" alt="Backpack">
+                    </div>
+                    <div class="personalized-info">
+                        <h4>Travel Backpack</h4>
+                        <div class="personalized-pricing">
+                            <span class="pers-original">£89.99</span>
+                            <span class="pers-discounted">£49.99</span>
+                        </div>
+                        <button class="quick-add-btn"
+                            onclick="addToCart('Travel Backpack', 49.99, 'https://m.media-amazon.com/images/I/611GyR9cmxL.jpg')">
+                            <i class="fas fa-plus"></i> Add to Cart
+                        </button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick View Modal -->
+    <div id="quick-view-modal" class="quick-view-modal">
+        <div class="quick-view-content">
+            <span class="quick-view-close" onclick="closeQuickView()">&times;</span>
+            <div class="quick-view-image">
+                <img id="quick-view-img" src="" alt="">
+            </div>
+            <div class="quick-view-details">
+                <h3 id="quick-view-name"></h3>
+                <div class="quick-view-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                    <span>(4.5)</span>
+                </div>
+                <div class="quick-view-price">
+                    <span id="quick-view-price"></span>
+                </div>
+                <p id="quick-view-desc"></p>
+                <div class="quick-view-actions">
+                    <input type="number" id="quick-view-qty" value="1" min="1" max="10">
+                    <button onclick="quickViewAddToCart()">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <span class="close-cart" onclick="toggleCart()">&times;</span>
+        </div>
+        <div id="cart-items" class="cart-items">
+            <p class="empty-msg">Your cart is empty.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total-price">£0.00</span>
+            </div>
+            <button class="checkout-btn" onclick="openCheckout()">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Cart Toast Notification -->
+    <div id="cart-toast" class="cart-toast">
+        <i class="fas fa-check-circle"></i>
+        <span>Item added to cart successfully!</span>
+    </div>
+
+    <!-- Bundle Offers Floating Button -->
+    <button class="bundle-offers-trigger" onclick="openBundleOffers()">
+        <i class="fas fa-gift"></i>
+        <span>Bundle Deals</span>
+    </button>
+
+    <!-- Bundle Offers Popup -->
+    <div id="bundle-offers-modal" class="bundle-offers-modal">
+        <div class="bundle-offers-content">
+            <span class="bundle-close" onclick="closeBundleOffers()">&times;</span>
+            <div class="bundle-header">
+                <h2><i class="fas fa-gift"></i> Special Bundle Offers</h2>
+                <p>Save more with our curated product bundles!</p>
+            </div>
+
+            <!-- Buy 2 Get 1 Free Section -->
+            <div class="bundle-section">
+                <div class="bundle-badge buy-2-get-1">Buy 2 Get 1 Free</div>
+                <div class="bundle-products">
+                    <div class="bundle-product">
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e" alt="Headphones">
+                        <span class="bundle-product-name">Premium Headphones</span>
+                        <span class="bundle-product-price">£49.99</span>
+                    </div>
+                    <div class="bundle-product">
+                        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30" alt="Watch">
+                        <span class="bundle-product-name">Smart Watch</span>
+                        <span class="bundle-product-price">£89.99</span>
+                    </div>
+                    <div class="bundle-product free">
+                        <div class="free-badge">FREE</div>
+                        <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12" alt="Fitness Tracker">
+                        <span class="bundle-product-name">Fitness Tracker</span>
+                        <span class="bundle-product-price"><strike>£64.99</strike> £0.00</span>
+                    </div>
+                </div>
+                <div class="bundle-savings">
+                    <span class="savings-label">You Save:</span>
+                    <span class="savings-amount">£64.99</span>
+                </div>
+                <button class="bundle-add-btn"
+                    onclick="addBundleToCart(['Premium Headphones|49.99|https://images.unsplash.com/photo-1505740420928-5e560c06d30e', 'Smart Watch Pro|89.99|https://images.unsplash.com/photo-1523275335684-37898b6baf30', 'Fitness Tracker|0|https://images.unsplash.com/photo-1546868871-7041f2a55e12'])">
+                    <i class="fas fa-shopping-cart"></i> Add Bundle to Cart (£139.98)
+                </button>
+            </div>
+
+            <!-- Buy More Save More Section -->
+            <div class="bundle-section">
+                <div class="bundle-badge buy-more-save-more">Buy More, Save More</div>
+                <div class="tier-offers">
+                    <div class="tier">
+                        <div class="tier-header">
+                            <span class="tier-label">Buy 2 Items</span>
+                            <span class="tier-discount">10% OFF</span>
+                        </div>
+                        <p class="tier-desc">Mix & match any 2 items</p>
+                    </div>
+                    <div class="tier">
+                        <div class="tier-header">
+                            <span class="tier-label">Buy 3 Items</span>
+                            <span class="tier-discount">20% OFF</span>
+                        </div>
+                        <p class="tier-desc">Mix & match any 3 items</p>
+                    </div>
+                    <div class="tier">
+                        <div class="tier-header">
+                            <span class="tier-label">Buy 4+ Items</span>
+                            <span class="tier-discount">30% OFF</span>
+                        </div>
+                        <p class="tier-desc">Mix & match 4 or more items</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Suggested Combinations -->
+            <div class="bundle-section">
+                <div class="bundle-badge suggested">Popular Combinations</div>
+                <div class="suggested-combos">
+                    <div class="combo-card" onclick="selectCombo('electronics')">
+                        <div class="combo-products">
+                            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e" alt="Headphones">
+                            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30" alt="Watch">
+                            <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f" alt="Camera">
+                        </div>
+                        <div class="combo-info">
+                            <h4>Electronics Essentials</h4>
+                            <p class="combo-items">Headphones + Smart Watch + Camera</p>
+                            <div class="combo-pricing">
+                                <span class="combo-original">£349.97</span>
+                                <span class="combo-discounted">£244.98</span>
+                                <span class="combo-save">Save £104.99 (30%)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="combo-card" onclick="selectCombo('fashion')">
+                        <div class="combo-products">
+                            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff" alt="Shoes">
+                            <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f" alt="Sunglasses">
+                            <img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad" alt="Perfume">
+                        </div>
+                        <div class="combo-info">
+                            <h4>Fashion Bundle</h4>
+                            <p class="combo-items">Running Shoes + Sunglasses + Perfume</p>
+                            <div class="combo-pricing">
+                                <span class="combo-original">£254.97</span>
+                                <span class="combo-discounted">£178.48</span>
+                                <span class="combo-save">Save £76.49 (30%)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="combo-card" onclick="selectCombo('fitness')">
+                        <div class="combo-products">
+                            <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12" alt="Tracker">
+                            <img src="https://images.unsplash.com/photo-1610824352934-c10c87b300cc" alt="Bottle">
+                            <img src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6" alt="Backpack">
+                        </div>
+                        <div class="combo-info">
+                            <h4>Fitness Pack</h4>
+                            <p class="combo-items">Fitness Tracker + Water Bottle + Backpack</p>
+                            <div class="combo-pricing">
+                                <span class="combo-original">£249.97</span>
+                                <span class="combo-discounted">£174.98</span>
+                                <span class="combo-save">Save £74.99 (30%)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="bundle-add-btn" onclick="addSelectedCombo()">
+                    <i class="fas fa-shopping-cart"></i> Add Selected Bundle
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div id="auth-modal" class="auth-modal">
+        <div class="auth-container">
+            <span class="close-auth" onclick="closeAuthModal()">&times;</span>
+            <div id="auth-progress-container" class="progress-container" style="display: none;">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <div class="progress-steps">
+                    <span class="step-dot active">1</span>
+                    <span class="step-dot">2</span>
+                </div>
+            </div>
+
+            <div id="login-form-container">
+                <h2>Login</h2>
+                <form id="login-form" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="login-email" placeholder="name@example.com" autocomplete="email"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="login-password" placeholder="••••••••"
+                            autocomplete="current-password" required>
+                    </div>
+                    <button type="submit" class="auth-btn">Sign In</button>
+                    <p class="auth-switch">New to ShopEase? <a href="#" onclick="toggleAuthForms('register')">Create an
+                            Account</a></p>
+                </form>
+            </div>
+
+            <div id="register-form-container" style="display: none;">
+                <div id="reg-step-1">
+                    <h2>Account Details</h2>
+                    <form onsubmit="nextRegStep(event)">
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" id="reg-email" placeholder="name@example.com" autocomplete="email"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="reg-password" placeholder="Min. 8 characters"
+                                autocomplete="new-password" required minlength="8">
+                        </div>
+                        <button type="submit" class="auth-btn">Next Step</button>
+                    </form>
+                </div>
+
+                <div id="reg-step-2" style="display: none;">
+                    <h2>Complete Profile</h2>
+                    <form onsubmit="handleRegister(event)">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="reg-name" placeholder="John Doe" autocomplete="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number (Optional)</label>
+                            <input type="tel" id="reg-phone" placeholder="+44 123 456 7890">
+                        </div>
+                        <div class="auth-buttons-row">
+                            <button type="button" class="btn-back" onclick="prevRegStep()">Back</button>
+                            <button type="submit" class="auth-btn">Create Account</button>
+                        </div>
+                    </form>
+                </div>
+                <p class="auth-switch">Already have an account? <a href="#" onclick="toggleAuthForms('login')">Sign
+                        In</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success & Loader -->
+    <div id="success-popup" class="success-popup">
+        <div class="success-content">
+            <div class="success-icon">✓</div>
+            <h3 id="success-msg">Account Created!</h3>
+        </div>
+    </div>
+
+    <div id="global-loader" class="loader-overlay">
+        <div class="loader"></div>
+        <p>Processing...</p>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="auth-modal">
+        <div class="auth-container checkout-container">
+            <span class="close-auth" onclick="closeCheckout()">&times;</span>
+            <div id="checkout-steps-container">
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="checkout-progress-fill"></div>
+                    </div>
+                    <div class="progress-labels">
+                        <span>Shipping</span>
+                        <span>Payment</span>
+                    </div>
+                </div>
+
+                <div id="checkout-step-1">
+                    <h2>Shipping Details</h2>
+                    <form onsubmit="nextCheckoutStep(event)">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="ship-name" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Address</label>
+                            <input type="text" id="ship-address" placeholder="123 Street Name" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>City</label>
+                                <input type="text" id="ship-city" placeholder="London" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Postcode</label>
+                                <input type="text" id="ship-post" placeholder="NW1 1AA" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="auth-btn">Next: Payment</button>
+                    </form>
+                </div>
+
+                <div id="checkout-step-2" style="display: none;">
+                    <h2>Payment Details</h2>
+                    <form onsubmit="handlePayment(event)">
+                        <div class="form-group">
+                            <label>Cardholder Name</label>
+                            <input type="text" id="card-name" placeholder="JOHN DOE" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Card Number</label>
+                            <input type="text" id="card-num" placeholder="0000 0000 0000 0000" maxlength="19" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Expiry Date</label>
+                                <input type="text" id="card-exp" placeholder="MM/YY" maxlength="5" required>
+                            </div>
+                            <div class="form-group">
+                                <label>CVV</label>
+                                <input type="text" id="card-cvv" placeholder="123" maxlength="3" required>
+                            </div>
+                        </div>
+                        <div class="order-summary-box">
+                            <div class="total-row">
+                                <span>Order Total:</span>
+                                <span id="checkout-total">£0.00</span>
+                            </div>
+                        </div>
+                        <div class="auth-buttons-row">
+                            <button type="button" class="btn-back" onclick="prevCheckoutStep()">Back</button>
+                            <button type="submit" class="auth-btn">Pay Now</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3 class="footer-logo">ShopEase</h3>
+                <p>Your trusted online store for quality products at unbeatable prices.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="Index.html">Home</a></li>
+                    <li><a href="Shop.html">Shop</a></li>
+                    <li><a href="#">Top Selling</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Customer Service</h4>
+                <ul>
+                    <li><a href="#">My Account</a></li>
+                    <li><a href="#">Order Tracking</a></li>
+                    <li><a href="#">Wishlist</a></li>
+                    <li><a href="#">Returns</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Subscribe</h4>
+                <p>Get updates on new products and special offers.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter your email">
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 ShopEase. All Rights Reserved.</p>
+
+            <div class="social-icons">
+                <a href="#">🌐</a>
+                <a href="#">📘</a>
+                <a href="#">📸</a>
+                <a href="#">🐦</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>SuperDeals - ShopEase</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="global.css">
+    <link rel="stylesheet" href="shop.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <script>
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+    </script>
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <a href="Index.html">ShopEase</a>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="Index.html">Home</a></li>
+                <li><a href="Shop.html" class="active">Shop</a></li>
+                <li><a href="#">Categories</a></li>
+                <li><a href="#">Deals</a></li>
+                <li><a href="#">Admin</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+            <div class="search-box">
+                <div class="search-input-wrapper">
+                    <input type="text" id="product-search" placeholder="Search SuperDeals..."
+                        oninput="handleSearch(this.value)">
+                    <div id="search-results" class="search-results-dropdown"></div>
+                </div>
+                <button onclick="performSearch()"><i class="fas fa-search"></i></button>
+            </div>
+            <div class="nav-icons">
+                <div class="cart" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cart-count">0</span>
+                </div>
+                <div class="account-wrapper" onclick="handleAccountClick()">
+                    <div class="account">
+                        <i class="fas fa-user"></i>
+                        <span id="nav-user-name" class="nav-user-name"></span>
+                        <div class="dropdown" id="account-dropdown">
+                            <div id="guest-options">
+                                <a href="#" onclick="event.stopPropagation(); openAuthModal('login')">Login</a>
+                                <a href="#" onclick="event.stopPropagation(); openAuthModal('register')">Register</a>
+                            </div>
+                            <div id="user-options" style="display: none;">
+                                <a href="#">My Orders</a>
+                                <a href="#" onclick="logout()">Logout</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-toggle" onclick="toggleMenu()">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="category-nav-container">
+        <div class="all-categories-btn">
+            <i class="fas fa-bars"></i>
+            <span>All Categories</span>
+        </div>
+        <nav class="cat-links">
+            <a href="superdeals.html" class="cat-link special active-cat">Women</a>
+            <a href="business.html" class="cat-link">AliExpress Business</a>
+            <a href="home-lighting.html" class="cat-link">Home Improvement & Lighting</a>
+            <a href="lingerie.html" class="cat-link">Lingerie & Loungewear</a>
+            <a href="#" class="cat-link">More <i class="fas fa-chevron-down" style="font-size: 10px;"></i></a>
+        </nav>
+    </div>
+
+    <!-- Featured Categories replaced by scrolling word list -->
+    <section class="featured-categories">
+        <div class="container">
+            <h2>Featured Categories</h2>
+            <div class="word-scroller">
+                <div class="word-scroller-inner">
+                    <span>Dresses</span>
+                    <span>Tops & Blouses</span>
+                    <span>Handbags</span>
+                    <span>Shoes</span>
+                    <span>Jewelry</span>
+                    <span>Makeup</span>
+                    <span>Skincare</span>
+                    <span>Perfume</span>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+
+
+    <!-- Dresses Section -->
+    <section class="dresses-section">
+        <div class="container">
+            <h2>Popular Dresses</h2>
+            <div class="products-grid">
+                <article class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/originals/f5/dd/d3/f5ddd3111b9850babb1aa66d6d69ca0f.jpg"
+                            alt="Stylish Dress">
+                        <span class="discount-badge">-20%</span>
+                        <button class="wishlist-btn" onclick="toggleWishlist(this)">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="product-info">
+                        <h3>Stylish Dress</h3>
+                        <p class="product-description">Elegant evening dress perfect for any occasion.</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                            <span>(54)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">GHS129.99</span>
+                            <span class="original-price">GHS159.99</span>
+                        </div>
+                        <button class="add-to-cart-btn"
+                            onclick="addToCart('Stylish Dress', 129.99, 'https://i.pinimg.com/originals/f5/dd/d3/f5ddd3111b9850babb1aa66d6d69ca0f.jpg')">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <div class="product-image">
+                        <img src="https://stylesweekly.com/wp-content/uploads/2016/06/10-best-floral-dresses-for-beautiful-summer-5.jpg"
+                            alt="Summer Floral Dress">
+                        <span class="discount-badge">-15%</span>
+                        <button class="wishlist-btn" onclick="toggleWishlist(this)">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="product-info">
+                        <h3>Summer Floral Dress</h3>
+                        <p class="product-description">Bright and colorful floral pattern for summer outings.</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span>(87)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">GHS99.99</span>
+                            <span class="original-price">GHS119.99</span>
+                        </div>
+                        <button class="add-to-cart-btn"
+                            onclick="addToCart('Summer Floral Dress', 99.99, 'https://stylesweekly.com/wp-content/uploads/2016/06/10-best-floral-dresses-for-beautiful-summer-5.jpg')">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <div class="product-image">
+                        <img src="https://cdn.shopify.com/s/files/1/1104/9862/products/Macloth-10402_1024x1024.jpg?v=1571439112 "
+                            alt="Black Cocktail Dress">
+                        <span class="discount-badge">-30%</span>
+                        <button class="wishlist-btn" onclick="toggleWishlist(this)">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="product-info">
+                        <h3>Black Cocktail Dress</h3>
+                        <p class="product-description">Classic black dress for evening events and parties.</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>(92)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">GHS149.99</span>
+                            <span class="original-price">GHS209.99</span>
+                        </div>
+                        <button class="add-to-cart-btn"
+                            onclick="addToCart('Black Cocktail Dress', 149.99, 'https://cdn.shopify.com/s/files/1/1104/9862/products/Macloth-10402_1024x1024.jpg?v=1571439112')">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </article>
+
+
+                <article class="product-card">
+                    <div class="product-image">
+                        <img src="https://assets.myntassets.com/dpr_1.5,q_60,w_400,c_limit,fl_progressive/assets/images/26088664/2023/11/28/58a111c9-23da-4144-a49a-52be6f762f321701152000564EthnicDresses1.jpg"
+                            alt="Maxi Dress">
+                        <span class="discount-badge">-25%</span>
+                        <button class="wishlist-btn" onclick="toggleWishlist(this)">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="product-info">
+                        <h3>Maxi Dress</h3>
+                        <p class="product-description">Long flowing maxi dress perfect for beach and vacations.</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span>(78)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">GHS119.99</span>
+                            <span class="original-price">GHS159.99</span>
+                        </div>
+                        <button class="add-to-cart-btn"
+                            onclick="addToCart('Maxi Dress', 119.99, 'https://assets.myntassets.com/dpr_1.5,q_60,w_400,c_limit,fl_progressive/assets/images/26088664/2023/11/28/58a111c9-23da-4144-a49a-52be6f762f321701152000564EthnicDresses1.jpg')">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </article>
+                <!-- additional row start -->
+                <article class="product-card">
+                    <div class="product-image">
+                        <img src="https://duntery.uk/cdn/shop/files/HW1020147-1_1066x.jpg?v=1712914188"
+                            alt="Evening Gown">
+                        <span class="discount-badge">-10%</span>
+                        <button class="wishlist-btn" onclick="toggleWishlist(this)">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="product-info">
+                        <h3>Evening Gown</h3>
+                        <p class="product-description">Glamorous gown perfect for formal events.</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <i class="far fa-star"></i>
+                            <span>(40)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">GHS189.99</span>
+                            <span class="original-price">GHS209.99</span>
+                        </div>
+                        <button class="add-to-cart-btn"
+                            onclick="addToCart('Evening Gown', 189.99, 'https://duntery.uk/cdn/shop/files/HW1020147-1_1066x.jpg?v=1712914188')">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </article>
+                <article class="product-card">
+                    <div class="product-image">
+                        <img src="https://n.nordstrommedia.com/id/sr3/173da04d-b085-48e2-a030-84028b30be28.jpeg?crop=pad&pad_color=FFF&format=jpeg&w=780&h=1196&dpr=3"
+                            alt="Wrap Dress">
+                        <span class="discount-badge">-15%</span>
+                        <button class="wishlist-btn" onclick="toggleWishlist(this)">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="product-info">
+                        <h3>Wrap Dress</h3>
+                        <p class="product-description">Flattering wrap style suitable for casual and workwear.</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <i class="far fa-star"></i>
+                            <span>(31)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">GHS89.99</span>
+                            <span class="original-price">GHS104.99</span>
+                        </div>
+                        <button class="add-to-cart-btn"
+                            onclick="addToCart('Wrap Dress', 89.99, 'https://n.nordstrommedia.com/id/sr3/173da04d-b085-48e2-a030-84028b30be28.jpeg?crop=pad&pad_color=FFF&format=jpeg&w=780&h=1196&dpr=3')">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </article>
+                <article class="product-card">
+                    <div class="product-image">
+                        <img src="https://media1.popsugar-assets.com/files/thumbor/CInUWHDKRD109mX6_0wwtXIGzeI=/fit-in/1584x2376/filters:format_auto():upscale()/2021/11/29/710/n/1922564/22870d16ea71e335_netimgtoOQzL.jpg"
+                            alt="Mini Dress">
+                        <span class="discount-badge">-20%</span>
+                        <button class="wishlist-btn" onclick="toggleWishlist(this)">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="product-info">
+                        <h3>Mini Dress</h3>
+                        <p class="product-description">Chic mini dress ideal for parties and nights out.</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <i class="far fa-star"></i>
+                            <span>(58)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">GHS79.99</span>
+                            <span class="original-price">GHS99.99</span>
+                        </div>
+                        <button class="add-to-cart-btn"
+                            onclick="addToCart('Mini Dress', 79.99, 'https://media1.popsugar-assets.com/files/thumbor/CInUWHDKRD109mX6_0wwtXIGzeI=/fit-in/1584x2376/filters:format_auto():upscale()/2021/11/29/710/n/1922564/22870d16ea71e335_netimgtoOQzL.jpg')">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </article>
+                <article class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/originals/93/6d/e5/936de5786dd9bbaa76bce7efad0982e1.jpg"
+                            alt="Boho Dress">
+                        <span class="discount-badge">-18%</span>
+                        <button class="wishlist-btn" onclick="toggleWishlist(this)">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="product-info">
+                        <h3>Boho Dress</h3>
+                        <p class="product-description">Relaxed bohemian style perfect for festivals.</p>
+                        <div class="product-price">
+                            <span class="current-price">GHS99.99</span>
+                            <span class="original-price">GHS122.99</span>
+                        </div>
+                        <button class="add-to-cart-btn"
+                            onclick="addToCart('Boho Dress', 99.99, 'https://images.unsplash.com/photo-1579984251074-c547b2b46acb?w=400&h=500&fit=crop')">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </article>
+                <!-- additional row end -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Tops & Blouses Section -->
+    <section class="tops-section">
+        <div class="container">
+            <h2>Tops & Blouses</h2>
+            <div class="products-grid">
+                <article class="product-card">
+                    <div class="product-image">
+                        <img src="https://tse4.mm.bing.net/th/id/OIP.8F9NQDdDdh_EbT1W5hW5JgHaJ4?rs=1&pid=ImgDetMain&o=7&rm=3"
+                            alt="Casual Top">
+                        <span class="discount-badge">-10%</span>
+                        <button class="wishlist-btn" onclick="toggleWishlist(this)">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="product-info">
+                        <h3>Casual Top</h3>
+                        <p class="product-description">Comfortable everyday top in soft fabric.</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <i class="far fa-star"></i>
+                            <span>(120)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">GHS49.99</span>
+                            <span class="original-price">GHS54.99</span>
+                        </div>
+                        <button class="add-to-cart-btn"
+                            onclick="addToCart('Casual Top', 49.99, 'https://tse4.mm.bing.net/th/id/OIP.8F9NQDdDdh_EbT1W5hW5JgHaJ4?rs=1&pid=ImgDetMain&o=7&rm=3')">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </article>
+                <article class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/originals/c3/9d/15/c39d1580839342d513227e76f069a6d3.jpg"
+                            alt="Sleeveless Blouse">
+                        <span class="discount-badge">-15%</span>
+                        <button class="wishlist-btn" onclick="toggleWishlist(this)">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="product-info">
+                        <h3>Sleeveless Blouse</h3>
+                        <p class="product-description">Lightweight blouse perfect for warm days.</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span>(78)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">GHS69.99</span>
+                            <span class="original-price">GHS82.99</span>
+                        </div>
+                        <button class="add-to-cart-btn"
+                            onclick="addToCart('Sleeveless Blouse', 69.99, 'https://i.pinimg.com/originals/c3/9d/15/c39d1580839342d513227e76f069a6d3.jpg')">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </article>
+                <!-- extra tops cards -->
+                <article class="product-card">
+                    <div class="product-image">
+                        <img src="https://cdnb.lystit.com/photos/2013/12/03/proenza-schouler-white-striped-long-sleeve-tshirt-product-1-15741936-468689938.jpeg"
+                            alt="Striped Tee">
+                        <span class="discount-badge">-20%</span>
+                        <button class="wishlist-btn" onclick="toggleWishlist(this)">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="product-info">
+                        <h3>Striped Tee</h3>
+                        <p class="product-description">Classic striped t-shirt for casual outings.</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                            <span>(203)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">GHS39.99</span>
+                            <span class="original-price">GHS49.99</span>
+                        </div>
+                        <button class="add-to-cart-btn"
+                            onclick="addToCart('Striped Tee', 39.99, 'https://cdnb.lystit.com/photos/2013/12/03/proenza-schouler-white-striped-long-sleeve-tshirt-product-1-15741936-468689938.jpeg')">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </article>
+                <article class="product-card">
+                    <div class="product-image">
+                        <img src="https://img.shopstyle-cdn.com/sim/fc/1f/fc1f58ce0b0349927d089a0f252f1b47_best/crispy-sheer-silk-chiffon-shirt.jpg"
+                            alt="Chiffon Shirt">
+                        <span class="discount-badge">-12%</span>
+                        <button class="wishlist-btn" onclick="toggleWishlist(this)">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="product-info">
+                        <h3>Chiffon Shirt</h3>
+                        <p class="product-description">Semi-sheer chiffon shirt for a dressy look.</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <i class="far fa-star"></i>
+                            <span>(56)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">GHS59.99</span>
+                            <span class="original-price">GHS68.99</span>
+                        </div>
+                        <button class="add-to-cart-btn"
+                            onclick="addToCart('Chiffon Shirt', 59.99, 'https://img.shopstyle-cdn.com/sim/fc/1f/fc1f58ce0b0349927d089a0f252f1b47_best/crispy-sheer-silk-chiffon-shirt.jpg')">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </article>
+                <!-- handbags start -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Handbags Section -->
+    <section class="handbags-section">
+        <div class="container">
+            <h2>Handbags</h2>
+            <div class="products-grid">
+                <article class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/736x/8e/b7/cc/8eb7ccf389061fe41c97854a6191b0cb.jpg "
+                            alt="Leather Tote">
+                        <span class="discount-badge">-12%</span>
+                        <button class="wishlist-btn" onclick="toggleWishlist(this)">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="product-info">
+                        <h3>Leather Tote</h3>
+                        <p class="product-description">Spacious leather tote for everyday carry.</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                            <span>(34)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">GHS89.99</span>
+                            <span class="original-price">GHS102.99</span>
+                        </div>
+                        <button class="add-to-cart-btn"
+                            onclick="addToCart('Leather Tote', 89.99, 'https://i.pinimg.com/736x/8e/b7/cc/8eb7ccf389061fe41c97854a6191b0cb.jpg')">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </article>
+                <article class="product-card">
+                    <div class="product-image">
+                        <img src="https://th.bing.com/th/id/OIP.mDjXonwuMtZqGScpza3HPgHaHa?w=202&h=202&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"
+                            alt="Canvas Shopper">
+                        <span class="discount-badge">-8%</span>
+                        <button class="wishlist-btn" onclick="toggleWishlist(this)">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="product-info">
+                        <h3>Canvas Shopper</h3>
+                        <p class="product-description">Eco-friendly canvas bag perfect for markets.</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="far fa-star"></i>
+                            <span>(58)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">GHS39.99</span>
+                            <span class="original-price">GHS43.99</span>
+                        </div>
+                        <button class="add-to-cart-btn"
+                            onclick="addToCart('Canvas Shopper', 39.99, 'https://th.bing.com/th/id/OIP.mDjXonwuMtZqGScpza3HPgHaHa?w=202&h=202&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3')">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </article>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shoes Section -->
+    <section class="shoes-section">
+        <div class="container">
+            <h2>Footwear</h2>
+            <div class="products-grid">
+                <article class="product-card">
+                    <div class="product-image">
+                        <img src="https://static.nike.com/a/images/t_prod/w_1920,c_limit,f_auto,q_auto/e0ae2237-0739-4794-b0ce-61ffadf09477/pdp.jpg"
+                            alt="Running Sneakers">
+                        <span class="discount-badge">-10%</span>
+                        <button class="wishlist-btn" onclick="toggleWishlist(this)">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="product-info">
+                        <h3>Running Sneakers</h3>
+                        <p class="product-description">Lightweight shoes built for long distance runs.</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                            <span>(89)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">GHS129.99</span>
+                            <span class="original-price">GHS143.99</span>
+                        </div>
+                        <button class="add-to-cart-btn"
+                            onclick="addToCart('Running Sneakers', 129.99, 'https://static.nike.com/a/images/t_prod/w_1920,c_limit,f_auto,q_auto/e0ae2237-0739-4794-b0ce-61ffadf09477/pdp.jpg')">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+
+
+                    </div>
+                </article>
+                <article class="product-card">
+                    <div class="product-image">
+                        <img src="https://m.media-amazon.com/images/I/71VT+HmjpyL.jpg" alt="Stiletto Heels">
+                        <span class="discount-badge">-15%</span>
+                        <button class="wishlist-btn" onclick="toggleWishlist(this)">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="product-info">
+                        <h3>Stiletto Heels</h3>
+                        <p class="product-description">Elegant high heels for evening wear.</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="far fa-star"></i>
+                            <span>(47)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">GHS159.99</span>
+                            <span class="original-price">GHS189.99</span>
+                        </div>
+                        <button class="add-to-cart-btn"
+                            onclick="addToCart('Stiletto Heels', 159.99, 'https://m.media-amazon.com/images/I/71VT+HmjpyL.jpg')">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </article>
+                <article class="product-card">
+                    <div class="product-image">
+                        <img src="https://hips.hearstapps.com/hmg-prod/images/index-bomber-65a975df9abb6.jpg?crop=0.995xw:1.00xh;0.00321xw,0&resize=1200:*"
+                            alt="Beach Sandals">
+                        <span class="discount-badge">-20%</span>
+                        <button class="wishlist-btn" onclick="toggleWishlist(this)">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="product-info">
+                        <h3>Beach Sandals</h3>
+                        <p class="product-description">Comfortable sandals perfect for the shore.</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i
+                                class="far fa-star"></i>
+                            <span>(66)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">GHS49.99</span>
+                            <span class="original-price">GHS62.99</span>
+                        </div>
+                        <button class="add-to-cart-btn"
+                            onclick="addToCart('Beach Sandals', 49.99, 'https://hips.hearstapps.com/hmg-prod/images/index-bomber-65a975df9abb6.jpg?crop=0.995xw:1.00xh;0.00321xw,0&resize=1200:*')">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </article>
+                <article class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/736x/79/63/a7/7963a7783aca42fe174e7b17b6e8ad25.jpg"
+                            alt="Ankle Boots">
+                        <span class="discount-badge">-18%</span>
+                        <button class="wishlist-btn" onclick="toggleWishlist(this)">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="product-info">
+                        <h3>Ankle Boots</h3>
+                        <p class="product-description">Stylish boots suitable for autumn and winter.</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                            <span>(52)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">GHS119.99</span>
+                            <span class="original-price">GHS146.99</span>
+                        </div>
+                        <button class="add-to-cart-btn"
+                            onclick="addToCart('Ankle Boots', 119.99, 'https://i.pinimg.com/736x/79/63/a7/7963a7783aca42fe174e7b17b6e8ad25.jpg')">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Jewelry Section -->
+    <section class="jewelry-section">
+        <div class="container">
+            <h2>Jowery</h2>
+            <div class="products-grid">
+                <article class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/736x/38/c6/98/38c69816c9a03433e1ffa7d28ab37ac2.jpg"
+                            alt="Gold Necklace">
+                        <span class="discount-badge">-25%</span>
+                        <button class="wishlist-btn" onclick="toggleWishlist(this)">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="product-info">
+                        <h3>Gold Necklace</h3>
+                        <p class="product-description">Elegant 18K gold-plated necklace for special occasions.</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>(156)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">GHS79.99</span>
+                            <span class="original-price">GHS109.99</span>
+                        </div>
+                        <button class="add-to-cart-btn"
+                            onclick="addToCart('Gold Necklace', 79.99, 'https://i.pinimg.com/736x/38/c6/98/38c69816c9a03433e1ffa7d28ab37ac2.jpg')">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <div class="product-image">
+                        <img src="https://i5.walmartimages.com/seo/Sterling-Silver-Cubic-Zirconia-Stud-and-Glitter-Hoop-Earrings-Set_60bc177d-895c-4d22-b902-b0b47384de55_1.c9640a78233402de7b3e9f951740831e.jpeg"
+                            alt="Diamond Earrings">
+                        <span class="discount-badge">-20%</span>
+                        <button class="wishlist-btn" onclick="toggleWishlist(this)">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="product-info">
+                        <h3>Diamond Earrings</h3>
+                        <p class="product-description">Sparkling cubic zirconia earrings with sterling silver.</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span>(98)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">GHS59.99</span>
+                            <span class="original-price">GHS74.99</span>
+                        </div>
+                        <button class="add-to-cart-btn"
+                            onclick="addToCart('Diamond Earrings', 59.99, 'https://i5.walmartimages.com/seo/Sterling-Silver-Cubic-Zirconia-Stud-and-Glitter-Hoop-Earrings-Set_60bc177d-895c-4d22-b902-b0b47384de55_1.c9640a78233402de7b3e9f951740831e.jpeg')">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <div class="product-image">
+                        <img src="https://i5.walmartimages.com/seo/Yuelianxi-Pure-Silver-Bracelet-Sterling-Silver-Gypsophila-Bracelet-Fashion-Jewelry-Silver-Bangle_6f50c807-ff35-48c8-ad68-39ce51ae279b.65836218b030522afee8639ea141969a.jpeg"
+                            alt="Silver Bracelet">
+                        <span class="discount-badge">-15%</span>
+                        <button class="wishlist-btn" onclick="toggleWishlist(this)">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="product-info">
+                        <h3>Silver Bracelet</h3>
+                        <p class="product-description">Sterling silver bracelet with intricate design.</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                            <span>(67)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">GHS49.99</span>
+                            <span class="original-price">GHS59.99</span>
+                        </div>
+                        <button class="add-to-cart-btn"
+                            onclick="addToCart('Silver Bracelet', 49.99, 'https://i5.walmartimages.com/seo/Yuelianxi-Pure-Silver-Bracelet-Sterling-Silver-Gypsophila-Bracelet-Fashion-Jewelry-Silver-Bangle_6f50c807-ff35-48c8-ad68-39ce51ae279b.65836218b030522afee8639ea141969a.jpeg')">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <div class="product-image">
+                        <img src="https://assets.angara.com/ring/sr1312fwpr/8mm-aaa-freshwater-cultured-pearl-yellow-gold-ring.jpg"
+                            alt="Pearl Ring">
+                        <span class="discount-badge">-30%</span>
+                        <button class="wishlist-btn" onclick="toggleWishlist(this)">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="product-info">
+                        <h3>Pearl Ring</h3>
+                        <p class="product-description">Beautiful freshwater pearl ring with gold band.</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>(124)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">GHS69.99</span>
+                            <span class="original-price">GHS99.99</span>
+                        </div>
+                        <button class="add-to-cart-btn"
+                            onclick="addToCart('Pearl Ring', 69.99, 'https://assets.angara.com/ring/sr1312fwpr/8mm-aaa-freshwater-cultured-pearl-yellow-gold-ring.jpg')">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <span class="close-cart" onclick="toggleCart()">&times;</span>
+        </div>
+        <div id="cart-items" class="cart-items">
+            <p class="empty-msg">Your cart is empty.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total-price">£0.00</span>
+            </div>
+            <button class="checkout-btn" onclick="openCheckout()">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Cart Toast Notification -->
+    <div id="cart-toast" class="cart-toast">
+        <i class="fas fa-check-circle"></i>
+        <span>Item added to cart successfully!</span>
+    </div>
+
+
+    <!-- Auth Modal -->
+    <div id="auth-modal" class="auth-modal">
+        <div class="auth-container">
+            <span class="close-auth" onclick="closeAuthModal()">&times;</span>
+            <div id="auth-progress-container" class="progress-container" style="display: none;">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <div class="progress-steps">
+                    <span class="step-dot active">1</span>
+                    <span class="step-dot">2</span>
+                </div>
+            </div>
+
+            <div id="login-form-container">
+                <h2>Login</h2>
+                <form id="login-form" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="login-email" placeholder="name@example.com" autocomplete="email"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="login-password" placeholder="••••••••"
+                            autocomplete="current-password" required>
+                    </div>
+                    <button type="submit" class="auth-btn">Sign In</button>
+                    <p class="auth-switch">New to ShopEase? <a href="#" onclick="toggleAuthForms('register')">Create
+                            an Account</a></p>
+                </form>
+            </div>
+
+            <div id="register-form-container" style="display: none;">
+                <div id="reg-step-1">
+                    <h2>Account Details</h2>
+                    <form onsubmit="nextRegStep(event)">
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" id="reg-email" placeholder="name@example.com" autocomplete="email"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="reg-password" placeholder="Min. 8 characters"
+                                autocomplete="new-password" required minlength="8">
+                        </div>
+                        <button type="submit" class="auth-btn">Next Step</button>
+                    </form>
+                </div>
+
+                <div id="reg-step-2" style="display: none;">
+                    <h2>Complete Profile</h2>
+                    <form onsubmit="handleRegister(event)">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="reg-name" placeholder="John Doe" autocomplete="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number (Optional)</label>
+                            <input type="tel" id="reg-phone" placeholder="+44 123 456 7890">
+                        </div>
+                        <div class="auth-buttons-row">
+                            <button type="button" class="btn-back" onclick="prevRegStep()">Back</button>
+                            <button type="submit" class="auth-btn">Create Account</button>
+                        </div>
+                    </form>
+                </div>
+                <p class="auth-switch">Already have an account? <a href="#" onclick="toggleAuthForms('login')">Sign
+                        In</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success & Loader -->
+    <div id="success-popup" class="success-popup">
+        <div class="success-content">
+            <div class="success-icon">✓</div>
+            <h3 id="success-msg">Account Created!</h3>
+        </div>
+    </div>
+
+    <div id="global-loader" class="loader-overlay">
+        <div class="loader"></div>
+        <p>Processing...</p>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="auth-modal">
+        <div class="auth-container checkout-container">
+            <span class="close-auth" onclick="closeCheckout()">&times;</span>
+            <div id="checkout-steps-container">
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="checkout-progress-fill"></div>
+                    </div>
+                    <div class="progress-labels">
+                        <span>Shipping</span>
+                        <span>Payment</span>
+                    </div>
+                </div>
+
+                <!-- Step 1: Shipping -->
+                <div id="checkout-step-1">
+                    <h2>Shipping Details</h2>
+                    <form onsubmit="nextCheckoutStep(event)">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="ship-name" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Address</label>
+                            <input type="text" id="ship-address" placeholder="123 Street Name" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>City</label>
+                                <input type="text" id="ship-city" placeholder="London" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Postcode</label>
+                                <input type="text" id="ship-post" placeholder="NW1 1AA" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="auth-btn">Next: Payment</button>
+                    </form>
+                </div>
+
+                <!-- Step 2: Payment -->
+                <div id="checkout-step-2" style="display: none;">
+                    <h2>Payment Details</h2>
+                    <form onsubmit="handlePayment(event)">
+                        <div class="form-group">
+                            <label>Cardholder Name</label>
+                            <input type="text" id="card-name" placeholder="JOHN DOE" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Card Number</label>
+                            <input type="text" id="card-num" placeholder="0000 0000 0000 0000" maxlength="19" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Expiry Date</label>
+                                <input type="text" id="card-exp" placeholder="MM/YY" maxlength="5" required>
+                            </div>
+                            <div class="form-group">
+                                <label>CVV</label>
+                                <input type="text" id="card-cvv" placeholder="123" maxlength="3" required>
+                            </div>
+                        </div>
+                        <div class="order-summary-box">
+                            <div class="total-row">
+                                <span>Order Total:</span>
+                                <span id="checkout-total">£0.00</span>
+                            </div>
+                        </div>
+                        <div class="auth-buttons-row">
+                            <button type="button" class="btn-back" onclick="prevCheckoutStep()">Back</button>
+                            <button type="submit" class="auth-btn">Pay Now</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Deals Popup -->
+    <div id="deal-popup-overlay" class="deal-popup-overlay" aria-hidden="true">
+        <div class="deal-popup" role="dialog" aria-labelledby="deal-title" aria-describedby="deal-desc">
+            <button class="close-btn" onclick="closeDealPopup()" aria-label="Close">&times;</button>
+            <h3 id="deal-title">New Deals — Limited Time!</h3>
+            <p id="deal-desc">Explore our latest discounts on Dresses & Tops. Use code <strong>NEW10</strong> for extra
+                10% off. Hurry — while stocks last!</p>
+            <div class="deal-actions">
+                <button class="cta-btn" onclick="location.href='superdeals.html'">Shop Deals</button>
+                <button class="later-btn" onclick="dismissDealPopup(1)">Remind me later</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+
+            <div class="footer-col">
+                <h3 class="footer-logo">ShopEase</h3>
+                <p>Your trusted online store for quality products at unbeatable prices.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="Index.html">Home</a></li>
+                    <li><a href="Shop.html">Shop</a></li>
+                    <li><a href="#">Top Selling</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Customer Service</h4>
+                <ul>
+                    <li><a href="#">My Account</a></li>
+                    <li><a href="#">Order Tracking</a></li>
+                    <li><a href="#">Wishlist</a></li>
+                    <li><a href="#">Returns</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Subscribe</h4>
+                <p>Get updates on new products and special offers.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter your email">
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 ShopEase. All Rights Reserved.</p>
+
+            <div class="social-icons">
+                <a href="#">🌐</a>
+                <a href="#">📘</a>
+                <a href="#">📸</a>
+                <a href="#">🐦</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

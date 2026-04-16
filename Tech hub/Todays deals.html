@@ -1,0 +1,2117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Today's Deals | HubMart – Verified Global Sourcing</title>
+    <!-- Assets -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="Style.css">
+    <link rel="stylesheet" href="premium-common.css">
+    <script src="hubmart-shared.js"></script>
+    <style>
+        :root {
+            --premium-orange: #fb923c;
+            --premium-navy: #0f172a;
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.15);
+        }
+
+        .premium-hero {
+            position: relative;
+            height: 500px;
+            border-radius: 32px;
+            margin: 30px 0;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            background: var(--premium-navy);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-bg-image {
+            position: absolute;
+            inset: 0;
+            background-image: url('images/premium_deals_banner.png');
+            background-size: cover;
+            background-position: center;
+            transform: scale(1.05);
+            /* Slight zoom for parallax feel if we added it */
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg,
+                    rgba(15, 23, 42, 0.95) 0%,
+                    rgba(15, 23, 42, 0.6) 50%,
+                    rgba(15, 23, 42, 0.2) 100%);
+            z-index: 1;
+        }
+
+        .hero-container {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            padding: 0 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .live-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #f87171;
+            padding: 6px 14px;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 24px;
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background: #ef4444;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #ef4444;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(0.95);
+                opacity: 0.8;
+            }
+
+            50% {
+                transform: scale(1.2);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(0.95);
+                opacity: 0.8;
+            }
+        }
+
+        .hero-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 4.5rem;
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 20px;
+            color: white;
+            letter-spacing: -0.04em;
+        }
+
+        .hero-title span {
+            display: block;
+            background: linear-gradient(to right, var(--premium-orange), #ffedd5);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-desc {
+            font-size: 1.25rem;
+            color: #94a3b8;
+            margin-bottom: 32px;
+            line-height: 1.6;
+        }
+
+        .hero-glass-card {
+            background: var(--glass-bg);
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            padding: 30px;
+            border-radius: 24px;
+            width: 320px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        .timer-label-premium {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: #94a3b8;
+            letter-spacing: 0.1em;
+            margin-bottom: 12px;
+            display: block;
+            font-weight: 600;
+        }
+
+        .premium-timer {
+            display: flex;
+            gap: 15px;
+        }
+
+        .timer-unit {
+            text-align: center;
+            flex: 1;
+        }
+
+        .timer-val {
+            display: block;
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: white;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .timer-sub {
+            font-size: 0.7rem;
+            color: #64748b;
+            text-transform: uppercase;
+        }
+
+        .hero-cta {
+            background: var(--premium-orange);
+            color: white;
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            margin-top: 20px;
+        }
+
+        .hero-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            background: var(--premium-navy);
+            color: white;
+        }
+
+        @media (max-width: 1024px) {
+            .hero-container {
+                padding: 0 40px;
+            }
+
+            .hero-title {
+                font-size: 3.5rem;
+            }
+
+            .hero-glass-card {
+                display: none;
+            }
+        }
+
+        /* Deal Grid Styles */
+        .deal-img-placeholder {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .deal-badge-red {
+            background: #ef4444;
+        }
+
+        .old-price-line {
+            text-decoration: line-through;
+            color: #94a3b8;
+            font-size: 0.8rem;
+            margin-left: 8px;
+        }
+
+        .product-img img {
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-img img {
+            transform: scale(1.1);
+        }
+
+        .product-price {
+            color: var(--premium-orange) !important;
+            font-weight: 700;
+        }
+
+        .add-btn {
+            background: var(--premium-orange) !important;
+            color: white !important;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .add-btn:hover {
+            background: var(--premium-navy) !important;
+        }
+
+        /* Designer Bags Premium Styles - Global White Pattern */
+        .designer-bags-section {
+            padding: 80px 0;
+            background: #ffffff;
+            position: relative;
+        }
+
+        .designer-bags-section .section-title {
+            color: var(--premium-navy);
+        }
+
+        .designer-bags-section .section-subtitle {
+            color: #64748b;
+        }
+
+        .designer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Mobile fallback */
+        @media (max-width: 1024px) {
+            .designer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .designer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .designer-card {
+            background: #ffffff;
+            border: 1px solid #f1f5f9;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .designer-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            border-color: var(--premium-orange);
+        }
+
+        .designer-img-wrapper {
+            height: 350px;
+            overflow: hidden;
+            position: relative;
+            background: #f8fafc;
+        }
+
+        .designer-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .designer-card:hover .designer-img-wrapper img {
+            transform: scale(1.05);
+        }
+
+        .designer-info {
+            padding: 25px;
+        }
+
+        .designer-brand {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--premium-orange);
+            font-weight: 700;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .designer-name {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.1rem;
+            color: var(--premium-navy);
+            margin-bottom: 20px;
+            font-weight: 600;
+            line-height: 1.4;
+            height: 3em;
+            /* Tighten height for consistency */
+            overflow: hidden;
+        }
+
+        .designer-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 20px;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        .designer-price {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--premium-orange);
+        }
+
+        .designer-add-btn {
+            background: var(--premium-orange);
+            color: #ffffff;
+            padding: 10px 18px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .designer-add-btn:hover {
+            background: var(--premium-navy);
+            transform: translateY(-2px);
+        }
+
+        .designer-card .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--premium-orange);
+            color: #ffffff;
+            padding: 4px 10px;
+            font-size: 0.6rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            border-radius: 4px;
+            z-index: 10;
+        }
+
+        /* Checkout Modal Styles */
+        .checkout-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.8);
+            -webkit-backdrop-filter: blur(8px);
+            backdrop-filter: blur(8px);
+            z-index: 3000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .checkout-modal-overlay.active {
+            display: flex;
+        }
+
+        .checkout-card {
+            background: white;
+            width: 100%;
+            max-width: 900px;
+            max-height: 90vh;
+            border-radius: 24px;
+            overflow: hidden;
+            display: flex;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            animation: modalPop 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes modalPop {
+            from {
+                opacity: 0;
+                transform: scale(0.95) translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .checkout-summary {
+            flex: 0 0 350px;
+            background: #f8fafc;
+            padding: 40px;
+            border-right: 1px solid #e2e8f0;
+            overflow-y: auto;
+        }
+
+        .checkout-form-side {
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+        }
+
+        .checkout-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--premium-navy);
+            margin-bottom: 24px;
+        }
+
+        .checkout-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            align-items: center;
+        }
+
+        .checkout-item-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .checkout-item-info h5 {
+            font-size: 0.9rem;
+            margin: 0;
+            color: var(--premium-navy);
+        }
+
+        .checkout-item-info span {
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+
+        .checkout-total-line {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #e2e8f0;
+            font-weight: 700;
+            color: var(--premium-navy);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--premium-orange);
+            box-shadow: 0 0 0 3px rgba(251, 146, 60, 0.1);
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .payment-btn {
+            border: 1.5px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .payment-btn.active {
+            border-color: var(--premium-orange);
+            background: rgba(251, 146, 60, 0.05);
+        }
+
+        .payment-btn i {
+            display: block;
+            margin-bottom: 5px;
+            color: #64748b;
+        }
+
+        .payment-btn.active i {
+            color: var(--premium-orange);
+        }
+
+        .confirm-btn {
+            width: 100%;
+            background: var(--premium-orange);
+            color: white;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            margin-top: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .confirm-btn:hover {
+            background: var(--premium-navy);
+            transform: translateY(-2px);
+        }
+
+        .close-checkout {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: white;
+            cursor: pointer;
+            font-size: 2rem;
+        }
+
+        /* Success State */
+        .success-overlay {
+            position: absolute;
+            inset: 0;
+            background: white;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            text-align: center;
+            z-index: 10;
+        }
+
+        .success-overlay.active {
+            display: flex;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: #22c55e;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            font-size: 2.5rem;
+        }
+
+        .checkout-shipping-line {
+            border: none;
+            padding: 5px 0;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        .checkout-final-line {
+            font-size: 1.2rem;
+            margin-top: 20px;
+            border-top: 2px solid #e2e8f0;
+        }
+
+        .checkout-final-price {
+            color: var(--premium-orange);
+        }
+
+        .checkout-form-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .checkout-secure-note {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 0.75rem;
+            margin-top: 15px;
+        }
+
+        .checkout-secure-icon {
+            width: 12px;
+            height: 12px;
+            display: inline;
+            vertical-align: middle;
+        }
+
+        .payment-specific-form {
+            animation: fadeIn 0.3s ease;
+        }
+
+        .paypal-box {
+            padding: 24px;
+            background: #f0f7ff;
+            border-radius: 16px;
+            border: 1.5px solid #d0e7ff;
+            text-align: center;
+        }
+
+        .paypal-icon-wrapper {
+            color: #0070ba;
+            margin-bottom: 12px;
+        }
+
+        .paypal-icon {
+            width: 32px;
+            height: 32px;
+            margin: 0 auto;
+        }
+
+        .paypal-text {
+            font-size: 0.95rem;
+            color: #00457c;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        .transfer-box {
+            padding: 24px;
+            background: #f8fafc;
+            border-radius: 16px;
+            border: 1.5px solid #e2e8f0;
+        }
+
+        .transfer-header {
+            margin-bottom: 15px;
+            font-size: 1rem;
+            color: var(--premium-navy);
+        }
+
+        .transfer-details {
+            font-size: 0.9rem;
+            color: #475569;
+            line-height: 1.8;
+        }
+
+        .transfer-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            border-bottom: 1px dashed #e2e8f0;
+            padding-bottom: 4px;
+        }
+
+        .transfer-row:last-child {
+            border-bottom: none;
+        }
+
+        .transfer-value {
+            color: var(--premium-navy);
+            font-weight: 700;
+        }
+
+        .checkout-title-mt {
+            margin-top: 30px;
+        }
+
+        .f-2 {
+            flex: 2 !important;
+        }
+
+        .f-1 {
+            flex: 1 !important;
+        }
+
+        .payment-form-mt {
+            margin-top: 25px;
+        }
+
+        .cart-item-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        /* Auth Modal Styles */
+        .auth-modal-card {
+            background: white;
+            width: 100%;
+            max-width: 380px;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            animation: modalPop 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+        }
+
+        .auth-header {
+            padding: 16px 20px 8px;
+            text-align: center;
+        }
+
+        .auth-tabs {
+            display: flex;
+            border-bottom: 2px solid #f1f5f9;
+            margin: 0 20px;
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 8px;
+            text-align: center;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #94a3b8;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .auth-tab.active {
+            color: var(--premium-orange);
+        }
+
+        .auth-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--premium-orange);
+        }
+
+        .auth-body {
+            padding: 12px 20px 20px;
+        }
+
+        .auth-form {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        .social-auth {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        .social-btn {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 8px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #475569;
+            transition: all 0.2s;
+        }
+
+        .social-btn:hover {
+            background: #f8fafc;
+            border-color: #cbd5e1;
+        }
+
+        .auth-divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 12px 0;
+            color: #94a3b8;
+            font-size: 0.65rem;
+        }
+
+        .auth-divider::before,
+        .auth-divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .auth-divider span {
+            padding: 0 15px;
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+
+        .auth-footer a {
+            color: var(--premium-orange);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .close-auth {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            cursor: pointer;
+            color: #94a3b8;
+            transition: color 0.2s;
+        }
+
+        .close-auth:hover {
+            color: var(--premium-navy);
+        }
+
+        .auth-subtitle {
+            color: #64748b;
+            font-size: 0.95rem;
+        }
+
+        .fb-icon {
+            color: #1877f2;
+            width: 16px;
+            height: 16px;
+        }
+
+        .auth-form-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .auth-checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .auth-forgot-link {
+            font-size: 0.85rem;
+            color: var(--premium-orange);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .mt-0 {
+            margin-top: 0 !important;
+        }
+
+        .auth-terms-text {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .auth-terms-link {
+            color: #64748b;
+            text-decoration: underline;
+        }
+
+        .auth-submit-btn {
+            padding: 12px !important;
+            margin-top: 10px !important;
+            font-size: 0.95rem !important;
+        }
+
+        .auth-label {
+            font-size: 0.8rem !important;
+            margin-bottom: 4px !important;
+            color: #475569 !important;
+        }
+
+        .auth-input {
+            padding: 10px !important;
+            font-size: 0.9rem !important;
+        }
+
+        .auth-group {
+            margin-bottom: 8px !important;
+        }
+
+        .mb-20 {
+            margin-bottom: 20px !important;
+        }
+
+        .auth-terms-mb {
+            margin-bottom: 10px !important;
+        }
+
+        .auth-footer-spacing {
+            margin-top: 15px !important;
+        }
+
+        /* Loading Spinner */
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .auth-loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid var(--premium-orange);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            animation: spin 1s linear infinite;
+        }
+
+        .auth-connecting-title {
+            color: var(--premium-navy);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .auth-connecting-text {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        /* My Orders Styles */
+        .orders-modal-card {
+            background: white;
+            width: 100%;
+            max-width: 600px;
+            border-radius: 20px;
+            max-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+            animation: modalPop 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .orders-header {
+            padding: 24px;
+            border-bottom: 1px solid #f1f5f9;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .orders-body {
+            padding: 24px;
+            overflow-y: auto;
+            flex: 1;
+            background: #f8fafc;
+        }
+
+        .order-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .order-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed #e2e8f0;
+        }
+
+        .order-id {
+            font-weight: 700;
+            color: var(--premium-navy);
+            font-size: 0.9rem;
+        }
+
+        .order-date {
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+
+        .order-items-list {
+            margin-bottom: 15px;
+        }
+
+        .order-item-small {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 10px;
+            align-items: center;
+        }
+
+        .order-item-small img {
+            width: 40px;
+            height: 40px;
+            border-radius: 6px;
+            object-fit: cover;
+        }
+
+        .order-item-info {
+            flex: 1;
+            font-size: 0.85rem;
+            color: #334155;
+        }
+
+        .order-status-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 12px;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .status-processing {
+            background: #fff7ed;
+            color: #ea580c;
+        }
+
+        .status-shipped {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        .status-delivered {
+            background: #f0fdf4;
+            color: #16a34a;
+        }
+
+        .empty-orders {
+            text-align: center;
+            padding: 40px 0;
+            color: #94a3b8;
+        }
+
+        .empty-orders i {
+            width: 64px;
+            height: 64px;
+            margin-bottom: 15px;
+            stroke-width: 1px;
+        }
+
+        /* Help Center Styles */
+        .help-modal-card {
+            background: white;
+            width: 100%;
+            max-width: 700px;
+            border-radius: 20px;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+            animation: modalPop 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .help-hero {
+            background: linear-gradient(135deg, var(--premium-navy) 0%, #1e293b 100%);
+            padding: 40px 30px;
+            text-align: center;
+            color: white;
+        }
+
+        .help-search-box {
+            position: relative;
+            max-width: 500px;
+            margin: 20px auto 0;
+        }
+
+        .help-search-input {
+            width: 100%;
+            padding: 12px 20px 12px 45px;
+            border-radius: 30px;
+            border: none;
+            font-size: 0.95rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .help-search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #64748b;
+        }
+
+        .help-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            padding: 25px;
+            background: #fff;
+        }
+
+        .help-cat-card {
+            padding: 20px 15px;
+            text-align: center;
+            border: 1px solid #f1f5f9;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .help-cat-card:hover {
+            border-color: var(--premium-orange);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+        }
+
+        .help-cat-card i {
+            width: 32px;
+            height: 32px;
+            color: var(--premium-orange);
+            margin-bottom: 10px;
+        }
+
+        .help-cat-card h4 {
+            font-size: 0.85rem;
+            color: var(--premium-navy);
+            margin: 0;
+        }
+
+        .faq-section {
+            padding: 0 25px 25px;
+            background: #f8fafc;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .faq-item {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 10px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .faq-question {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--premium-navy);
+            margin-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-answer {
+            font-size: 0.85rem;
+            color: #64748b;
+            line-height: 1.5;
+        }
+
+        .contact-support {
+            padding: 20px 25px;
+            border-top: 1px solid #f1f5f9;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+        }
+
+        .support-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--premium-navy);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+        }
+
+        .support-option i {
+            color: var(--premium-orange);
+        }
+
+        /* Help Search Results */
+        .help-search-results {
+            display: none;
+            padding: 20px 25px;
+            background: white;
+            flex: 1;
+            overflow-y: auto;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        .procedure-card {
+            background: #fff;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .procedure-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #e2e8f0;
+        }
+
+        .procedure-header i {
+            width: 24px;
+            height: 24px;
+            color: var(--premium-orange);
+        }
+
+        .procedure-header h3 {
+            margin: 0;
+            font-size: 1.1rem;
+            color: var(--premium-navy);
+        }
+
+        .procedure-steps {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .procedure-step {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .step-number {
+            width: 24px;
+            height: 24px;
+            background: var(--premium-orange);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .step-text {
+            font-size: 0.9rem;
+            color: #475569;
+            line-height: 1.5;
+        }
+
+        .step-text strong {
+            color: var(--premium-navy);
+        }
+
+        .search-no-results {
+            text-align: center;
+            padding: 40px 0;
+            color: #94a3b8;
+        }
+
+        .search-no-results i {
+            width: 48px;
+            height: 48px;
+            margin-bottom: 15px;
+            stroke-width: 1px;
+        }
+
+        /* Messaging System Styles */
+        .msg-panel {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            height: 100vh;
+            background: white;
+            z-index: 2000;
+            box-shadow: -10px 0 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .msg-panel.active {
+            right: 0;
+        }
+
+        .msg-header {
+            padding: 25px;
+            background: var(--premium-navy);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .msg-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            background: #f8fafc;
+        }
+
+        .msg-item {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            border: 1px solid #e2e8f0;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .msg-item:hover {
+            border-color: var(--premium-orange);
+            transform: translateX(-5px);
+        }
+
+        .msg-item.unread {
+            border-left: 4px solid var(--premium-orange);
+        }
+
+        .msg-sender {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--premium-navy);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+
+        .msg-time {
+            font-weight: 400;
+            font-size: 0.75rem;
+            color: #94a3b8;
+        }
+
+        .msg-preview {
+            font-size: 0.85rem;
+            color: #64748b;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Modal Specific Cleanups */
+        .orders-modal-card {
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            padding: 30px;
+        }
+
+        .msg-header-title {
+            margin: 0;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Top Info Bar -->
+    <div class="top-bar">
+        <div class="container top-bar-inner">
+            <div class="top-bar-left">
+                <span>The world's leading B2B e-commerce marketplace.</span>
+                <div class="ship-to-container" id="countrySelectorContainer">
+                    <div class="ship-to" id="countrySelector" onclick="toggleCountryDropdown(event)">
+                        <img id="currentFlag" src="https://flagcdn.com/w20/us.png" alt="US Flag" class="flag-icon">
+                        <span>Ship to: <strong id="currentCountry">United States / USD</strong></span>
+                        <i data-lucide="chevron-down" class="icon-w14"></i>
+                    </div>
+                    <div class="country-dropdown" id="countryDropdown">
+                        <div class="dropdown-header">Select Region & Currency</div>
+                        <div class="dropdown-list">
+                            <div class="dropdown-item" onclick="selectCountry('us', 'United States / USD')">
+                                <img src="https://flagcdn.com/w20/us.png" alt="US" class="flag-icon"> United States
+                                (USD)
+                            </div>
+                            <div class="dropdown-item" onclick="selectCountry('gb', 'United Kingdom / GBP')">
+                                <img src="https://flagcdn.com/w20/gb.png" alt="UK" class="flag-icon"> United Kingdom
+                                (GBP)
+                            </div>
+                            <div class="dropdown-item" onclick="selectCountry('eu', 'European Union / EUR')">
+                                <img src="https://flagcdn.com/w20/eu.png" alt="EU" class="flag-icon"> European Union
+                                (EUR)
+                            </div>
+                            <div class="dropdown-item" onclick="selectCountry('ca', 'Canada / CAD')">
+                                <img src="https://flagcdn.com/w20/ca.png" alt="Canada" class="flag-icon"> Canada (CAD)
+                            </div>
+                            <div class="dropdown-item" onclick="selectCountry('au', 'Australia / AUD')">
+                                <img src="https://flagcdn.com/w20/au.png" alt="Australia" class="flag-icon"> Australia
+                                (AUD)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="top-links" id="topLinks">
+                <a href="#" onclick="openHelp()">Help Center</a>
+                <a href="#" onclick="openAuth()">Sign In</a>
+                <a href="#" onclick="openAuth()">Join Free</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <header class="main-header">
+        <div class="container header-inner">
+            <a href="Index.html" class="logo">Hub<span>Mart</span></a>
+            <div class="search-section">
+                <input type="text" class="search-input" id="searchInput" placeholder="Search daily deals...">
+                <button class="search-btn" id="searchBtn">
+                    <i data-lucide="search" class="icon-w20"></i>
+                    Search
+                </button>
+                <div class="search-results-dropdown" id="searchResults"></div>
+            </div>
+            <div class="header-tools">
+                <a href="#" class="tool-item" onclick="openAuth()">
+                    <i data-lucide="user"></i><span>Sign In</span>
+                </a>
+                <a href="#" class="tool-item" onclick="openMessages()">
+                    <i data-lucide="mail"></i><span>Messages</span>
+                </a>
+                <a href="#" class="tool-item" onclick="openCart()">
+                    <i data-lucide="shopping-cart"></i><span>Cart</span>
+                    <span class="cart-counter-badge" id="cartCounter">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Secondary Navigation -->
+    <nav class="nav-bottom">
+        <div class="container nav-bottom-inner">
+            <div class="all-cats">
+                <i data-lucide="menu" class="icon-w18"></i>
+                All Categories
+            </div>
+            <ul class="nav-list">
+                <li><a href="Index.html">Home</a></li>
+                <li><a href="ready-to-ship.html">Ready to Ship</a></li>
+                <li><a href="Todays deals.html" class="active">Today's Deals</a></li>
+                <li><a href="New arrival.html">New Arrivals</a></li>
+                <li><a href="Customer experience.html">Customer Service</a></li>
+                <li><a href="gift-cards.html">Gift Cards</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- Premium Hero Section -->
+        <section class="premium-hero">
+            <div class="hero-bg-image"></div>
+            <div class="hero-overlay"></div>
+            <div class="hero-container">
+                <div class="hero-content">
+                    <div class="live-tag">
+                        <div class="live-dot"></div>
+                        Live Flash Deals
+                    </div>
+                    <h1 class="hero-title">Exclusive <span>Daily Hub Deals</span></h1>
+                    <p class="hero-desc">Curated premium global products at liquidation prices. <br>Refreshed every 24
+                        hours.</p>
+                    <a href="#designerBags" class="hero-cta">Browse Collection</a>
+                </div>
+
+                <div class="hero-glass-card">
+                    <span class="timer-label-premium">Ending Soon In:</span>
+                    <div class="premium-timer">
+                        <div class="timer-unit">
+                            <span class="timer-val" id="hours">00</span>
+                            <span class="timer-sub">Hrs</span>
+                        </div>
+                        <div class="timer-unit">
+                            <span class="timer-val" id="minutes">00</span>
+                            <span class="timer-sub">Min</span>
+                        </div>
+                        <div class="timer-unit">
+                            <span class="timer-val" id="seconds">00</span>
+                            <span class="timer-sub">Sec</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Deals Grid -->
+        <section class="products-section" id="productGrid">
+            <div class="section-header">
+                <h2 class="section-title">Today's Hottest Deals</h2>
+                <p class="section-subtitle">Grab them before they are gone!</p>
+            </div>
+
+            <div class="products-grid">
+                <!-- Product Card 1 -->
+                <article class="product-card">
+                    <div class="product-img">
+                        <img src="images/premium_headphones.png" alt="Premium Wireless Headphones"
+                            class="deal-img-placeholder">
+                        <div class="product-badge deal-badge-red">-50%</div>
+                    </div>
+                    <div class="product-content">
+                        <span class="product-category">Electronics</span>
+                        <h4 class="product-title">Premium Wireless Audio</h4>
+                        <div class="product-rating">
+                            <span class="review-count">⭐ 4.9 (1.2k reviews)</span>
+                        </div>
+                        <div class="product-meta">
+                            <div>
+                                <span class="product-price">$99.00</span>
+                                <span class="old-price-line">$198.00</span>
+                            </div>
+                            <button class="add-btn" aria-label="Add to cart"
+                                onclick="addToCart('Premium Headphones', 99, 'images/premium_headphones.png')">
+                                <i data-lucide="plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Product Card 2 -->
+                <article class="product-card">
+                    <div class="product-img">
+                        <img src="images/smart_fitness_tracker.png" alt="Smart Fitness Tracker"
+                            class="deal-img-placeholder">
+                        <div class="product-badge deal-badge-red">-30%</div>
+                    </div>
+                    <div class="product-content">
+                        <span class="product-category">Fashion</span>
+                        <h4 class="product-title">Smart Fitness Tracker</h4>
+                        <div class="product-rating">
+                            <span class="review-count">⭐ 4.7 (850 reviews)</span>
+                        </div>
+                        <div class="product-meta">
+                            <div>
+                                <span class="product-price">$145.00</span>
+                                <span class="old-price-line">$210.00</span>
+                            </div>
+                            <button class="add-btn" aria-label="Add to cart"
+                                onclick="addToCart('Fitness Tracker', 145, 'images/smart_fitness_tracker.png')">
+                                <i data-lucide="plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Product Card 3 -->
+                <article class="product-card">
+                    <div class="product-img">
+                        <img src="https://tse2.mm.bing.net/th/id/OIP.JLA280OULkzauJHneiMN7QHaHa?rs=1&pid=ImgDetMain&o=7&rm=3"
+                            alt="Machined Steel Watch" class="deal-img-placeholder">
+                        <div class="product-badge deal-badge-red">-70%</div>
+                    </div>
+                    <div class="product-content">
+                        <span class="product-category">Accessories</span>
+                        <h4 class="product-title">Machined Steel Watch</h4>
+                        <div class="product-rating">
+                            <span class="review-count">⭐ 4.8 (2k+ reviews)</span>
+                        </div>
+                        <div class="product-meta">
+                            <div>
+                                <span class="product-price">$299.00</span>
+                                <span class="old-price-line">$999.00</span>
+                            </div>
+                            <button class="add-btn" aria-label="Add to cart"
+                                onclick="addToCart('Steel Watch', 299, 'https://tse2.mm.bing.net/th/id/OIP.JLA280OULkzauJHneiMN7QHaHa?rs=1&pid=ImgDetMain&o=7&rm=3')">
+                                <i data-lucide="plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Product Card 4 -->
+                <article class="product-card">
+                    <div class="product-img">
+                        <img src="https://tse1.mm.bing.net/th/id/OIP.ArSkrPDHUDXKppotOltyRwHaFj?rs=1&pid=ImgDetMain&o=7&rm=3"
+                            alt="Ultra-Slim Hub Adapter" class="deal-img-placeholder">
+                        <div class="product-badge deal-badge-red">-40%</div>
+                    </div>
+                    <div class="product-content">
+                        <span class="product-category">Computing</span>
+                        <h4 class="product-title">Ultra-Slim Hub Adapter</h4>
+                        <div class="product-rating">
+                            <span class="review-count">⭐ 4.6 (500 reviews)</span>
+                        </div>
+                        <div class="product-meta">
+                            <div>
+                                <span class="product-price">$59.00</span>
+                                <span class="old-price-line">$99.00</span>
+                            </div>
+                            <button class="add-btn" aria-label="Add to cart"
+                                onclick="addToCart('Hub Adapter', 59, 'https://tse1.mm.bing.net/th/id/OIP.ArSkrPDHUDXKppotOltyRwHaFj?rs=1&pid=ImgDetMain&o=7&rm=3')">
+                                <i data-lucide="plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Designer Collective Section -->
+        <section class="designer-bags-section" id="designerBags">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">The Designer Collective</h2>
+                    <p class="section-subtitle">A curated selection of the season's most-coveted masterpieces.</p>
+                </div>
+
+                <div class="designer-grid">
+                    <!-- Bag 1 -->
+                    <article class="designer-card">
+                        <div class="designer-img-wrapper">
+                            <img src="https://tse3.mm.bing.net/th/id/OIP.8xb0poaRngmsnLLr8CjsRwAAAA?rs=1&pid=ImgDetMain&o=7&rm=3"
+                                alt="Premium Handbag">
+                            <div class="product-badge">New Arrival</div>
+                        </div>
+                        <div class="designer-info">
+                            <span class="designer-brand">Florence Luxe</span>
+                            <h4 class="designer-name">Signature Saffiano Leather Handbag</h4>
+                            <div class="designer-footer">
+                                <span class="designer-price">$1,450</span>
+                                <button class="designer-add-btn"
+                                    onclick="addToCart('Florence Handbag', 1450, 'https://tse3.mm.bing.net/th/id/OIP.8xb0poaRngmsnLLr8CjsRwAAAA?rs=1&pid=ImgDetMain&o=7&rm=3')">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Bag 2 -->
+                    <article class="designer-card">
+                        <div class="designer-img-wrapper">
+                            <img src="https://tse3.mm.bing.net/th/id/OIP.h9oBlumzWolqpfM8fIQ-BQHaHa?rs=1&pid=ImgDetMain&o=7&rm=3"
+                                alt="Executive Bag">
+                            <div class="product-badge">Limited</div>
+                        </div>
+                        <div class="designer-info">
+                            <span class="designer-brand">Atelier V</span>
+                            <h4 class="designer-name">Executive Suede Professional Satchel</h4>
+                            <div class="designer-footer">
+                                <span class="designer-price">$890</span>
+                                <button class="designer-add-btn"
+                                    onclick="addToCart('Atelier Satchel', 890, 'https://tse3.mm.bing.net/th/id/OIP.h9oBlumzWolqpfM8fIQ-BQHaHa?rs=1&pid=ImgDetMain&o=7&rm=3')">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Bag 3 -->
+                    <article class="designer-card">
+                        <div class="designer-img-wrapper">
+                            <img src="https://tse2.mm.bing.net/th/id/OIP.WkbbbuMBPcZlPNA0gBwFOgHaHv?rs=1&pid=ImgDetMain&o=7&rm=3"
+                                alt="Evening Clutch">
+                            <div class="product-badge">Trending</div>
+                        </div>
+                        <div class="designer-info">
+                            <span class="designer-brand">Maison Noir</span>
+                            <h4 class="designer-name">Quilted Midnight Evening Clutch</h4>
+                            <div class="designer-footer">
+                                <span class="designer-price">$1,120</span>
+                                <button class="designer-add-btn"
+                                    onclick="addToCart('Maison Clutch', 1120, 'https://tse2.mm.bing.net/th/id/OIP.WkbbbuMBPcZlPNA0gBwFOgHaHv?rs=1&pid=ImgDetMain&o=7&rm=3')">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Bag 4 -->
+                    <article class="designer-card">
+                        <div class="designer-img-wrapper">
+                            <img src="https://tse1.mm.bing.net/th/id/OIP.Px3HEJ6DVFosHcGbio_qxAHaE7?rs=1&pid=ImgDetMain&o=7&rm=3"
+                                alt="Travel Tote">
+                            <div class="product-badge">Exquisite</div>
+                        </div>
+                        <div class="designer-info">
+                            <span class="designer-brand">L'Artiste</span>
+                            <h4 class="designer-name">Grand Heritage Canvas Travel Tote</h4>
+                            <div class="designer-footer">
+                                <span class="designer-price">$1,250</span>
+                                <button class="designer-add-btn"
+                                    onclick="addToCart('L\'Artiste Tote', 1250, 'https://tse1.mm.bing.net/th/id/OIP.Px3HEJ6DVFosHcGbio_qxAHaE7?rs=1&pid=ImgDetMain&o=7&rm=3')">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Designer Horology Section -->
+        <section class="designer-bags-section" id="designerWatches">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Designer Horology</h2>
+                    <p class="section-subtitle">Precision engineering meets timeless elegance.</p>
+                </div>
+
+                <div class="designer-grid">
+                    <!-- Watch 1 -->
+                    <article class="designer-card">
+                        <div class="designer-img-wrapper">
+                            <img src="https://www.davidjones.com/productimages/medium/1/2410788_21695381_7009435.jpg"
+                                alt="Luxury Chronograph">
+                            <div class="product-badge">Iconic</div>
+                        </div>
+                        <div class="designer-info">
+                            <span class="designer-brand">Grand Genève</span>
+                            <h4 class="designer-name">Legacy Chronograph Stainless Steel</h4>
+                            <div class="designer-footer">
+                                <span class="designer-price">$8,200</span>
+                                <button class="designer-add-btn"
+                                    onclick="addToCart('Legacy Chronograph', 8200, 'https://www.davidjones.com/productimages/medium/1/2410788_21695381_7009435.jpg')">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Watch 2 -->
+                    <article class="designer-card">
+                        <div class="designer-img-wrapper">
+                            <img src="https://tse1.mm.bing.net/th/id/OIP.ibMZv2lt28vixdCGR2KxcwHaHa?rs=1&pid=ImgDetMain&o=7&rm=3"
+                                alt="Minimalist Gold Watch">
+                            <div class="product-badge">New</div>
+                        </div>
+                        <div class="designer-info">
+                            <span class="designer-brand">Aurelius</span>
+                            <h4 class="designer-name">Midnight Gold Automatic Dress Watch</h4>
+                            <div class="designer-footer">
+                                <span class="designer-price">$4,500</span>
+                                <button class="designer-add-btn"
+                                    onclick="addToCart('Midnight Gold Watch', 4500, 'https://tse1.mm.bing.net/th/id/OIP.ibMZv2lt28vixdCGR2KxcwHaHa?rs=1&pid=ImgDetMain&o=7&rm=3')">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Watch 3 -->
+                    <article class="designer-card">
+                        <div class="designer-img-wrapper">
+                            <img src="https://tse1.mm.bing.net/th/id/OIP.-kWQulL77OC0dbynh-pVTgHaJ3?rs=1&pid=ImgDetMain&o=7&rm=3"
+                                alt="Professional Diver">
+                            <div class="product-badge">Professional</div>
+                        </div>
+                        <div class="designer-info">
+                            <span class="designer-brand">Oceanic</span>
+                            <h4 class="designer-name">Deep-Sea Navigator Titanium Edition</h4>
+                            <div class="designer-footer">
+                                <span class="designer-price">$3,800</span>
+                                <button class="designer-add-btn"
+                                    onclick="addToCart('Deep-Sea Navigator', 3800, 'https://tse1.mm.bing.net/th/id/OIP.-kWQulL77OC0dbynh-pVTgHaJ3?rs=1&pid=ImgDetMain&o=7&rm=3')">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Watch 4 -->
+                    <article class="designer-card">
+                        <div class="designer-img-wrapper">
+                            <img src="https://tse3.mm.bing.net/th/id/OIP.xh9w7THj0RrQsNxIQqhynAHaJQ?rs=1&pid=ImgDetMain&o=7&rm=3"
+                                alt="Classic Leather Watch">
+                            <div class="product-badge">Limited</div>
+                        </div>
+                        <div class="designer-info">
+                            <span class="designer-brand">Heritage</span>
+                            <h4 class="designer-name">Grand Heritage Skeleton Mechanical</h4>
+                            <div class="designer-footer">
+                                <span class="designer-price">$12,400</span>
+                                <button class="designer-add-btn"
+                                    onclick="addToCart('Heritage Skeleton', 12400, 'https://tse3.mm.bing.net/th/id/OIP.xh9w7THj0RrQsNxIQqhynAHaJQ?rs=1&pid=ImgDetMain&o=7&rm=3')">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Watch 5 -->
+                    <article class="designer-card">
+                        <div class="designer-img-wrapper">
+                            <img src="https://tse2.mm.bing.net/th/id/OIP.hokQuqgBCO4ta7JpKiagnAHaHa?rs=1&pid=ImgDetMain&o=7&rm=3"
+                                alt="Modern Chrono">
+                            <div class="product-badge">Top Seller</div>
+                        </div>
+                        <div class="designer-info">
+                            <span class="designer-brand">Zenith Luxe</span>
+                            <h4 class="designer-name">Eclipse Titanium Sport Chronograph</h4>
+                            <div class="designer-footer">
+                                <span class="designer-price">$9,500</span>
+                                <button class="designer-add-btn"
+                                    onclick="addToCart('Zenith Chrono', 9500, 'https://tse2.mm.bing.net/th/id/OIP.hokQuqgBCO4ta7JpKiagnAHaHa?rs=1&pid=ImgDetMain&o=7&rm=3')">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Watch 6 -->
+                    <article class="designer-card">
+                        <div class="designer-img-wrapper">
+                            <img src="https://tse3.mm.bing.net/th/id/OIP.pQN6eck8gJi-dP0GTlw33gAAAA?rs=1&pid=ImgDetMain&o=7&rm=3"
+                                alt="Integrated Bracelet">
+                            <div class="product-badge">Boutique</div>
+                        </div>
+                        <div class="designer-info">
+                            <span class="designer-brand">Royal Oak</span>
+                            <h4 class="designer-name">Royal Signature Integrated Steel</h4>
+                            <div class="designer-footer">
+                                <span class="designer-price">$15,000</span>
+                                <button class="designer-add-btn"
+                                    onclick="addToCart('Royal Steel', 15000, 'https://tse3.mm.bing.net/th/id/OIP.pQN6eck8gJi-dP0GTlw33gAAAA?rs=1&pid=ImgDetMain&o=7&rm=3')">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Watch 7 -->
+                    <article class="designer-card">
+                        <div class="designer-img-wrapper">
+                            <img src="https://tse1.mm.bing.net/th/id/OIP.EWZmnzAGl9KLDLU-rlYVOgHaHa?rs=1&pid=ImgDetMain&o=7&rm=3"
+                                alt="Marine Watch">
+                            <div class="product-badge">Diver</div>
+                        </div>
+                        <div class="designer-info">
+                            <span class="designer-brand">Marine</span>
+                            <h4 class="designer-name">Deep Blue GMT Complication</h4>
+                            <div class="designer-footer">
+                                <span class="designer-price">$5,200</span>
+                                <button class="designer-add-btn"
+                                    onclick="addToCart('Marine GMT', 5200, 'https://tse1.mm.bing.net/th/id/OIP.EWZmnzAGl9KLDLU-rlYVOgHaHa?rs=1&pid=ImgDetMain&o=7&rm=3')">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Watch 8 -->
+                    <article class="designer-card">
+                        <div class="designer-img-wrapper">
+                            <img src="https://tse3.mm.bing.net/th/id/OIP.6WAdRvYbg4U-TcX39iKyiwAAAA?w=365&h=468&rs=1&pid=ImgDetMain&o=7&rm=3"
+                                alt="Diamond Watch">
+                            <div class="product-badge">High Jewelry</div>
+                        </div>
+                        <div class="designer-info">
+                            <span class="designer-brand">Prestige</span>
+                            <h4 class="designer-name">Endless Diamond Bezel Platinum</h4>
+                            <div class="designer-footer">
+                                <span class="designer-price">$21,000</span>
+                                <button class="designer-add-btn"
+                                    onclick="addToCart('Diamond Platinum', 21000, 'https://tse3.mm.bing.net/th/id/OIP.6WAdRvYbg4U-TcX39iKyiwAAAA?w=365&h=468&rs=1&pid=ImgDetMain&o=7&rm=3')">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ── Value Props Strip ──────────────────────────────── -->
+    <section class="footer-top-strip">
+        <div class="container">
+            <div class="props-grid">
+                <div class="prop-item">
+                    <i data-lucide="verified" class="prop-icon"></i>
+                    <div class="prop-text">
+                        <h5>Verified Suppliers</h5>
+                        <p>100% background checked</p>
+                    </div>
+                </div>
+                <div class="prop-item">
+                    <i data-lucide="shield-check" class="prop-icon"></i>
+                    <div class="prop-text">
+                        <h5>Secure Procurement</h5>
+                        <p>Escrow payment protection</p>
+                    </div>
+                </div>
+                <div class="prop-item">
+                    <i data-lucide="globe" class="prop-icon"></i>
+                    <div class="prop-text">
+                        <h5>Global Logistics</h5>
+                        <p>Shipping to 190+ countries</p>
+                    </div>
+                </div>
+                <div class="prop-item">
+                    <i data-lucide="headset" class="prop-icon"></i>
+                    <div class="prop-text">
+                        <h5>24/7 Trade Support</h5>
+                        <p>Dedicated account managers</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── Mega Footer ──────────────────────────────── -->
+    <footer class="mega-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col col-main">
+                    <a href="Index.html" class="logo" style="color: white; margin-bottom: 20px; display: block;">Hub<span>Mart</span></a>
+                    <p>The world's leading B2B e-commerce marketplace. Connecting millions of buyers and suppliers around the world with verified quality and unbeatable prices.</p>
+                    <div class="social-links">
+                        <a href="#" title="Facebook"><i data-lucide="facebook"></i></a>
+                        <a href="#" title="Twitter"><i data-lucide="twitter"></i></a>
+                        <a href="#" title="LinkedIn"><i data-lucide="linkedin"></i></a>
+                        <a href="#" title="Instagram"><i data-lucide="instagram"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Customer Care</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Track Order</a></li>
+                        <li><a href="#">Returns & Refunds</a></li>
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">Report Abuse</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>About HubMart</h4>
+                    <ul>
+                        <li><a href="#">Our Story</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Investors</a></li>
+                        <li><a href="#">Sustainability</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Sell on HubMart</h4>
+                    <ul>
+                        <li><a href="#">Ready to Ship</a></li>
+                        <li><a href="#">Seller Center</a></li>
+                        <li><a href="#">Verify Business</a></li>
+                        <li><a href="#">Supplier Membership</a></li>
+                        <li><a href="#">Fulfilled by HubMart</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col col-newsletter">
+                    <h4>Stay Updated</h4>
+                    <p>Receive weekly trade insights and upcoming deal alerts.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="trade@company.com" required>
+                        <button type="submit">Subscribe</button>
+                    </form>
+                    <div class="payment-methods">
+                        <p>Verified Procurement via</p>
+                        <div class="payment-icons">
+                            <i data-lucide="shield-check" title="Escrow Protected"></i>
+                            <i data-lucide="credit-card" title="Verified Payments"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+                    <p>&copy; 2026 HubMart. All rights reserved. | Empowering Global Trade.</p>
+                    <div style="display: flex; gap: 20px; font-size: 13px; opacity: 0.6;">
+                        <a href="#" style="color: white; text-decoration: none;">Security</a>
+                        <a href="#" style="color: white; text-decoration: none;">Cookies</a>
+                        <a href="#" style="color: white; text-decoration: none;">Global Map</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Dynamic Modals will be injected by hubmart-shared.js -->
+
+    <script>
+        // Page specific logic (Countdown timer)
+        function updateHeroTimer() {
+            const hEl = document.getElementById('p-h');
+            const mEl = document.getElementById('p-m');
+            const sEl = document.getElementById('p-s');
+            if (!hEl || !mEl || !sEl) return;
+
+            const now = new Date();
+            const target = new Date();
+            target.setHours(23, 59, 59, 999);
+            const diff = target - now;
+            const h = Math.floor(diff / 3600000);
+            const m = Math.floor((diff % 3600000) / 60000);
+            const s = Math.floor((diff % 60000) / 1000);
+
+            hEl.innerText = h.toString().padStart(2, '0');
+            mEl.innerText = m.toString().padStart(2, '0');
+            sEl.innerText = s.toString().padStart(2, '0');
+        }
+        setInterval(updateHeroTimer, 1000);
+        updateHeroTimer();
+
+        // Initialize Global State
+        if (typeof injectModals === 'function') injectModals();
+        if (typeof checkAuth === 'function') checkAuth();
+        if (typeof updateCartCounter === 'function') updateCartCounter();
+
+        // Initialize Lucide
+        if (window.lucide) lucide.createIcons();
+    </script>
+</body>
+
+</html>

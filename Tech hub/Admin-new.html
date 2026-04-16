@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Admin - ShopEase</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <a href="Index.html">ShopEase</a>
+            </div>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="Index.html">Home</a></li>
+                <li><a href="Shop.html">Shop</a></li>
+                <li><a href="Category.html">Categories</a></li>
+                <li><a href="Deals.html">Deals</a></li>
+                <li><a href="Admin.html" class="active">Admin</a></li>
+                <li><a href="Contact.html">Contact</a></li>
+            </ul>
+
+            <div class="search-box">
+                <div class="search-input-wrapper">
+                    <input type="text" id="product-search" placeholder="Search products..."
+                        oninput="handleSearch(this.value)">
+                    <div id="search-results" class="search-results-dropdown"></div>
+                </div>
+                <button onclick="performSearch()"><i class="fas fa-search"></i></button>
+            </div>
+
+            <div class="nav-icons">
+                <div class="cart" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cart-count">0</span>
+                </div>
+
+                <div class="account-wrapper" onclick="handleAccountClick()">
+                    <div class="account">
+                        <i class="fas fa-user"></i>
+                        <span id="nav-user-name" class="nav-user-name"></span>
+                        <div class="dropdown" id="account-dropdown">
+                            <div id="guest-options">
+                                <a href="#" onclick="event.stopPropagation(); openAuthModal('login')">Login</a>
+                                <a href="#" onclick="event.stopPropagation(); openAuthModal('register')">Register</a>
+                            </div>
+                            <div id="user-options" style="display: none;">
+                                <a href="#">My Orders</a>
+                                <a href="#" onclick="logout()">Logout</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-toggle" onclick="toggleMenu()">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="admin-dashboard">
+        <div class="container">
+            <div class="admin-header">
+                <h1><i class="fas fa-cog"></i> Admin Dashboard</h1>
+                <p>Manage your store products, orders, and customers</p>
+            </div>
+
+            <div class="admin-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-box"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Total Products</h3>
+                        <p class="stat-number">156</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Total Orders</h3>
+                        <p class="stat-number">1,234</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Total Customers</h3>
+                        <p class="stat-number">567</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-pound-sign"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Total Revenue</h3>
+                        <p class="stat-number">£45,678</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="admin-actions">
+                <div class="action-card" onclick="openAddProductModal()">
+                    <i class="fas fa-plus-circle"></i>
+                    <h3>Add Product</h3>
+                    <p>Add a new product to your store</p>
+                    <button class="admin-btn">Add New</button>
+                </div>
+                <div class="action-card">
+                    <i class="fas fa-list-alt"></i>
+                    <h3>Manage Orders</h3>
+                    <p>View and process customer orders</p>
+                    <button class="admin-btn">View Orders</button>
+                </div>
+                <div class="action-card" onclick="scrollToDeals()">
+                    <i class="fas fa-tags"></i>
+                    <h3>Manage Deals</h3>
+                    <p>Create and edit special offers</p>
+                    <button class="admin-btn">Manage Deals</button>
+                </div>
+                <div class="action-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>View Analytics</h3>
+                    <p>See sales and performance reports</p>
+                    <button class="admin-btn">View Reports</button>
+                </div>
+            </div>
+
+            <div class="admin-section">
+                <h2><i class="fas fa-plus-circle"></i> Add New Product</h2>
+                <form id="add-product-form" class="product-form" onsubmit="addNewProduct(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Product Name</label>
+                            <input type="text" id="product-name" placeholder="Enter product name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Price (£)</label>
+                            <input type="number" id="product-price" placeholder="0.00" step="0.01" min="0" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Category</label>
+                            <select id="product-category" required>
+                                <option value="">Select Category</option>
+                                <option value="electronics">Electronics</option>
+                                <option value="fashion">Fashion</option>
+                                <option value="home">Home & Living</option>
+                                <option value="beauty">Beauty</option>
+                                <option value="sports">Sports</option>
+                                <option value="toys">Toys & Games</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Image URL</label>
+                            <input type="url" id="product-image" placeholder="https://example.com/image.jpg" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea id="product-description" rows="3" placeholder="Enter product description"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Stock Quantity</label>
+                            <input type="number" id="product-stock" placeholder="0" min="0" value="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Discount (%)</label>
+                            <input type="number" id="product-discount" placeholder="0" min="0" max="100" value="0">
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="admin-btn">
+                            <i class="fas fa-plus"></i> Add Product
+                        </button>
+                        <button type="reset" class="admin-btn btn-secondary">
+                            <i class="fas fa-redo"></i> Reset
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="admin-section">
+                <h2><i class="fas fa-box"></i> Manage Products</h2>
+                <div class="products-management">
+                    <div class="table-responsive">
+                        <table class="admin-table" id="products-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Image</th>
+                                    <th>Name</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th>Stock</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="products-table-body">
+                                <tr>
+                                    <td>#001</td>
+                                    <td><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e"
+                                            alt="Product" class="product-thumb"></td>
+                                    <td>Wireless Headphones</td>
+                                    <td>Electronics</td>
+                                    <td>£59.99</td>
+                                    <td>50</td>
+                                    <td><span class="status delivered">In Stock</span></td>
+                                    <td>
+                                        <button class="table-btn" onclick="editProduct(1)"><i
+                                                class="fas fa-edit"></i></button>
+                                        <button class="table-btn btn-danger" onclick="deleteProduct(1)"><i
+                                                class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Manage Deals Section -->
+            <div class="admin-section" id="manage-deals-section">
+                <h2><i class="fas fa-tags"></i> Manage Deals</h2>
+
+                <form id="add-deal-form" class="product-form" onsubmit="addNewDeal(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Deal Title</label>
+                            <input type="text" id="deal-title" placeholder="e.g., Summer Sale" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Deal Type</label>
+                            <select id="deal-type" required>
+                                <option value="">Select Deal Type</option>
+                                <option value="percentage">Percentage Discount</option>
+                                <option value="fixed">Fixed Amount Discount</option>
+                                <option value="buy-one-get-one">Buy One Get One</option>
+                                <option value="flash">Flash Sale</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Discount Value</label>
+                            <input type="number" id="deal-discount" placeholder="0" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Minimum Purchase (£)</label>
+                            <input type="number" id="deal-min-purchase" placeholder="0.00" step="0.01" min="0"
+                                value="0">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Start Date</label>
+                            <input type="date" id="deal-start-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label>End Date</label>
+                            <input type="date" id="deal-end-date" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea id="deal-description" rows="2" placeholder="Enter deal description"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="admin-btn">
+                            <i class="fas fa-plus"></i> Create Deal
+                        </button>
+                        <button type="reset" class="admin-btn btn-secondary">
+                            <i class="fas fa-redo"></i> Reset
+                        </button>
+                    </div>
+                </form>
+
+                <div class="deals-management">
+                    <h3><i class="fas fa-list"></i> Existing Deals</h3>
+                    <div class="table-responsive">
+                        <table class="admin-table" id="deals-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Title</th>
+                                    <th>Type</th>
+                                    <th>Discount</th>
+                                    <th>Start Date</th>
+                                    <th>End Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="deals-table-body">
+                                <tr>
+                                    <td>#DEAL-001</td>
+                                    <td>Summer Sale</td>
+                                    <td>Percentage</td>
+                                    <td>20%</td>
+                                    <td>2026-01-01</td>
+                                    <td>2026-01-31</td>
+                                    <td><span class="status delivered">Active</span></td>
+                                    <td>
+                                        <button class="table-btn" onclick="editDeal(1)"><i
+                                                class="fas fa-edit"></i></button>
+                                        <button class="table-btn btn-danger" onclick="deleteDeal(1)"><i
+                                                class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#DEAL-002</td>
+                                    <td>New Year Offer</td>
+                                    <td>Fixed</td>
+                                    <td>£10</td>
+                                    <td>2026-01-10</td>
+                                    <td>2026-02-10</td>
+                                    <td><span class="status delivered">Active</span></td>
+                                    <td>
+                                        <button class="table-btn" onclick="editDeal(2)"><i
+                                                class="fas fa-edit"></i></button>
+                                        <button class="table-btn btn-danger" onclick="deleteDeal(2)"><i
+                                                class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="admin-section">
+                <h2><i class="fas fa-clock"></i> Recent Orders</h2>
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Date</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#ORD-001</td>
+                                <td>John Smith</td>
+                                <td>2026-01-15</td>
+                                <td>£129.99</td>
+                                <td><span class="status pending">Pending</span></td>
+                                <td><button class="table-btn">View</button></td>
+                            </tr>
+                            <tr>
+                                <td>#ORD-002</td>
+                                <td>Sarah Johnson</td>
+                                <td>2026-01-15</td>
+                                <td>£89.99</td>
+                                <td><span class="status shipped">Shipped</span></td>
+                                <td><button class="table-btn">View</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <span class="close-cart" onclick="toggleCart()">&times;</span>
+        </div>
+        <div id="cart-items" class="cart-items">
+            <p class="empty-msg">Your cart is empty.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total-price">£0.00</span>
+            </div>
+            <button class="checkout-btn" onclick="openCheckout()">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <div id="auth-modal" class="auth-modal">
+        <div class="auth-container">
+            <span class="close-auth" onclick="closeAuthModal()">&times;</span>
+            <div id="login-form-container">
+                <h2>Login</h2>
+                <form id="login-form" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="login-email" placeholder="name@example.com" autocomplete="email"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="login-password" placeholder="••••••••"
+                            autocomplete="current-password" required>
+                    </div>
+                    <button type="submit" class="auth-btn">Sign In</button>
+                    <p class="auth-switch">New to ShopEase? <a href="#" onclick="toggleAuthForms('register')">Create an
+                            Account</a></p>
+                </form>
+            </div>
+            <div id="register-form-container" style="display: none;">
+                <div id="reg-step-1">
+                    <h2>Account Details</h2>
+                    <form onsubmit="nextRegStep(event)">
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" id="reg-email" placeholder="name@example.com" autocomplete="email"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="reg-password" placeholder="Min. 8 characters"
+                                autocomplete="new-password" required minlength="8">
+                        </div>
+                        <button type="submit" class="auth-btn">Next Step</button>
+                    </form>
+                </div>
+                <div id="reg-step-2" style="display: none;">
+                    <h2>Complete Profile</h2>
+                    <form onsubmit="handleRegister(event)">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="reg-name" placeholder="John Doe" autocomplete="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number (Optional)</label>
+                            <input type="tel" id="reg-phone" placeholder="+44 123 456 7890">
+                        </div>
+                        <div class="auth-buttons-row">
+                            <button type="button" class="btn-back" onclick="prevRegStep()">Back</button>
+                            <button type="submit" class="auth-btn">Create Account</button>
+                        </div>
+                    </form>
+                </div>
+                <p class="auth-switch">Already have an account? <a href="#" onclick="toggleAuthForms('login')">Sign
+                        In</a></p>
+            </div>
+        </div>
+    </div>
+
+    <div id="success-popup" class="success-popup">
+        <div class="success-content">
+            <div class="success-icon">✓</div>
+            <h3 id="success-msg">Success!</h3>
+        </div>
+    </div>
+
+    <div id="global-loader" class="loader-overlay">
+        <div class="loader"></div>
+        <p>Processing...</p>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3 class="footer-logo">ShopEase</h3>
+                <p>Your trusted online store for quality products at unbeatable prices.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="Index.html">Home</a></li>
+                    <li><a href="Shop.html">Shop</a></li>
+                    <li><a href="Deals.html">Deals</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Customer Service</h4>
+                <ul>
+                    <li><a href="#">My Account</a></li>
+                    <li><a href="#">Order Tracking</a></li>
+                    <li><a href="#">Wishlist</a></li>
+                    <li><a href="#">Returns</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Subscribe</h4>
+                <p>Get updates on new products and special offers.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter your email">
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 ShopEase. All Rights Reserved.</p>
+            <div class="social-icons">
+                <a href="#">🌐</a>
+                <a href="#">📘</a>
+                <a href="#">📸</a>
+                <a href="#">🐦</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Scroll to deals section
+        function scrollToDeals() {
+            document.getElementById('manage-deals-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Deals management functions
+        let deals = JSON.parse(localStorage.getItem('shopease-deals')) || [
+            { id: 1, title: 'Summer Sale', type: 'percentage', discount: 20, minPurchase: 0, startDate: '2026-01-01', endDate: '2026-01-31', description: 'Great summer discounts!', status: 'active' },
+            { id: 2, title: 'New Year Offer', type: 'fixed', discount: 10, minPurchase: 50, startDate: '2026-01-10', endDate: '2026-02-10', description: '£10 off orders over £50', status: 'active' }
+        ];
+
+        function saveDealsToStorage() {
+            localStorage.setItem('shopease-deals', JSON.stringify(deals));
+        }
+
+        function addNewDeal(event) {
+            event.preventDefault();
+
+            const newDeal = {
+                id: deals.length + 1,
+                title: document.getElementById('deal-title').value,
+                type: document.getElementById('deal-type').value,
+                discount: parseFloat(document.getElementById('deal-discount').value),
+                minPurchase: parseFloat(document.getElementById('deal-min-purchase').value) || 0,
+                startDate: document.getElementById('deal-start-date').value,
+                endDate: document.getElementById('deal-end-date').value,
+                description: document.getElementById('deal-description').value,
+                status: 'active'
+            };
+
+            deals.push(newDeal);
+            saveDealsToStorage();
+            refreshDealsTable();
+
+            showSuccessPopup('Deal created successfully!');
+            document.getElementById('add-deal-form').reset();
+        }
+
+        function editDeal(id) {
+            const deal = deals.find(d => d.id === id);
+            if (deal) {
+                document.getElementById('deal-title').value = deal.title;
+                document.getElementById('deal-type').value = deal.type;
+                document.getElementById('deal-discount').value = deal.discount;
+                document.getElementById('deal-min-purchase').value = deal.minPurchase;
+                document.getElementById('deal-start-date').value = deal.startDate;
+                document.getElementById('deal-end-date').value = deal.endDate;
+                document.getElementById('deal-description').value = deal.description;
+
+                const submitBtn = document.querySelector('#add-deal-form button[type="submit"]');
+                submitBtn.innerHTML = '<i class="fas fa-edit"></i> Update Deal';
+                submitBtn.onclick = function () { updateDeal(id); };
+
+                scrollToDeals();
+            }
+        }
+
+        function updateDeal(id) {
+            const index = deals.findIndex(d => d.id === id);
+            if (index !== -1) {
+                deals[index] = {
+                    id: id,
+                    title: document.getElementById('deal-title').value,
+                    type: document.getElementById('deal-type').value,
+                    discount: parseFloat(document.getElementById('deal-discount').value),
+                    minPurchase: parseFloat(document.getElementById('deal-min-purchase').value) || 0,
+                    startDate: document.getElementById('deal-start-date').value,
+                    endDate: document.getElementById('deal-end-date').value,
+                    description: document.getElementById('deal-description').value,
+                    status: 'active'
+                };
+
+                saveDealsToStorage();
+                refreshDealsTable();
+                showSuccessPopup('Deal updated successfully!');
+
+                const submitBtn = document.querySelector('#add-deal-form button[type="submit"]');
+                submitBtn.innerHTML = '<i class="fas fa-plus"></i> Create Deal';
+                submitBtn.onclick = function (event) { addNewDeal(event); };
+
+                document.getElementById('add-deal-form').reset();
+            }
+        }
+
+        function deleteDeal(id) {
+            if (confirm('Are you sure you want to delete this deal?')) {
+                deals = deals.filter(d => d.id !== id);
+                saveDealsToStorage();
+                refreshDealsTable();
+                showSuccessPopup('Deal deleted successfully!');
+            }
+        }
+
+        function refreshDealsTable() {
+            const tbody = document.getElementById('deals-table-body');
+            if (!tbody) return;
+
+            const today = new Date().toISOString().split('T')[0];
+
+            tbody.innerHTML = deals.map(deal => {
+                const isActive = deal.startDate <= today && deal.endDate >= today;
+                const discountDisplay = deal.type === 'percentage' ? deal.discount + '%' : '£' + deal.discount;
+
+                return `
+                    <tr>
+                        <td>#DEAL-${String(deal.id).padStart(3, '0')}</td>
+                        <td>${deal.title}</td>
+                        <td>${deal.type.charAt(0).toUpperCase() + deal.type.slice(1).replace('-', ' ')}</td>
+                        <td>${discountDisplay}</td>
+                        <td>${deal.startDate}</td>
+                        <td>${deal.endDate}</td>
+                        <td><span class="status ${isActive ? 'delivered' : 'pending'}">${isActive ? 'Active' : 'Inactive'}</span></td>
+                        <td>
+                            <button class="table-btn" onclick="editDeal(${deal.id})"><i class="fas fa-edit"></i></button>
+                            <button class="table-btn btn-danger" onclick="deleteDeal(${deal.id})"><i class="fas fa-trash"></i></button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // Initialize deals table on load
+        document.addEventListener('DOMContentLoaded', function () {
+            refreshDealsTable();
+        });
+    </script>
+</body>
+
+</html>

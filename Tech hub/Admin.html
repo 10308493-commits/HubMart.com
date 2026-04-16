@@ -1,0 +1,2652 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard - ShopEase</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="global.css">
+    <link rel="stylesheet" href="admin.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <!-- Chart.js for Analytics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="admin-body">
+
+    <!-- High-Security Identity Verification Modal -->
+    <div id="identity-verification-overlay" class="verification-overlay show">
+        <div class="verification-card">
+            <div class="verification-icon">
+                <i class="fas fa-shield-halved"></i>
+            </div>
+            <h2>Verify Identity</h2>
+            <p>To access the admin dashboard, please confirm your identity using your secure 6-digit access PIN.</p>
+
+            <form id="verify-identity-form" class="verify-form" onsubmit="handleIdentityVerification(event)">
+                <div class="verify-group">
+                    <label>Admin Access PIN</label>
+                    <input type="password" id="admin-pin" class="verify-input" maxlength="6"
+                        placeholder="&bull; &bull; &bull; &bull; &bull; &bull;" required>
+                </div>
+
+                <div id="verify-error" class="error-verification">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span id="error-text">Identity verification failed.</span>
+                </div>
+
+                <button type="submit" id="btn-submit-verify" class="btn-verify">
+                    <i class="fas fa-fingerprint"></i>
+                    <span>Verify Access</span>
+                </button>
+
+                <div style="text-align: center; margin-top: 15px;">
+                    <a href="Index.html"
+                        style="color: #64748b; text-decoration: none; font-size: 0.9rem; font-weight: 600; transition: color 0.2s;"
+                        onmouseover="this.style.color='#10b981'" onmouseout="this.style.color='#64748b'">
+                        <i class="fas fa-arrow-left"></i> Return to Homepage
+                    </a>
+                </div>
+
+                <p class="attempts-left">Attempts remaining: <span id="attempts-count">2</span></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Sidebar -->
+    <aside class="admin-sidebar">
+        <div class="sidebar-brand">
+            <a href="Index.html">ShopEase <span>Admin</span></a>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-tab="overview">
+                <i class="fas fa-th-large"></i>
+                <span>Overview</span>
+            </a>
+            <a href="#" class="nav-item" data-tab="inventory">
+                <i class="fas fa-box"></i>
+                <span>Inventory</span>
+            </a>
+            <a href="#" class="nav-item" data-tab="categories">
+                <i class="fas fa-folder-open"></i>
+                <span>Categories</span>
+            </a>
+            <a href="#" class="nav-item" data-tab="orders">
+                <i class="fas fa-shopping-cart"></i>
+                <span>Orders</span>
+            </a>
+            <a href="#" class="nav-item" data-tab="promotions">
+                <i class="fas fa-tags"></i>
+                <span>Promotions</span>
+            </a>
+            <a href="#" class="nav-item" data-tab="customers">
+                <i class="fas fa-users"></i>
+                <span>Customers</span>
+            </a>
+            <div class="nav-divider"></div>
+            <a href="Index.html" class="nav-item">
+                <i class="fas fa-external-link-alt"></i>
+                <span>View Store</span>
+            </a>
+            <a href="#" class="nav-item logout-link" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-user">
+            <div class="user-avatar">
+                <i class="fas fa-user-shield"></i>
+            </div>
+            <div class="user-info">
+                <h4>Admin User</h4>
+                <p>Super Admin</p>
+            </div>
+            <button class="logout-mini" onclick="logout()" title="Logout" aria-label="Logout"><i
+                    class="fas fa-sign-out-alt"></i></button>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="admin-main">
+
+        <!-- Unified Premium Top Header -->
+        <header class="admin-top-header">
+            <div class="breadcrumb-area">
+                <div class="breadcrumbs">
+                    <a href="#" onclick="switchTab('overview')">Dashboard</a>
+                    <span class="separator"><i class="fas fa-chevron-right"></i></span>
+                    <span id="breadcrumb-current">Overview</span>
+                </div>
+                <h1 class="page-title" id="page-title">Dashboard Overview</h1>
+            </div>
+
+            <div class="header-search" style="flex: 1; max-width: 400px; margin: 0 40px;">
+                <i class="fas fa-search"
+                    style="position: absolute; margin-left: 15px; margin-top: 12px; color: #94a3b8;"></i>
+                <input type="text" placeholder="Search products, orders..."
+                    style="width: 100%; padding: 10px 15px 10px 40px; border-radius: 12px; border: 1px solid var(--admin-border); background: #f8fafc;">
+            </div>
+
+            <div class="header-actions" style="display: flex; align-items: center; gap: 20px;">
+                <!-- Exit to Store Button -->
+                <a href="Index.html" class="btn-exit-store"
+                    style="text-decoration: none; display: flex; align-items: center; gap: 8px; color: #64748b; font-weight: 600; font-size: 0.9rem; padding: 8px 15px; border-radius: 10px; transition: all 0.3s;"
+                    onmouseover="this.style.background='#f1f5f9'; this.style.color='#0f172a'"
+                    onmouseout="this.style.background='none'; this.style.color='#64748b'">
+                    <i class="fas fa-home"></i>
+                    <span>Exit to Store</span>
+                </a>
+
+                <div class="notification-bell"
+                    style="position: relative; cursor: pointer; color: #64748b; font-size: 1.2rem;">
+                    <i class="fas fa-bell"></i>
+                    <span class="pulse-dot"
+                        style="position: absolute; top: -2px; right: -2px; width: 8px; height: 8px; background: #ef4444; border-radius: 50%; border: 2px solid #fff;"></span>
+                </div>
+
+                <button class="btn-premium-add" id="main-add-btn" onclick="openPremiumModal()">
+                    <i class="fas fa-plus"></i>
+                    <span id="add-btn-label">Add New Item</span>
+                </button>
+            </div>
+        </header>
+
+        <div class="admin-content-inner">
+            <!-- Tabs System -->
+            <div id="overview-pane" class="tab-pane active">
+                <div class="dashboard-welcome">
+                    <div>
+                        <h2>Overview Dashboard</h2>
+                        <p>Real-time analytics and store performance summary.</p>
+                    </div>
+                    <!-- Quick Actions Ribbon -->
+                    <div class="quick-actions-bar">
+                        <button class="action-btn-pill" onclick="openPremiumModal()">
+                            <i class="fas fa-plus"></i> Add Product
+                        </button>
+                        <button class="action-btn-pill secondary" onclick="switchTab('promotions'); openPremiumModal()">
+                            <i class="fas fa-tag"></i> New Coupon
+                        </button>
+                        <button class="action-btn-pill secondary"
+                            onclick="showPremiumToast('Report Ready', 'The financial summary has been exported.')">
+                            <i class="fas fa-file-export"></i> Export CSV
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="admin-stats-grid">
+                    <div class="stat-card modern glass-card">
+                        <div class="stat-top">
+                            <div class="stat-icon-wrap"><i class="fas fa-wallet"></i></div>
+                            <span class="growth up" id="revenue-goal-text">0% of Goal</span>
+                        </div>
+                        <div class="stat-value" id="stat-revenue">$0.00</div>
+                        <div class="stat-label">Total Revenue</div>
+                        <div class="stat-progress-container">
+                            <div class="stat-progress-fill" id="revenue-goal-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card modern glass-card">
+                        <div class="stat-top">
+                            <div class="stat-icon-wrap orders"><i class="fas fa-shopping-bag"></i></div>
+                            <span class="growth up" id="active-orders-count">0 Active</span>
+                        </div>
+                        <div class="stat-value" id="stat-orders">0</div>
+                        <div class="stat-label">Total Orders</div>
+                        <div class="stat-subtext">Across all categories</div>
+                    </div>
+
+                    <div class="stat-card modern glass-card">
+                        <div class="stat-top">
+                            <div class="stat-icon-wrap users"><i class="fas fa-users"></i></div>
+                            <span class="growth up" id="live-visitors-count"><i class="fas fa-circle"
+                                    style="font-size: 6px; vertical-align: middle; margin-right: 4px; animation: pulse 2s infinite;"></i>
+                                12 Live</span>
+                        </div>
+                        <div class="stat-value" id="stat-customers">0</div>
+                        <div class="stat-label">Total Customers</div>
+                        <div class="stat-subtext">Registered users</div>
+                    </div>
+
+                    <div class="stat-card modern glass-card" id="inventory-alert-card">
+                        <div class="stat-top">
+                            <div class="stat-icon-wrap inventory"><i class="fas fa-exclamation-triangle"></i></div>
+                            <span class="growth alert" id="low-stock-count">Healthy</span>
+                        </div>
+                        <div class="stat-value" id="stat-inventory">0</div>
+                        <div class="stat-label">Total Products</div>
+                    </div>
+                </div>
+
+                <!-- Charts & Activity Row -->
+                <div class="dashboard-grid-row">
+                    <div class="chart-section glass-card">
+                        <div class="section-header-mini">
+                            <h3>Sales Performance</h3>
+                            <div class="chart-actions">
+                                <button class="btn-chart-range active">7 Days</button>
+                                <button class="btn-chart-range">30 Days</button>
+                            </div>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="salesChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="activity-section glass-card">
+                        <div class="section-header-mini">
+                            <h3>Recent Activity</h3>
+                            <button class="btn-view-all">View All</button>
+                        </div>
+                        <div class="activity-timeline" id="activity-timeline">
+                            <div class="activity-item pulse">
+                                <div class="activity-icon"><i class="fas fa-sync"></i></div>
+                                <div class="activity-info">
+                                    <p>Loading recent events...</p>
+                                    <span>Just now</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- NEW: Performance Leaders & Category Insights -->
+                <div class="dashboard-grid-row" style="margin-top: 25px;">
+                    <div class="top-selling-section glass-card">
+                        <div class="section-header-mini">
+                            <h3>Top Selling Products</h3>
+                            <button class="btn-view-all" onclick="switchTab('inventory')">Manage Inventory</button>
+                        </div>
+                        <div class="mini-table-container">
+                            <table class="mini-table">
+                                <thead>
+                                    <tr>
+                                        <th>Product</th>
+                                        <th>Category</th>
+                                        <th>Sales</th>
+                                        <th>Stock</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="top-products-body">
+                                    <!-- Dynamic rows from script -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="category-chart-section glass-card">
+                        <div class="section-header-mini">
+                            <h3>Category Distribution</h3>
+                        </div>
+                        <div class="chart-wrapper-mini">
+                            <canvas id="categoryChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="inventory-pane" class="tab-pane">
+                <div class="section-ctrl">
+                    <div>
+                        <h2>Products Inventory</h2>
+                        <p>Manage and track your entire store catalog.</p>
+                    </div>
+                </div>
+
+                <!-- Inventory Quick Stats -->
+                <div class="inventory-stats-row">
+                    <div class="mini-stat-box glass-card">
+                        <span class="label">Total SKUs</span>
+                        <h3 id="inv-total-skus">0</h3>
+                    </div>
+                    <div class="mini-stat-box glass-card">
+                        <span class="label">Total Value</span>
+                        <h3 id="inv-total-value">GHS 0.00</h3>
+                    </div>
+                    <div class="mini-stat-box glass-card alert">
+                        <span class="label">Out of Stock</span>
+                        <h3 id="inv-out-stock">0</h3>
+                    </div>
+                    <div class="mini-stat-box glass-card">
+                        <span class="label">Average Price</span>
+                        <h3 id="inv-avg-price">GHS 0.00</h3>
+                    </div>
+                </div>
+
+                <!-- Filters & Search -->
+                <div class="inventory-actions-bar glass-card">
+                    <div class="search-wrap">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="inventory-search" placeholder="Search product name or SKU..."
+                            oninput="filterInventory()">
+                    </div>
+                    <div class="filter-controls">
+                        <select id="inventory-category-filter" class="filter-select" onchange="filterInventory()">
+                            <option value="all">All Categories</option>
+                            <option>Electronics</option>
+                            <option>Home Improvement</option>
+                            <option>Lighting</option>
+                            <option>Smart Home</option>
+                        </select>
+                        <select id="inventory-status-filter" class="filter-select" onchange="filterInventory()">
+                            <option value="all">Any Status</option>
+                            <option>Active</option>
+                            <option>Out of Stock</option>
+                            <option>Archived</option>
+                        </select>
+                        <button class="btn-refresh" onclick="openCategoryManager()" title="Manage Categories"><i
+                                class="fas fa-folder-plus"></i></button>
+                        <button class="btn-refresh" onclick="document.getElementById('csv-import-input').click()"
+                            title="Bulk Import CSV"><i class="fas fa-file-import"></i></button>
+                        <input type="file" id="csv-import-input" style="display:none" accept=".csv"
+                            onchange="handleCSVImport(event)">
+                        <button class="btn-refresh" onclick="exportInventoryToCSV()" title="Export to CSV"><i
+                                class="fas fa-download"></i></button>
+                        <button class="btn-refresh" onclick="openInventoryLogs()" title="View History Logs"><i
+                                class="fas fa-history"></i></button>
+                        <button class="btn-refresh" onclick="renderInventory()" title="Refresh Data"><i
+                                class="fas fa-sync-alt"></i></button>
+                    </div>
+                </div>
+
+                <!-- Bulk Actions Bar (Hidden by default) -->
+                <div id="bulk-actions-bar" class="bulk-actions-bar glass-card">
+                    <div class="bulk-info">
+                        <span id="selected-count-badge" class="count-badge">0</span>
+                        <span class="bulk-text">Items Selected</span>
+                    </div>
+                    <div class="bulk-divider"></div>
+                    <div class="bulk-btns">
+                        <button class="bulk-btn status active" onclick="bulkUpdateInventoryStatus('Active')">
+                            <i class="fas fa-check-circle"></i> Mark Active
+                        </button>
+                        <button class="bulk-btn status" onclick="bulkUpdateInventoryStatus('Out of Stock')">
+                            <i class="fas fa-ban"></i> Mark Out of Stock
+                        </button>
+                        <button class="bulk-btn delete" onclick="bulkDeleteInventory()">
+                            <i class="fas fa-trash-alt"></i> Delete Selected
+                        </button>
+                    </div>
+                    <button class="close-bulk" onclick="clearInventorySelection()"><i class="fas fa-times"></i></button>
+                </div>
+
+                <div class="admin-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th><input type="checkbox" id="master-checkbox"></th>
+                                <th class="sortable" onclick="sortInventory('name')">Product Details <i
+                                        class="fas fa-sort"></i></th>
+                                <th>Category</th>
+                                <th class="sortable" onclick="sortInventory('price')">Price <i class="fas fa-sort"></i>
+                                </th>
+                                <th class="sortable" onclick="sortInventory('stock')">Stock Level <i
+                                        class="fas fa-sort"></i></th>
+                                <th>Status</th>
+                                <th style="text-align: right;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventory-table-body">
+                            <!-- Products will be injected here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination Container -->
+                <div class="pagination-container glass-card" style="margin-top: 20px;">
+                    <div style="color: #64748b; font-size: 0.9rem;">
+                        Showing <span id="page-range">1-10</span> of <span id="total-items-count">0</span> items
+                    </div>
+                    <div class="pagination-controls" id="inventory-pagination">
+                        <!-- Controls injected by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <div id="orders-pane" class="tab-pane">
+                <div class="section-ctrl">
+                    <div>
+                        <h2>Order Management</h2>
+                        <p>Track and process customer orders with advanced tools.</p>
+                    </div>
+                </div>
+
+                <!-- Order Overview Stats -->
+                <div class="order-stats-grid">
+                    <div class="order-stat-card">
+                        <div class="order-stat-icon" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="order-stat-content">
+                            <span class="order-stat-value" id="order-total-count">0</span>
+                            <span class="order-stat-label">Total Orders</span>
+                        </div>
+                    </div>
+                    <div class="order-stat-card">
+                        <div class="order-stat-icon" style="background: linear-gradient(135deg, #10b981, #059669);">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <div class="order-stat-content">
+                            <span class="order-stat-value" id="order-total-revenue">GHS 0</span>
+                            <span class="order-stat-label">Total Revenue</span>
+                        </div>
+                    </div>
+                    <div class="order-stat-card">
+                        <div class="order-stat-icon" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
+                            <i class="fas fa-shipping-fast"></i>
+                        </div>
+                        <div class="order-stat-content">
+                            <span class="order-stat-value" id="order-in-progress">0</span>
+                            <span class="order-stat-label">In Progress</span>
+                        </div>
+                    </div>
+                    <div class="order-stat-card">
+                        <div class="order-stat-icon" style="background: linear-gradient(135deg, #3b82f6, #2563eb);">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="order-stat-content">
+                            <span class="order-stat-value" id="order-completed">0</span>
+                            <span class="order-stat-label">Completed</span>
+                        </div>
+                    </div>
+                    <div class="order-stat-card">
+                        <div class="order-stat-icon" style="background: linear-gradient(135deg, #ef4444, #dc2626);">
+                            <i class="fas fa-times-circle"></i>
+                        </div>
+                        <div class="order-stat-content">
+                            <span class="order-stat-value" id="order-cancelled">0</span>
+                            <span class="order-stat-label">Cancelled</span>
+                        </div>
+                    </div>
+                    <div class="order-stat-card">
+                        <div class="order-stat-icon" style="background: linear-gradient(135deg, #8b5cf6, #7c3aed);">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="order-stat-content">
+                            <span class="order-stat-value" id="order-pending">0</span>
+                            <span class="order-stat-label">Pending Payment</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Revenue Chart -->
+                <div class="order-chart-section glass-card">
+                    <div class="section-header-mini">
+                        <h3><i class="fas fa-chart-line"></i> Revenue Overview</h3>
+                        <div class="chart-actions">
+                            <button class="btn-chart-range active" onclick="updateOrderChart('daily')">Daily</button>
+                            <button class="btn-chart-range" onclick="updateOrderChart('weekly')">Weekly</button>
+                            <button class="btn-chart-range" onclick="updateOrderChart('monthly')">Monthly</button>
+                        </div>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="orderRevenueChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Advanced Search & Filters -->
+                <div class="order-filters-bar glass-card">
+                    <div class="order-search-wrap">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="order-search-input"
+                            placeholder="Search by Order ID, Customer Name, Email..." oninput="filterOrders()">
+                    </div>
+                    <div class="order-filters">
+                        <input type="date" id="order-date-from" class="order-date-input" placeholder="From Date"
+                            onchange="filterOrders()">
+                        <input type="date" id="order-date-to" class="order-date-input" placeholder="To Date"
+                            onchange="filterOrders()">
+                        <select id="order-payment-status-filter" class="filter-select" onchange="filterOrders()">
+                            <option value="all">Payment Status</option>
+                            <option value="Paid">Paid</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Failed">Failed</option>
+                        </select>
+                        <select id="order-delivery-status-filter" class="filter-select" onchange="filterOrders()">
+                            <option value="all">Delivery Status</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Confirmed">Confirmed</option>
+                            <option value="Processing">Processing</option>
+                            <option value="Shipped">Shipped</option>
+                            <option value="Delivered">Delivered</option>
+                            <option value="Cancelled">Cancelled</option>
+                        </select>
+                        <input type="number" id="order-min-price" class="order-price-input" placeholder="Min Price"
+                            oninput="filterOrders()">
+                        <input type="number" id="order-max-price" class="order-price-input" placeholder="Max Price"
+                            oninput="filterOrders()">
+                        <select id="order-sort" class="filter-select" onchange="filterOrders()">
+                            <option value="newest">Newest First</option>
+                            <option value="oldest">Oldest First</option>
+                            <option value="highest">Highest Value</option>
+                            <option value="lowest">Lowest Value</option>
+                        </select>
+                    </div>
+                    <div class="order-filter-actions">
+                        <button class="btn-refresh" onclick="filterOrders()" title="Apply Filters"><i
+                                class="fas fa-filter"></i></button>
+                        <button class="btn-refresh" onclick="clearOrderFilters()" title="Clear Filters"><i
+                                class="fas fa-times"></i></button>
+                        <button class="btn-refresh" onclick="renderOrders()" title="Refresh"><i
+                                class="fas fa-sync-alt"></i></button>
+                    </div>
+                </div>
+
+                <!-- Bulk Actions Bar -->
+                <div id="order-bulk-actions-bar" class="order-bulk-bar glass-card">
+                    <div class="bulk-info">
+                        <span id="order-selected-count" class="count-badge">0</span>
+                        <span class="bulk-text">Orders Selected</span>
+                    </div>
+                    <div class="bulk-divider"></div>
+                    <div class="bulk-btns">
+                        <button class="bulk-btn status" onclick="bulkUpdateOrderStatus('Shipped')">
+                            <i class="fas fa-truck"></i> Mark Shipped
+                        </button>
+                        <button class="bulk-btn status" onclick="bulkUpdateOrderStatus('Delivered')">
+                            <i class="fas fa-check"></i> Mark Delivered
+                        </button>
+                        <button class="bulk-btn delete" onclick="bulkDeleteOrders()">
+                            <i class="fas fa-trash-alt"></i> Delete
+                        </button>
+                        <button class="bulk-btn" onclick="exportSelectedOrders('csv')">
+                            <i class="fas fa-file-export"></i> Export
+                        </button>
+                    </div>
+                    <button class="close-bulk" onclick="clearOrderSelection()"><i class="fas fa-times"></i></button>
+                </div>
+
+                <!-- Orders Table -->
+                <div class="admin-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th><input type="checkbox" id="order-master-checkbox"></th>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Email</th>
+                                <th>Date & Time</th>
+                                <th>Payment Method</th>
+                                <th>Payment Status</th>
+                                <th>Order Status</th>
+                                <th>Total</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orders-table-body">
+                            <!-- Orders will be injected here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination-container glass-card" style="margin-top: 20px;">
+                    <div style="color: #64748b; font-size: 0.9rem;">
+                        Showing <span id="order-page-range">1-10</span> of <span id="order-total-items">0</span> orders
+                    </div>
+                    <div class="pagination-controls" id="order-pagination">
+                        <!-- Controls injected by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <div id="customers-pane" class="tab-pane">
+                <div class="section-ctrl">
+                    <div>
+                        <h2>Customer Directory</h2>
+                        <p>Manage and view your registered customers.</p>
+                    </div>
+                </div>
+
+                <div class="admin-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Contact Info</th>
+                                <th>Location</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="customer-table-body">
+                            <!-- Customers will be injected here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="categories-pane" class="tab-pane">
+                <div class="section-ctrl">
+                    <div>
+                        <h2>Catalog Categories</h2>
+                        <p>Organize your products into logical collections and track performance.</p>
+                    </div>
+                </div>
+
+                <!-- Category Stats Bar -->
+                <div
+                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px;">
+                    <div class="cat-stat-card">
+                        <div class="cat-icon-col" style="background: #e0f2fe; color: #0ea5e9;"><i
+                                class="fas fa-layer-group"></i></div>
+                        <div>
+                            <div style="font-size: 0.75rem; color: #64748b; font-weight: 600;">Total Categories</div>
+                            <div style="font-size: 1.25rem; font-weight: 800; color: #1e293b;" id="cat-stat-total">0
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cat-stat-card">
+                        <div class="cat-icon-col" style="background: #dcfce7; color: #10b981;"><i
+                                class="fas fa-coins"></i></div>
+                        <div>
+                            <div style="font-size: 0.75rem; color: #64748b; font-weight: 600;">Cumulative Revenue</div>
+                            <div style="font-size: 1.25rem; font-weight: 800; color: #1e293b;" id="cat-stat-revenue">GHS
+                                0</div>
+                        </div>
+                    </div>
+                    <div class="cat-stat-card">
+                        <div class="cat-icon-col" style="background: #fffbeb; color: #f59e0b;"><i
+                                class="fas fa-star"></i></div>
+                        <div>
+                            <div style="font-size: 0.75rem; color: #64748b; font-weight: 600;">Featured Items</div>
+                            <div style="font-size: 1.25rem; font-weight: 800; color: #1e293b;" id="cat-stat-featured">0
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-ctrl"
+                    style="margin-top: 0; background: #f8fafc; padding: 15px; border-radius: 12px; border: 1px solid #f1f5f9;">
+                    <div class="filter-controls">
+                        <div class="header-search" style="margin: 0; max-width: 200px;">
+                            <i class="fas fa-search"
+                                style="position: absolute; margin-left: 12px; margin-top: 10px; color: #94a3b8; font-size: 0.8rem;"></i>
+                            <input type="text" id="category-search" placeholder="Search..." class="filter-select"
+                                style="padding-left: 35px; width: 100%;" oninput="renderCategories()">
+                        </div>
+                        <select id="cat-status-filter" class="filter-select" onchange="renderCategories()">
+                            <option value="all">Any Status</option>
+                            <option>Active</option>
+                            <option>Hidden</option>
+                            <option>Archived</option>
+                        </select>
+                    </div>
+                    <div style="display: flex; gap: 10px;">
+                        <button class="btn-refresh" onclick="exportCategoriesToCSV()" title="Export Categories"><i
+                                class="fas fa-download"></i></button>
+                        <button class="btn-refresh" onclick="document.getElementById('cat-csv-import').click()"
+                            title="Import Categories"><i class="fas fa-file-import"></i></button>
+                        <input type="file" id="cat-csv-import" style="display:none" accept=".csv"
+                            onchange="importCategoriesFromCSV(event)">
+                        <button class="btn-refresh" onclick="renderCategories()" title="Refresh List"><i
+                                class="fas fa-sync-alt"></i></button>
+                    </div>
+                </div>
+
+                <!-- Bulk Actions Bar -->
+                <div id="cat-bulk-actions-bar" class="bulk-actions-bar glass-card"
+                    style="margin-bottom: 20px; display: none;">
+                    <div class="bulk-info">
+                        <span id="cat-selected-count" class="count-badge">0</span>
+                        <span class="bulk-text">Categories Selected</span>
+                    </div>
+                    <div class="bulk-btns">
+                        <button class="action-btn delete" onclick="bulkDeleteCategories()" title="Delete Selected"><i
+                                class="fas fa-trash"></i> Delete Selected</button>
+                        <button class="action-btn" onclick="clearCatSelection()">Cancel</button>
+                    </div>
+                </div>
+
+                <div class="admin-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th><input type="checkbox" id="cat-master-checkbox"></th>
+                                <th style="width: 50px;">Icon</th>
+                                <th>Category Info</th>
+                                <th>Priority</th>
+                                <th>Products</th>
+                                <th>Revenue</th>
+                                <th>Featured</th>
+                                <th>Status</th>
+                                <th style="text-align: right;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="categories-table-body">
+                            <!-- Categories will be injected here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="promotions-pane" class="tab-pane">
+                <div class="section-ctrl">
+                    <div>
+                        <h2>Active Coupons & Deals</h2>
+                        <p>Create and manage discount codes.</p>
+                    </div>
+                </div>
+
+                <div class="admin-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Code</th>
+                                <th>Type</th>
+                                <th>Value</th>
+                                <th>Expiry</th>
+                                <th>Usage</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="promotions-table-body">
+                            <!-- Promotions will be injected here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Dashboard Footer -->
+            <footer class="admin-footer">
+                <div class="footer-left">
+                    <p class="copyright">© 2026 <b>ShopEase Pro</b>. All rights reserved.</p>
+                    <div class="system-status">
+                        <span class="status-dot"></span>
+                        Status: Optimal
+                    </div>
+                </div>
+                <div class="footer-right">
+                    <a href="#" class="footer-link">Documentation</a>
+                    <a href="#" class="footer-link">Support Center</a>
+                    <a href="Index.html" class="footer-link">View Live Site</a>
+                </div>
+            </footer>
+        </div>
+    </main>
+
+    <!-- Category Manager Modal -->
+    <div id="category-modal" class="order-detail-overlay">
+        <div class="order-detail-modal" style="max-width: 500px;">
+            <div class="order-detail-header">
+                <h2>Manage Categories</h2>
+                <button class="close-bulk" onclick="closeCategoryManager()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="order-detail-body">
+                <div class="premium-form-group" style="margin-bottom: 20px;">
+                    <label>Add New Category</label>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="text" id="new-cat-input" class="premium-input" placeholder="e.g. Smart Appliances">
+                        <button class="btn-premium-add" onclick="addNewCategory()">Add</button>
+                    </div>
+                </div>
+                <div id="category-list-container" style="display: flex; flex-wrap: wrap;">
+                    <!-- Chips injected by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Inventory History Modal -->
+    <div id="logs-modal" class="order-detail-overlay">
+        <div class="order-detail-modal" style="max-width: 600px;">
+            <div class="order-detail-header">
+                <h2>Inventory Audit Logs</h2>
+                <button class="close-bulk" onclick="closeInventoryLogs()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="order-detail-body log-modal-body" id="logs-list-container">
+                <!-- Logs injected by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Detail Modal -->
+    <div id="order-detail-overlay" class="order-detail-overlay">
+        <div class="order-detail-modal">
+            <div class="order-detail-header">
+                <h2 id="od-id-title">Order #---</h2>
+                <button class="close-bulk" onclick="closeOrderDetails()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="order-detail-body">
+                <div class="order-grid-summary">
+                    <div class="summary-card">
+                        <h4>Customer</h4>
+                        <p id="od-customer-name">---</p>
+                    </div>
+                    <div class="summary-card">
+                        <h4>Order Date</h4>
+                        <p id="od-date">---</p>
+                    </div>
+                    <div class="summary-card">
+                        <h4>Payment</h4>
+                        <p id="od-payment">Credit Card</p>
+                    </div>
+                    <div class="summary-card">
+                        <h4>Status</h4>
+                        <p id="od-status-badge">---</p>
+                    </div>
+                </div>
+
+                <div class="form-section-card">
+                    <h3><i class="fas fa-shopping-basket"></i> Order Items</h3>
+                    <table class="order-items-table">
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>Price</th>
+                                <th>Qty</th>
+                                <th style="text-align: right;">Total</th>
+                            </tr>
+                        </thead>
+                        <tbody id="od-items-body">
+                            <!-- Items placeholder -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="order-total-section">
+                    <div class="total-row">
+                        <span>Subtotal</span>
+                        <span id="od-subtotal">GHS 0.00</span>
+                    </div>
+                    <div class="total-row">
+                        <span>Shipping</span>
+                        <span id="od-shipping">GHS 20.00</span>
+                    </div>
+                    <div class="total-row" style="border-top: 1px solid #e2e8f0; padding-top: 10px; margin-top: 10px;">
+                        <span style="font-size: 1.1rem; color: #0f172a;">Total Amount</span>
+                        <span id="od-total" style="font-size: 1.1rem; color: var(--admin-primary);">GHS 0.00</span>
+                    </div>
+                </div>
+            </div>
+            <div class="order-detail-footer">
+                <div class="status-actions" id="od-status-actions">
+                    <button class="btn-status-update ship" onclick="updateOrderStatus('Shipped')">Mark Shipped</button>
+                    <button class="btn-status-update deliver" onclick="updateOrderStatus('Delivered')">Mark
+                        Delivered</button>
+                    <button class="btn-status-update cancel" onclick="updateOrderStatus('Cancelled')">Cancel
+                        Order</button>
+                </div>
+                <button class="btn-premium-add" onclick="closeOrderDetails()">Close Details</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Premium Multi-step / Multi-form Modal -->
+    <div id="premium-modal" class="premium-modal">
+        <div class="premium-modal-content">
+            <div class="modal-header-premium">
+                <div>
+                    <h2 id="modal-premium-title">Add New Product</h2>
+                    <p class="modal-subtitle">Fill in the details below to create a new record.</p>
+                </div>
+                <button class="close-premium" onclick="closePremiumModal()"><i class="fas fa-times"></i></button>
+            </div>
+
+            <div class="modal-body-premium">
+                <form id="premium-main-form" class="premium-form" onsubmit="handlePremiumSubmit(event)">
+                    <!-- Dynamic Form Content Injected Here -->
+                    <div id="dynamic-form-container"></div>
+                </form>
+            </div>
+
+            <div class="modal-footer-premium">
+                <button type="button" class="btn-cancel" onclick="closePremiumModal()">Cancel</button>
+                <button type="button" class="btn-draft" onclick="saveAsDraft()">Save as Draft</button>
+                <button type="submit" form="premium-main-form" class="btn-save" id="submit-premium-btn">
+                    <span id="submit-btn-text">Publish Now</span>
+                    <div class="spinner" id="submit-spinner"></div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Premium Toast Success -->
+    <div id="toast-premium" class="toast-premium success">
+        <div class="toast-icon"><i class="fas fa-check"></i></div>
+        <div class="toast-content">
+            <h4 id="toast-title-premium">Success!</h4>
+            <p id="toast-msg-premium">Item added successfully.</p>
+        </div>
+    </div>
+
+    <!-- Global Logout Overlay -->
+    <div id="logout-overlay" class="logout-overlay">
+        <div class="overlay-content">
+            <div class="spinner-large"></div>
+            <h3>Securing Session...</h3>
+            <p>Please wait while we log you out safely.</p>
+        </div>
+    </div>
+
+    <!-- Form Templates (Hidden) -->
+    <template id="template-product">
+        <div class="form-section-card">
+            <h3><i class="fas fa-info-circle"></i> General Information</h3>
+            <div class="premium-form-grid">
+                <div class="premium-form-group full-width">
+                    <label>Product Name *</label>
+                    <input type="text" class="premium-input" placeholder="e.g. Minimalist Desk Lamp" required>
+                    <span class="error-msg">Product name is required</span>
+                </div>
+                <div class="premium-form-group">
+                    <label>SKU</label>
+                    <div style="display: flex; gap: 8px;">
+                        <input type="text" class="premium-input" id="sku-field" placeholder="SKU-0000" style="flex: 1;">
+                        <button type="button" class="btn-premium-add" style="padding: 0 12px;" onclick="generateSKU()"
+                            title="Auto-generate SKU"><i class="fas fa-magic"></i></button>
+                    </div>
+                </div>
+                <div class="premium-form-group">
+                    <label>Category *</label>
+                    <select class="premium-input" required>
+                        <option value="">Select Category</option>
+                        <option>Electronics</option>
+                        <option>Home & Living</option>
+                        <option>Fashion</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section-card">
+            <h3><i class="fas fa-tags"></i> Pricing & Inventory</h3>
+            <div class="premium-form-grid">
+                <div class="premium-form-group">
+                    <label>Base Price (GHS) *</label>
+                    <input type="number" class="premium-input" placeholder="0.00" step="0.01" required>
+                </div>
+                <div class="premium-form-group">
+                    <label>Discount (%)</label>
+                    <input type="number" class="premium-input" placeholder="0" min="0" max="100">
+                </div>
+                <div class="premium-form-group">
+                    <label>Stock Quantity *</label>
+                    <input type="number" class="premium-input" id="stock-quantity-field" placeholder="0" required>
+                </div>
+                <div class="premium-form-group">
+                    <label>Low Stock Alert Level</label>
+                    <input type="number" class="premium-input" id="low-stock-alert-field" placeholder="5" value="5">
+                </div>
+                <div class="premium-form-group">
+                    <label>Initial Status</label>
+                    <select class="premium-input" id="initial-status-field">
+                        <option>Active</option>
+                        <option>Draft</option>
+                        <option>Out of Stock</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section-card">
+            <h3><i class="fas fa-layer-group"></i> Product Variants (Size/Color)</h3>
+            <p style="font-size: 0.8rem; color: #64748b; margin-bottom: 12px;">Add different versions of this product
+                with custom stock levels.</p>
+            <div id="variants-list-container" class="variants-container">
+                <!-- Variant rows injected here -->
+            </div>
+            <button type="button" class="variant-btn-add" onclick="addNewVariantRow()">
+                <i class="fas fa-plus"></i> Add New Variant
+            </button>
+        </div>
+
+        <div class="form-section-card">
+            <h3><i class="fas fa-images"></i> Product Media</h3>
+            <div class="upload-area-premium" onclick="simulateUpload()">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <p><strong>Click to upload</strong> or drag and drop</p>
+                <p style="font-size: 0.8rem; color: #94a3b8;">SVG, PNG, JPG (max. 800x400px)</p>
+            </div>
+            <div id="image-preview-container" style="display: flex; gap: 10px; margin-top: 15px; flex-wrap: wrap;">
+            </div>
+        </div>
+
+        <div class="form-section-card">
+            <h3><i class="fas fa-align-left"></i> Description</h3>
+            <div class="premium-form-group full-width">
+                <textarea class="premium-input" rows="5" placeholder="Describe your product in detail..."></textarea>
+                <div style="display: flex; justify-content: flex-end; margin-top: 8px;">
+                    <button type="button" class="btn-premium-add" style="font-size: 0.75rem; padding: 6px 12px;"
+                        onclick="aiSuggestDesc()">
+                        <i class="fas fa-sparkles"></i> AI Suggest
+                    </button>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="template-customer">
+        <div class="form-section-card">
+            <h3><i class="fas fa-user"></i> Personal Details</h3>
+            <div class="premium-form-grid">
+                <div class="premium-form-group full-width">
+                    <label>Full Name *</label>
+                    <input type="text" class="premium-input" placeholder="John Doe" required>
+                </div>
+                <div class="premium-form-group">
+                    <label>Email Address *</label>
+                    <input type="email" class="premium-input" placeholder="john@example.com" required>
+                </div>
+                <div class="premium-form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" class="premium-input" placeholder="+233 ...">
+                </div>
+            </div>
+        </div>
+        <div class="form-section-card">
+            <h3><i class="fas fa-map-marker-alt"></i> Shipping Address</h3>
+            <div class="premium-form-group full-width">
+                <textarea class="premium-input" rows="3" placeholder="Enter full address..."></textarea>
+            </div>
+        </div>
+        <div class="form-section-card">
+            <h3><i class="fas fa-shield-alt"></i> Account Settings</h3>
+            <div class="toggle-switch">
+                <input type="checkbox" id="customer-active" class="toggle-input" checked>
+                <div class="toggle-slider"></div>
+                <label for="customer-active" style="cursor:pointer">Account Active</label>
+            </div>
+        </div>
+    </template>
+
+    <template id="template-order">
+        <div class="form-section-card">
+            <h3><i class="fas fa-shopping-bag"></i> Order Basics</h3>
+            <div class="premium-form-grid">
+                <div class="premium-form-group full-width">
+                    <label>Customer Name *</label>
+                    <input type="text" class="premium-input" placeholder="Enter customer name" required>
+                </div>
+                <div class="premium-form-group">
+                    <label>Order Amount (GHS) *</label>
+                    <input type="number" class="premium-input" placeholder="0.00" step="0.01" required>
+                </div>
+                <div class="premium-form-group">
+                    <label>Order Date</label>
+                    <input type="date" class="premium-input" id="order-date-field">
+                </div>
+                <div class="premium-form-group">
+                    <label>Status</label>
+                    <select class="premium-input">
+                        <option>Processing</option>
+                        <option>Shipped</option>
+                        <option>Delivered</option>
+                        <option>Cancelled</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="template-promo">
+        <div class="form-section-card">
+            <h3><i class="fas fa-ticket-alt"></i> Coupon Details</h3>
+            <div class="premium-form-grid">
+                <div class="premium-form-group full-width">
+                    <label>Coupon Code *</label>
+                    <input type="text" class="premium-input" placeholder="e.g. SUMMER2026"
+                        style="text-transform: uppercase;" required>
+                </div>
+                <div class="premium-form-group">
+                    <label>Discount Type</label>
+                    <select class="premium-input">
+                        <option>Percentage (%)</option>
+                        <option>Fixed Amount (GHS)</option>
+                    </select>
+                </div>
+                <div class="premium-form-group">
+                    <label>Discount Value *</label>
+                    <input type="number" class="premium-input" placeholder="0" required>
+                </div>
+                <div class="premium-form-group">
+                    <label>Expiry Date</label>
+                    <input type="date" class="premium-input">
+                </div>
+                <div class="premium-form-group">
+                    <label>Usage Limit</label>
+                    <input type="number" class="premium-input" placeholder="No limit">
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="template-category">
+        <div class="form-section-card">
+            <h3><i class="fas fa-folder"></i> Category Information</h3>
+            <div class="premium-form-grid">
+                <div class="premium-form-group full-width">
+                    <label>Category Name *</label>
+                    <input type="text" class="premium-input" placeholder="e.g. Smart Lighting" required
+                        id="cat-name-field" oninput="generateCatSlug(this.value)">
+                </div>
+                <div class="premium-form-grid" style="grid-column: span 2;">
+                    <div class="premium-form-group">
+                        <label>Category Icon (FA Class or Image URL)</label>
+                        <input type="text" class="premium-input" id="cat-icon-field" placeholder="fas fa-microchip">
+                    </div>
+                    <div class="premium-form-group">
+                        <label>Display Priority (1-100)</label>
+                        <input type="number" class="premium-input" id="cat-priority-field" placeholder="10">
+                    </div>
+                </div>
+                <div class="premium-form-group full-width">
+                    <label>Slug (URL Friendly) *</label>
+                    <input type="text" class="premium-input" id="cat-slug-field" placeholder="smart-lighting" required>
+                </div>
+                <div class="premium-form-group full-width">
+                    <label>Description</label>
+                    <textarea class="premium-input" id="cat-desc-field" rows="2"
+                        placeholder="Briefly describe what belongs in this category..."></textarea>
+                </div>
+                <div class="premium-form-group">
+                    <label>Status</label>
+                    <select class="premium-input" id="cat-status-field">
+                        <option value="Active">Active</option>
+                        <option value="Hidden">Hidden</option>
+                        <option value="Archived">Archived</option>
+                    </select>
+                </div>
+                <div class="premium-form-group full-width">
+                    <label>Banner / Cover Image URL</label>
+                    <input type="text" class="premium-input" id="cat-banner-field"
+                        placeholder="https://images.unsplash.com/photo...">
+                </div>
+                <div class="premium-form-group"
+                    style="display: flex; align-items: center; gap: 10px; margin-top: 25px;">
+                    <input type="checkbox" id="cat-featured-field" style="width: 20px; height: 20px; cursor: pointer;">
+                    <label for="cat-featured-field" style="margin: 0; cursor: pointer; font-weight: 700;">Feature on
+                        Homepage</label>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+    <script>
+        // State Management
+        let currentTab = 'overview';
+        let unsavedChanges = false;
+
+        // Identity Verification Logic
+        const SECURITY_CONFIG = {
+            maxAttempts: 2,
+            lockoutTime: 10, // seconds
+            defaultPin: "123456" // Default PIN if none is setup
+        };
+
+        // Initialize attempts in session
+        if (!sessionStorage.getItem('admin-verify-attempts')) {
+            sessionStorage.setItem('admin-verify-attempts', '0');
+        }
+
+        async function handleIdentityVerification(event) {
+            event.preventDefault();
+
+            const pinInput = document.getElementById('admin-pin');
+            const submitBtn = document.getElementById('btn-submit-verify');
+            const errorDiv = document.getElementById('verify-error');
+            const errorText = document.getElementById('error-text');
+            const attemptsSpan = document.getElementById('attempts-count');
+            const enteredPin = pinInput.value;
+
+            // Fetch stored admin data (Simulated database check)
+            const adminProfile = JSON.parse(localStorage.getItem('shopease-admin-profile')) || { pin: SECURITY_CONFIG.defaultPin };
+
+            // Current attempts
+            let attempts = parseInt(sessionStorage.getItem('admin-verify-attempts'));
+
+            // Loading state
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<div class="spinner" style="display:block"></div> Verifying...';
+
+            await new Promise(r => setTimeout(r, 1000)); // Simulate processing
+
+            if (enteredPin === adminProfile.pin) {
+                // SUCCESS
+                sessionStorage.setItem('admin-verified', 'true');
+                sessionStorage.setItem('admin-verify-attempts', '0');
+                document.getElementById('identity-verification-overlay').classList.remove('show');
+                showPremiumToast("Identity Verified", "Welcome back, Admin. Your session is now secure.");
+            } else {
+                // FAILURE
+                attempts++;
+                sessionStorage.setItem('admin-verify-attempts', attempts.toString());
+                const remaining = SECURITY_CONFIG.maxAttempts - attempts;
+                attemptsSpan.innerText = remaining;
+
+                if (attempts >= SECURITY_CONFIG.maxAttempts) {
+                    // BRUTE FORCE DETECTED - 2nd FAIL
+                    errorDiv.style.display = 'block';
+                    errorText.innerHTML = 'Access Denied. Redirecting to security login...';
+                    pinInput.disabled = true;
+
+                    setTimeout(() => {
+                        window.location.href = 'Index.html?error=security_lockout';
+                    }, 2000);
+                } else {
+                    // 1st FAIL - 10 Second Lockout
+                    errorDiv.style.display = 'block';
+                    errorText.innerHTML = `Identity verification failed. You can try again in <span class="countdown-timer" id="timer">10</span> seconds.`;
+                    pinInput.value = '';
+
+                    let timeLeft = SECURITY_CONFIG.lockoutTime;
+                    const timerSpan = document.getElementById('timer');
+
+                    const countdown = setInterval(() => {
+                        timeLeft--;
+                        timerSpan.innerText = timeLeft;
+                        if (timeLeft <= 0) {
+                            clearInterval(countdown);
+                            submitBtn.disabled = false;
+                            submitBtn.innerHTML = '<i class="fas fa-fingerprint"></i> <span>Verify Access</span>';
+                            errorDiv.style.display = 'none';
+                        }
+                    }, 1000);
+                }
+            }
+        }
+
+        // Check if already verified in this session
+        document.addEventListener('DOMContentLoaded', () => {
+            if (sessionStorage.getItem('admin-verified') === 'true') {
+                document.getElementById('identity-verification-overlay').classList.remove('show');
+            }
+        });
+
+        // Configuration for "Add New" button
+        const addBtnConfigs = {
+            'overview': { label: 'Add New Item', title: 'Create New Entry' },
+            'inventory': { label: 'Add New Product', title: 'New Store Product', template: 'template-product' },
+            'categories': { label: 'Add New Category', title: 'New Catalog Category', template: 'template-category' },
+            'orders': { label: 'Add New Order', title: 'Create Manual Order', template: 'template-order' },
+            'customers': { label: 'Add New Customer', title: 'Register New Customer', template: 'template-customer' },
+            'promotions': { label: 'Add New Coupon', title: 'Create Promo Code', template: 'template-promo' }
+        };
+
+        // Tab Navigation
+        document.querySelectorAll('.nav-item[data-tab]').forEach(item => {
+            item.addEventListener('click', (e) => {
+                e.preventDefault();
+                const tabId = item.getAttribute('data-tab');
+                switchTab(tabId);
+
+                document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+                item.classList.add('active');
+            });
+        });
+
+        function switchTab(tabId) {
+            currentTab = tabId;
+
+            // UI Switching
+            document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+            const targetPane = document.getElementById(`${tabId}-pane`);
+            if (targetPane) targetPane.classList.add('active');
+
+            // Header Updates
+            const breadCrumbs = document.getElementById('breadcrumb-current');
+            const pageTitle = document.getElementById('page-title');
+            const btnLabel = document.getElementById('add-btn-label');
+
+            const config = addBtnConfigs[tabId] || addBtnConfigs['overview'];
+
+            breadCrumbs.innerText = tabId.charAt(0).toUpperCase() + tabId.slice(1);
+            pageTitle.innerText = `${tabId.charAt(0).toUpperCase() + tabId.slice(1)} Dashboard`;
+            btnLabel.innerText = config.label;
+
+            // Load data if needed
+            if (tabId === 'overview') renderOverview();
+            if (tabId === 'inventory') renderInventory();
+            if (tabId === 'categories') renderCategories();
+            if (tabId === 'orders') renderOrders();
+            if (tabId === 'customers') renderCustomers();
+            if (tabId === 'promotions') renderPromotions();
+        }
+
+        // --- DASHBOARD OVERVIEW INTELLIGENCE ---
+        let salesChart = null;
+        let categoryChart = null;
+
+        function renderOverview() {
+            // 1. Fetch Data
+            const orders = JSON.parse(localStorage.getItem('shopease-orders')) || [];
+            const products = JSON.parse(localStorage.getItem('shopease-products')) || [];
+            const customers = JSON.parse(localStorage.getItem('shopease-customers')) || [];
+
+            // 2. Calculate Metrics
+            const totalRevenue = orders.reduce((acc, order) => acc + (parseFloat(order.amount) || 0), 0);
+            const activeOrders = orders.filter(o => o.status === 'Processing' || o.status === 'Shipped').length;
+            const totalCustomers = customers.length;
+            const totalProducts = products.length;
+            const lowStockCount = products.filter(p => parseInt(p.stock) < 5).length;
+
+            // 3. Goal Tracking (Target: 50,000 GHS)
+            const REVENUE_GOAL = 50000;
+            const goalPercent = Math.min(Math.round((totalRevenue / REVENUE_GOAL) * 100), 100);
+
+            // 4. Update HTML
+            document.getElementById('stat-revenue').innerText = `GHS ${totalRevenue.toLocaleString()}`;
+            document.getElementById('stat-orders').innerText = orders.length;
+            document.getElementById('active-orders-count').innerText = `${activeOrders} Active`;
+            document.getElementById('stat-customers').innerText = totalCustomers;
+            document.getElementById('stat-inventory').innerText = totalProducts;
+
+            // Goal Progress Update
+            document.getElementById('revenue-goal-text').innerText = `${goalPercent}% of Goal`;
+            document.getElementById('revenue-goal-fill').style.width = `${goalPercent}%`;
+
+            // Live Visitors Simulation
+            const liveCount = Math.floor(Math.random() * 15) + 5;
+            document.getElementById('live-visitors-count').innerHTML = `<i class="fas fa-circle" style="font-size: 6px; vertical-align: middle; margin-right: 4px; animation: pulse 2s infinite;"></i> ${liveCount} Live`;
+
+            const stockLabel = document.getElementById('low-stock-count');
+            const alertCard = document.getElementById('inventory-alert-card');
+
+            if (lowStockCount > 0) {
+                stockLabel.innerText = `${lowStockCount} Low Stock`;
+                stockLabel.className = 'growth danger';
+                alertCard.style.borderColor = '#ef4444';
+            } else {
+                stockLabel.innerText = `Healthy`;
+                stockLabel.className = 'growth up';
+                alertCard.style.borderColor = '';
+            }
+
+            // 4. Render Feeds & Leadboards
+            renderActivityFeed(orders, products);
+            renderTopProducts(products);
+
+            // 5. Initialize Charts
+            initSalesChart(orders);
+            initCategoryChart(products);
+        }
+
+        function renderTopProducts(products) {
+            const tbody = document.getElementById('top-products-body');
+            if (!tbody) return;
+            tbody.innerHTML = '';
+
+            // Sort products by stock (as a proxy for sales here, or random for demo)
+            const sortedItems = [...products].sort((a, b) => b.stock - a.stock).slice(0, 5);
+
+            if (sortedItems.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding:20px; color:#94a3b8;">No data available</td></tr>';
+                return;
+            }
+
+            sortedItems.forEach(p => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>
+                        <div style="display:flex; align-items:center; gap:10px;">
+                            <img src="${p.image}" style="width:30px; height:30px; border-radius:6px; object-fit:cover;">
+                            <span>${p.name}</span>
+                        </div>
+                    </td>
+                    <td><span class="status-badge inactive" style="font-size:0.7rem;">${p.category}</span></td>
+                    <td style="font-weight:700;">${Math.floor(Math.random() * 50) + 12} Sales</td>
+                    <td>
+                        <div class="growth ${p.stock < 10 ? 'alert' : 'up'}" style="display:inline-block; font-size:0.7rem;">
+                            ${p.stock} units
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function initCategoryChart(products) {
+            const canvas = document.getElementById('categoryChart');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            if (categoryChart) categoryChart.destroy();
+
+            // Count categories
+            const catData = {};
+            products.forEach(p => {
+                catData[p.category] = (catData[p.category] || 0) + 1;
+            });
+
+            const labels = Object.keys(catData);
+            const counts = Object.values(catData);
+
+            if (labels.length === 0) return;
+
+            categoryChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: counts,
+                        backgroundColor: ['#10b981', '#3b82f6', '#f59e0b', '#8b5cf6', '#ef4444'],
+                        borderWidth: 0,
+                        hoverOffset: 10
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '75%',
+                    plugins: {
+                        legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8, font: { size: 11 } } }
+                    }
+                }
+            });
+        }
+
+        function renderActivityFeed(orders, products) {
+            const feed = document.getElementById('activity-timeline');
+            if (!feed) return;
+            feed.innerHTML = '';
+
+            const activities = [];
+
+            // Add latest orders
+            orders.slice(0, 2).forEach(o => {
+                activities.push({
+                    text: `New order ${o.id} by ${o.customer}`,
+                    time: 'Recent',
+                    icon: 'fa-shopping-cart'
+                });
+            });
+
+            // Add latest products
+            products.slice(0, 2).forEach(p => {
+                activities.push({
+                    text: `Stock update: ${p.name}`,
+                    time: 'Today',
+                    icon: 'fa-box'
+                });
+            });
+
+            if (activities.length === 0) {
+                feed.innerHTML = '<div style="padding:20px; text-align:center; color:#94a3b8;">No recent activity</div>';
+                return;
+            }
+
+            activities.forEach(item => {
+                const activityEl = document.createElement('div');
+                activityEl.className = 'activity-item pulse';
+                activityEl.innerHTML = `
+                    <div class="activity-icon"><i class="fas ${item.icon}"></i></div>
+                    <div class="activity-info">
+                        <p>${item.text}</p>
+                        <span>${item.time}</span>
+                    </div>
+                `;
+                feed.appendChild(activityEl);
+            });
+        }
+
+        function initSalesChart(orders) {
+            const chartCanvas = document.getElementById('salesChart');
+            if (!chartCanvas) return;
+            const ctx = chartCanvas.getContext('2d');
+
+            if (salesChart) salesChart.destroy();
+
+            // Last 7 days labels
+            const labels = [];
+            for (let i = 6; i >= 0; i--) {
+                const d = new Date();
+                d.setDate(d.getDate() - i);
+                labels.push(d.toLocaleDateString('en-US', { weekday: 'short' }));
+            }
+
+            // For now, using semi-dynamic data based on average revenue
+            const avgRev = orders.length > 0 ? (orders.reduce((a, b) => a + b.amount, 0) / orders.length) : 500;
+            const data = [avgRev * 0.8, avgRev * 1.2, avgRev * 0.9, avgRev * 1.5, avgRev * 1.1, avgRev * 1.8, avgRev * 1.4];
+
+            salesChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Gross Sales',
+                        data: data,
+                        borderColor: '#10b981',
+                        backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                        borderWidth: 3,
+                        tension: 0.4,
+                        fill: true,
+                        pointBackgroundColor: '#10b981',
+                        pointBorderColor: '#fff',
+                        pointHoverRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { beginAtZero: true, grid: { color: 'rgba(0,0,0,0.05)' } },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+        }
+
+        let isEditMode = false;
+        let editIndex = -1;
+
+        // Modal Logic
+        function openPremiumModal() {
+            if (!isEditMode) {
+                const config = addBtnConfigs[currentTab];
+                if (!config || !config.template) {
+                    alert("Please select a specific section to add items (Inventory, Customers, etc.)");
+                    return;
+                }
+                const modal = document.getElementById('premium-modal');
+                const container = document.getElementById('dynamic-form-container');
+                const template = document.getElementById(config.template);
+
+                document.getElementById('modal-premium-title').innerText = config.label || "Add New Item";
+                document.getElementById('submit-btn-text').innerText = "Publish Now";
+                container.innerHTML = '';
+                container.appendChild(template.content.cloneNode(true));
+                modal.classList.add('show');
+            } else {
+                // In Edit mode, modal is already handled by editProduct function
+                document.getElementById('premium-modal').classList.add('show');
+            }
+
+            unsavedChanges = false;
+            const container = document.getElementById('dynamic-form-container');
+            container.addEventListener('input', () => { unsavedChanges = true; });
+        }
+
+        function editProduct(index) {
+            const products = JSON.parse(localStorage.getItem('shopease-products')) || [];
+            const item = products[index];
+            if (!item) return;
+
+            isEditMode = true;
+            editIndex = index;
+
+            // Use the inventory template
+            const config = addBtnConfigs['inventory'];
+            const container = document.getElementById('dynamic-form-container');
+            const template = document.getElementById(config.template);
+
+            container.innerHTML = '';
+            container.appendChild(template.content.cloneNode(true));
+
+            // Fill Fields
+            const nameInput = container.querySelector('input[placeholder*="Minimalist Desk Lamp"]');
+            if (nameInput) nameInput.value = item.name;
+
+            const priceInput = container.querySelector('input[placeholder="0.00"]');
+            if (priceInput) priceInput.value = item.price;
+
+            const categorySelect = container.querySelector('select');
+            if (categorySelect) categorySelect.value = item.category;
+
+            const stockInput = container.querySelector('#stock-quantity-field');
+            if (stockInput) stockInput.value = item.stock;
+
+            const lowStockInput = container.querySelector('#low-stock-alert-field');
+            if (lowStockInput) lowStockInput.value = item.lowStockThreshold || 5;
+
+            const statusSelect = container.querySelector('#initial-status-field');
+            if (statusSelect) statusSelect.value = item.status || 'Active';
+
+            const skuField = container.querySelector('#sku-field');
+            if (skuField) skuField.value = item.sku || `SKU-${1000 + index}`;
+
+            const previewImg = container.querySelector('#image-preview-container img');
+            if (previewImg) previewImg.src = item.image;
+
+            // Fill Variants
+            if (item.variants && item.variants.length > 0) {
+                const varList = container.querySelector('#variants-list-container');
+                if (varList) {
+                    varList.innerHTML = '';
+                    item.variants.forEach(v => {
+                        const row = document.createElement('div');
+                        row.className = 'variant-row';
+                        row.innerHTML = `<input type="text" class="premium-input var-name" value="${v.name}"><input type="number" class="premium-input var-price" value="${v.price}"><input type="number" class="premium-input var-stock" value="${v.stock}"><button type="button" class="action-btn delete" onclick="this.parentElement.remove()"><i class="fas fa-times"></i></button>`;
+                        varList.appendChild(row);
+                    });
+                }
+            }
+
+            // Updated Modal Header
+            document.getElementById('modal-premium-title').innerText = `Edit: ${item.name}`;
+            document.getElementById('submit-btn-text').innerText = "Update Product";
+
+            openPremiumModal();
+        }
+
+        function closePremiumModal() {
+            if (unsavedChanges) {
+                if (!confirm("You have unsaved changes. Are you sure you want to close?")) return;
+            }
+            document.getElementById('premium-modal').classList.remove('show');
+            isEditMode = false;
+            editIndex = -1;
+            switchTab(currentTab); // Reset breadcrumb
+        }
+
+        // Form Submission
+        async function handlePremiumSubmit(event) {
+            event.preventDefault();
+
+            const btn = document.getElementById('submit-premium-btn');
+            const label = document.getElementById('submit-btn-text');
+            const spinner = document.getElementById('submit-spinner');
+
+            // Validation Check
+            const requiredFields = event.target.querySelectorAll('[required]');
+            let valid = true;
+            requiredFields.forEach(f => {
+                if (!f.value) {
+                    f.classList.add('invalid');
+                    valid = false;
+                } else {
+                    f.classList.remove('invalid');
+                }
+            });
+
+            if (!valid) return;
+
+            // Loading State
+            btn.disabled = true;
+            label.style.display = 'none';
+            spinner.style.display = 'block';
+
+            // Simulate Network Delay
+            await new Promise(r => setTimeout(r, 1200));
+
+            // Save to LocalStorage
+            if (currentTab === 'inventory') {
+                const variantRows = event.target.querySelectorAll('.variant-row');
+                const variants = Array.from(variantRows).map(row => ({
+                    name: row.querySelector('.var-name').value,
+                    price: parseFloat(row.querySelector('.var-price').value),
+                    stock: parseInt(row.querySelector('.var-stock').value)
+                }));
+
+                const product = {
+                    name: event.target.querySelector('input[placeholder*="Minimalist Desk Lamp"]')?.value || "New Product",
+                    price: parseFloat(event.target.querySelector('input[placeholder="0.00"]')?.value || "0"),
+                    image: event.target.querySelector('#image-preview-container img')?.src || "https://via.placeholder.com/300",
+                    category: event.target.querySelector('select')?.value || "Uncategorized",
+                    stock: parseInt(event.target.querySelector('#stock-quantity-field')?.value || "0"),
+                    sku: event.target.querySelector('#sku-field')?.value || `SKU-${Date.now().toString().slice(-6)}`,
+                    lowStockThreshold: parseInt(event.target.querySelector('#low-stock-alert-field')?.value || "5"),
+                    status: event.target.querySelector('#initial-status-field')?.value || 'Active',
+                    variants: variants
+                };
+                let adminProds = JSON.parse(localStorage.getItem('shopease-products')) || [];
+
+                if (isEditMode && editIndex > -1) {
+                    const oldStock = adminProds[editIndex].stock;
+                    adminProds[editIndex] = product;
+                    logInventoryAction('UPDATE', product.name, `Stock: ${oldStock} -> ${product.stock}`);
+                    showPremiumToast("Product Updated", "The record has been updated successfully.");
+                } else {
+                    adminProds.unshift(product);
+                    logInventoryAction('CREATE', product.name, `Initial Stock: ${product.stock}`);
+                    showPremiumToast("Product Published", "A new record has been created successfully.");
+                }
+
+                localStorage.setItem('shopease-products', JSON.stringify(adminProds));
+                renderInventory();
+            } else if (currentTab === 'orders') {
+                const order = {
+                    id: 'ORD-' + Math.floor(1000 + Math.random() * 9000),
+                    customer: event.target.querySelector('input[placeholder*="customer name"]')?.value || "Unknown",
+                    amount: parseFloat(event.target.querySelector('input[placeholder="0.00"]')?.value || "0"),
+                    date: event.target.querySelector('#order-date-field')?.value || new Date().toISOString().split('T')[0],
+                    status: event.target.querySelector('select')?.value || "Processing"
+                };
+                let adminOrders = JSON.parse(localStorage.getItem('shopease-orders')) || [];
+                adminOrders.unshift(order);
+                localStorage.setItem('shopease-orders', JSON.stringify(adminOrders));
+                renderOrders();
+            } else if (currentTab === 'categories') {
+                const category = {
+                    name: event.target.querySelector('#cat-name-field')?.value || "New Category",
+                    slug: event.target.querySelector('#cat-slug-field')?.value || "new-category",
+                    description: event.target.querySelector('#cat-desc-field')?.value || "",
+                    icon: event.target.querySelector('#cat-icon-field')?.value || "fas fa-folder",
+                    banner: event.target.querySelector('#cat-banner-field')?.value || "",
+                    priority: parseInt(event.target.querySelector('#cat-priority-field')?.value || "10"),
+                    featured: event.target.querySelector('#cat-featured-field')?.checked || false,
+                    status: event.target.querySelector('#cat-status-field')?.value || "Active"
+                };
+
+                // Check for existing categories to see if they are objects or strings
+                let rawCats = JSON.parse(localStorage.getItem('shopease-categories')) || ['Electronics', 'Home Improvement', 'Lighting', 'Smart Home'];
+                let categories = rawCats.map(c => typeof c === 'string' ? { name: c, slug: c.toLowerCase().replace(/ /g, '-'), description: 'Default category', status: 'Active', icon: 'fas fa-folder', priority: 10, featured: false } : c);
+
+                if (isEditMode && editIndex > -1) {
+                    categories[editIndex] = category;
+                    showPremiumToast("Category Updated", "Configuration saved.");
+                } else {
+                    categories.unshift(category);
+                    showPremiumToast("Category Created", "New collection added.");
+                }
+
+                localStorage.setItem('shopease-categories', JSON.stringify(categories));
+                renderCategories();
+            } else if (currentTab === 'customers') {
+                const customer = {
+                    name: event.target.querySelector('input[placeholder="John Doe"]')?.value || "Unknown",
+                    email: event.target.querySelector('input[placeholder="john@example.com"]')?.value || "No Email",
+                    phone: event.target.querySelector('input[placeholder="+233 ..."]')?.value || "N/A",
+                    address: event.target.querySelector('textarea')?.value || "N/A",
+                    status: event.target.querySelector('#customer-active')?.checked ? 'Active' : 'Inactive',
+                    joinedDate: new Date().toLocaleDateString()
+                };
+                let adminCustomers = JSON.parse(localStorage.getItem('shopease-customers')) || [];
+                adminCustomers.unshift(customer);
+                localStorage.setItem('shopease-customers', JSON.stringify(adminCustomers));
+                renderCustomers();
+            } else if (currentTab === 'promotions') {
+                const promo = {
+                    code: event.target.querySelector('input[placeholder*="SUMMER"]')?.value.toUpperCase() || "NEWCODE",
+                    type: event.target.querySelector('select')?.value || "Percentage",
+                    value: event.target.querySelector('input[placeholder="0"]')?.value || "0",
+                    expiry: event.target.querySelector('input[type="date"]')?.value || "No Expiry",
+                    usage: 0
+                };
+                let adminPromos = JSON.parse(localStorage.getItem('shopease-promos')) || [];
+                adminPromos.unshift(promo);
+                localStorage.setItem('shopease-promos', JSON.stringify(adminPromos));
+                renderPromotions();
+            }
+
+            btn.disabled = false;
+            label.style.display = 'block';
+            spinner.style.display = 'none';
+            unsavedChanges = false;
+            closePremiumModal();
+        }
+
+        function showPremiumToast(title, msg) {
+            const toast = document.getElementById('toast-premium');
+            document.getElementById('toast-title-premium').innerText = title;
+            document.getElementById('toast-msg-premium').innerText = msg;
+
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 4000);
+        }
+
+        // Helper Functions
+        function generateSKU() {
+            const sku = 'SKU-' + Math.random().toString(36).substr(2, 6).toUpperCase();
+            const field = document.getElementById('sku-field');
+            if (field) field.value = sku;
+        }
+
+        function aiSuggestDesc() {
+            const name = document.querySelector('input[placeholder*="Minimalist Desk Lamp"]').value;
+            const textarea = document.querySelector('textarea[placeholder*="Describe your product"]');
+            if (!name) { alert("Please enter a product name first"); return; }
+
+            textarea.value = `Introducing the ${name}. A perfect blend of style and functionality, designed for modern users who appreciate quality craftsmanship. This item offers exceptional performance and durability...`;
+            showPremiumToast("AI Suggestion Generated", "Description has been updated based on the product name.");
+        }
+
+        function saveAsDraft() {
+            showPremiumToast("Saved as Draft", "Progress has been saved to your drafts folder.");
+            unsavedChanges = false;
+            closePremiumModal();
+        }
+
+        function simulateUpload() {
+            const container = document.getElementById('image-preview-container');
+            const img = document.createElement('div');
+            img.style = "width: 80px; height: 80px; border-radius: 8px; background: #eee; position: relative;";
+            img.innerHTML = `<img src="https://via.placeholder.com/80" style="width:100%; height:100%; border-radius:8px;">
+                             <button type="button" onclick="this.parentElement.remove()" style="position:absolute; top:-5px; right:-5px; background:#ef4444; color:#fff; border:none; border-radius:50%; width:20px; height:20px; font-size:10px; cursor:pointer;">&times;</button>`;
+            container.appendChild(img);
+        }
+
+        // Render Inventory with Pagination
+        let inventoryPage = 1;
+        const inventoryLimit = 8;
+        let inventorySort = { key: 'name', dir: 'asc' };
+
+        function renderInventory() {
+            let products = JSON.parse(localStorage.getItem('shopease-products')) || [];
+            const tbody = document.getElementById('inventory-table-body');
+            if (!tbody) return;
+
+            // Stats
+            const totalValue = products.reduce((acc, p) => acc + (parseFloat(p.price) * parseInt(p.stock || 0)), 0);
+            const outOfStock = products.filter(p => parseInt(p.stock) <= 0).length;
+            const avgPrice = products.length > 0 ? totalValue / products.length : 0;
+
+            document.getElementById('inv-total-skus').innerText = products.length;
+            document.getElementById('inv-total-value').innerText = `GHS ${totalValue.toLocaleString()}`;
+            document.getElementById('inv-out-stock').innerText = outOfStock;
+            document.getElementById('inv-avg-price').innerText = `GHS ${avgPrice.toLocaleString(undefined, { maximumFractionDigits: 0 })}`;
+
+            // Filters
+            const search = document.getElementById('inventory-search')?.value.toLowerCase();
+            const catFilter = document.getElementById('inventory-category-filter')?.value;
+            const statusFilter = document.getElementById('inventory-status-filter')?.value;
+
+            let filtered = products.filter(p => {
+                const matchesSearch = p.name.toLowerCase().includes(search || '') || (p.sku && p.sku.toLowerCase().includes(search || ''));
+                const matchesCat = !catFilter || catFilter === 'all' || p.category === catFilter;
+                const matchesStatus = !statusFilter || statusFilter === 'all' || p.status === statusFilter;
+                return matchesSearch && matchesCat && matchesStatus;
+            });
+
+            // Sorting
+            filtered.sort((a, b) => {
+                let valA = a[inventorySort.key];
+                let valB = b[inventorySort.key];
+                if (inventorySort.dir === 'asc') return valA > valB ? 1 : -1;
+                return valA < valB ? 1 : -1;
+            });
+
+            const total = filtered.length;
+            const totalPages = Math.ceil(total / inventoryLimit);
+            if (inventoryPage > totalPages) inventoryPage = Math.max(1, totalPages);
+
+            const start = (inventoryPage - 1) * inventoryLimit;
+            const end = start + inventoryLimit;
+            const paginated = filtered.slice(start, end);
+
+            // Pagination UI Sync
+            const rangeText = document.getElementById('page-range');
+            if (rangeText) rangeText.innerText = `${total === 0 ? 0 : start + 1}-${Math.min(end, total)}`;
+            const totalCountText = document.getElementById('total-items-count');
+            if (totalCountText) totalCountText.innerText = total;
+
+            renderPaginationControls(totalPages);
+
+            tbody.innerHTML = '';
+            paginated.forEach((p) => {
+                const idx = products.indexOf(p);
+                const tr = document.createElement('tr');
+                const threshold = p.lowStockThreshold || 5;
+                const isLowStock = parseInt(p.stock) <= threshold && parseInt(p.stock) > 0;
+                const isOutOfStock = parseInt(p.stock) <= 0;
+
+                tr.innerHTML = `
+                    <td><input type="checkbox" class="row-checkbox" data-index="${idx}" onchange="updateBulkActionsBar()"></td>
+                    <td>
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <img src="${p.image}" style="width: 40px; height: 40px; border-radius: 8px; object-fit: cover; border: 1px solid #e2e8f0;">
+                            <div>
+                                <div style="font-weight: 700; color: #1e293b;">${p.name}</div>
+                                <div style="font-size: 0.75rem; color: #94a3b8;">${p.sku || `SKU-${1000 + idx}`}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td><span class="status-badge inactive">${p.category}</span></td>
+                    <td style="font-weight: 600;">GHS ${parseFloat(p.price).toLocaleString()}</td>
+                    <td>
+                        <div style="display: flex; flex-direction: column; gap: 4px;">
+                            <div style="display:flex; justify-content:space-between; align-items:center;">
+                                <span style="font-weight: 700; color: ${isOutOfStock ? '#ef4444' : isLowStock ? '#f59e0b' : '#1e293b'}">
+                                    ${p.stock} Units
+                                </span>
+                                <span style="font-size:0.65rem; color:#94a3b8;">Limit: ${threshold}</span>
+                            </div>
+                            <div style="width: 100px; height: 4px; background: #f1f5f9; border-radius: 10px; overflow: hidden;">
+                                <div style="width: ${Math.min((p.stock / (threshold * 2)) * 100, 100)}%; height: 100%; background: ${isOutOfStock ? '#ef4444' : isLowStock ? '#f59e0b' : '#10b981'}"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="status-badge ${p.status?.toLowerCase() === 'active' ? 'active' : 'inactive'}">
+                            ${isOutOfStock ? 'Out of Stock' : (p.status || 'Active')}
+                        </span>
+                    </td>
+                    <td>
+                        <div style="display: flex; gap: 8px; justify-content: flex-end;">
+                            <button class="action-btn" title="Edit Product" onclick="editProduct(${idx})"><i class="fas fa-edit"></i></button>
+                            <button class="action-btn delete" title="Delete Product" onclick="deleteItem('shopease-products', ${idx}, renderInventory)"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            const masterCheck = document.getElementById('master-checkbox');
+            if (masterCheck) {
+                masterCheck.onchange = (e) => {
+                    const status = e.target.checked;
+                    document.querySelectorAll('.row-checkbox').forEach(cb => { cb.checked = status; });
+                    updateBulkActionsBar();
+                };
+            }
+        }
+
+        function updateBulkActionsBar() {
+            const selected = document.querySelectorAll('.row-checkbox:checked');
+            const bar = document.getElementById('bulk-actions-bar');
+            const badge = document.getElementById('selected-count-badge');
+
+            if (selected.length > 0) {
+                bar.classList.add('show');
+                bar.style.display = 'flex';
+                badge.innerText = selected.length;
+            } else {
+                bar.classList.remove('show');
+                setTimeout(() => { if (bar.classList.contains('show')) return; bar.style.display = 'none'; }, 400);
+            }
+        }
+
+        function clearInventorySelection() {
+            document.querySelectorAll('.row-checkbox, #master-checkbox').forEach(cb => cb.checked = false);
+            updateBulkActionsBar();
+        }
+
+        function bulkDeleteInventory() {
+            const selected = Array.from(document.querySelectorAll('.row-checkbox:checked')).map(cb => parseInt(cb.dataset.index));
+            if (selected.length === 0) return;
+
+            if (confirm(`Are you sure you want to delete ${selected.length} items? This cannot be undone.`)) {
+                let products = JSON.parse(localStorage.getItem('shopease-products')) || [];
+                // Sort indices descending to splice safely
+                selected.sort((a, b) => b - a).forEach(idx => {
+                    products.splice(idx, 1);
+                });
+                localStorage.setItem('shopease-products', JSON.stringify(products));
+                showPremiumToast("Bulk Delete Successful", `${selected.length} products have been removed.`);
+                renderInventory();
+                updateBulkActionsBar();
+            }
+        }
+
+        function bulkUpdateInventoryStatus(newStatus) {
+            const selected = Array.from(document.querySelectorAll('.row-checkbox:checked')).map(cb => parseInt(cb.dataset.index));
+            if (selected.length === 0) return;
+
+            let products = JSON.parse(localStorage.getItem('shopease-products')) || [];
+            selected.forEach(idx => {
+                products[idx].status = newStatus;
+                if (newStatus === 'Out of Stock') products[idx].stock = 0;
+            });
+
+            localStorage.setItem('shopease-products', JSON.stringify(products));
+            showPremiumToast("Status Updated", `${selected.length} products marked as ${newStatus}.`);
+            renderInventory();
+            updateBulkActionsBar();
+        }
+
+        function filterInventory() {
+            inventoryPage = 1;
+            renderInventory();
+        }
+
+        function sortInventory(key) {
+            if (inventorySort.key === key) {
+                inventorySort.dir = inventorySort.dir === 'asc' ? 'desc' : 'asc';
+            } else {
+                inventorySort.key = key;
+                inventorySort.dir = 'asc';
+            }
+            renderInventory();
+        }
+
+        function exportInventoryToCSV() {
+            const products = JSON.parse(localStorage.getItem('shopease-products')) || [];
+            if (products.length === 0) {
+                showPremiumToast("Export Failed", "No products available to export.");
+                return;
+            }
+
+            const header = ["SKU", "Product Name", "Category", "Price (GHS)", "Stock", "Status"];
+            const rows = products.map((p, idx) => [
+                `"${p.sku || `SKU-${1000 + idx}`}"`,
+                `"${p.name}"`,
+                `"${p.category}"`,
+                p.price,
+                p.stock || 0,
+                `"${p.status || 'Active'}"`
+            ].join(','));
+
+            const csvContent = "data:text/csv;charset=utf-8," + [header.join(','), ...rows].join('\n');
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", `shopease_inventory_${new Date().toISOString().split('T')[0]}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showPremiumToast("Export Successful", "Inventory CSV has been generated.");
+        }
+
+        function generateSKU() {
+            const sku = 'SKU-' + Math.floor(100000 + Math.random() * 900000);
+            document.getElementById('sku-field').value = sku;
+            showPremiumToast("SKU Generated", "A unique identifier has been assigned.");
+        }
+
+        // Render Orders
+        let currentOrderIndex = -1;
+
+        function renderOrders() {
+            const tbody = document.getElementById('orders-table-body');
+            if (!tbody) return;
+            const orders = JSON.parse(localStorage.getItem('shopease-orders')) || [];
+
+            if (orders.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding: 40px; color: #94a3b8;">No orders found.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = '';
+            orders.forEach((o, idx) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><span style="font-weight:700; color:var(--admin-primary);">${o.id}</span></td>
+                    <td>
+                        <div style="font-weight: 600;">${o.customer}</div>
+                        <div style="font-size: 0.7rem; color: #94a3b8;">${o.id.split('-')[1]} items</div>
+                    </td>
+                    <td>${o.date}</td>
+                    <td style="font-weight: 700;">GHS ${parseFloat(o.amount).toLocaleString()}</td>
+                    <td><span class="status-badge ${o.status.toLowerCase()}">${o.status}</span></td>
+                    <td>
+                        <div style="display: flex; gap: 8px;">
+                            <button class="action-btn" onclick="viewOrderDetails(${idx})" title="View Details"><i class="fas fa-eye"></i></button>
+                            <button class="action-btn delete" onclick="deleteItem('shopease-orders', ${idx}, renderOrders)" title="Delete"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function viewOrderDetails(index) {
+            const orders = JSON.parse(localStorage.getItem('shopease-orders')) || [];
+            const order = orders[index];
+            if (!order) return;
+
+            currentOrderIndex = index;
+
+            // Fill Header & Summary
+            document.getElementById('od-id-title').innerText = `Order #${order.id}`;
+            document.getElementById('od-customer-name').innerText = order.customer;
+            document.getElementById('od-date').innerText = order.date;
+            document.getElementById('od-status-badge').innerHTML = `<span class="status-badge ${order.status.toLowerCase()}">${order.status}</span>`;
+
+            // Build Items Table (Simulated items if none exist)
+            const items = order.items || [
+                { name: 'Store Purchase Item', price: order.amount, qty: 1 }
+            ];
+
+            const itemsBody = document.getElementById('od-items-body');
+            itemsBody.innerHTML = '';
+            items.forEach(item => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>
+                        <div style="display:flex; align-items:center; gap:12px;">
+                            <div style="width:35px; height:35px; background:#f1f5f9; border-radius:6px; display:flex; align-items:center; justify-content:center;">
+                                <i class="fas fa-box" style="color:#94a3b8; font-size:0.8rem;"></i>
+                            </div>
+                            <span style="font-weight:600; font-size:0.85rem;">${item.name}</span>
+                        </div>
+                    </td>
+                    <td>GHS ${parseFloat(item.price).toLocaleString()}</td>
+                    <td>${item.qty}</td>
+                    <td style="text-align:right; font-weight:700;">GHS ${(item.price * item.qty).toLocaleString()}</td>
+                `;
+                itemsBody.appendChild(row);
+            });
+
+            // Totals
+            const subtotal = items.reduce((acc, current) => acc + (current.price * current.qty), 0);
+            document.getElementById('od-subtotal').innerText = `GHS ${subtotal.toLocaleString()}`;
+            document.getElementById('od-total').innerText = `GHS ${order.amount.toLocaleString()}`;
+
+            document.getElementById('order-detail-overlay').classList.add('show');
+        }
+
+        function closeOrderDetails() {
+            document.getElementById('order-detail-overlay').classList.remove('show');
+            currentOrderIndex = -1;
+        }
+
+        function updateOrderStatus(newStatus) {
+            if (currentOrderIndex === -1) return;
+
+            let orders = JSON.parse(localStorage.getItem('shopease-orders')) || [];
+            orders[currentOrderIndex].status = newStatus;
+
+            localStorage.setItem('shopease-orders', JSON.stringify(orders));
+            showPremiumToast("Status Updated", `Order ${orders[currentOrderIndex].id} is now ${newStatus}.`);
+
+            renderOrders();
+            renderOverview(); // Update overview stats too
+            viewOrderDetails(currentOrderIndex); // Refresh detail view
+        }
+
+        // Render Customers
+        function renderCustomers() {
+            const tbody = document.getElementById('customer-table-body');
+            if (!tbody) return;
+
+            const customers = JSON.parse(localStorage.getItem('shopease-customers')) || [];
+            if (customers.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding: 40px; color: #94a3b8;">No customers found. Click "Add New Customer" to start.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = '';
+            customers.forEach((c, index) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <div style="width: 32px; height: 32px; border-radius: 50%; background: #e2e8f0; display: flex; align-items: center; justify-content: center; color: #64748b; font-weight: bold;">
+                                ${c.name.charAt(0)}
+                            </div>
+                            <span style="font-weight: 600; color: #1e293b;">${c.name}</span>
+                        </div>
+                    </td>
+                    <td>
+                        <div style="display: flex; flex-direction: column;">
+                            <span style="font-size: 0.9rem; color: #1e293b;">${c.email}</span>
+                            <span style="font-size: 0.8rem; color: #64748b;">${c.phone}</span>
+                        </div>
+                    </td>
+                    <td>
+                        <span style="font-size: 0.85rem; color: #64748b;">${c.address.substring(0, 30)}${c.address.length > 30 ? '...' : ''}</span>
+                    </td>
+                    <td>
+                        <span class="status-badge ${c.status === 'Active' ? 'active' : 'inactive'}">
+                            ${c.status}
+                        </span>
+                    </td>
+                    <td>
+                        <div style="display: flex; gap: 8px;">
+                            <button class="action-btn delete" onclick="deleteItem('shopease-customers', ${index}, renderCustomers)" title="Delete"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Render Promotions
+        function renderPromotions() {
+            const tbody = document.getElementById('promotions-table-body');
+            if (!tbody) return;
+            const promos = JSON.parse(localStorage.getItem('shopease-promos')) || [];
+            if (promos.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding: 40px; color: #94a3b8;">No coupons found. Click "Add New Coupon" to start.</td></tr>';
+                return;
+            }
+            tbody.innerHTML = '';
+            promos.forEach((p, idx) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><span style="font-family: monospace; font-weight:700; background:#f1f5f9; padding:4px 8px; border-radius:4px;">${p.code}</span></td>
+                    <td>${p.type}</td>
+                    <td>${p.value}${p.type.includes('Percentage') ? '%' : ' GHS'}</td>
+                    <td>${p.expiry}</td>
+                    <td>${p.usage} times</td>
+                    <td>
+                        <div style="display: flex; gap: 8px;">
+                            <button class="action-btn delete" onclick="deleteItem('shopease-promos', ${idx}, renderPromotions)" title="Delete"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function renderPaginationControls(totalPages) {
+            const container = document.getElementById('inventory-pagination');
+            if (!container) return;
+            container.innerHTML = '';
+
+            const prevBtn = document.createElement('button');
+            prevBtn.className = 'page-btn';
+            prevBtn.innerHTML = '<i class="fas fa-chevron-left"></i>';
+            prevBtn.disabled = inventoryPage === 1;
+            prevBtn.onclick = () => { inventoryPage--; renderInventory(); };
+            container.appendChild(prevBtn);
+
+            for (let i = 1; i <= totalPages; i++) {
+                const btn = document.createElement('button');
+                btn.className = `page-btn ${inventoryPage === i ? 'active' : ''}`;
+                btn.innerText = i;
+                btn.onclick = () => { inventoryPage = i; renderInventory(); };
+                container.appendChild(btn);
+            }
+
+            const nextBtn = document.createElement('button');
+            nextBtn.className = 'page-btn';
+            nextBtn.innerHTML = '<i class="fas fa-chevron-right"></i>';
+            nextBtn.disabled = inventoryPage === totalPages;
+            nextBtn.onclick = () => { inventoryPage++; renderInventory(); };
+            container.appendChild(nextBtn);
+        }
+
+        function updateBulkActionsBar() {
+            const selected = document.querySelectorAll('.row-checkbox:checked');
+            const bar = document.getElementById('bulk-actions-bar');
+            const badge = document.getElementById('selected-count-badge');
+
+            if (selected.length > 0) {
+                bar.classList.add('show');
+                bar.style.display = 'flex';
+                badge.innerText = selected.length;
+            } else {
+                bar.classList.remove('show');
+                bar.style.display = 'none';
+            }
+        }
+
+        function logInventoryAction(action, name, details) {
+            const logs = JSON.parse(localStorage.getItem('shopease-inventory-logs')) || [];
+            logs.unshift({ action, name, details, timestamp: new Date().toLocaleString() });
+            localStorage.setItem('shopease-inventory-logs', JSON.stringify(logs.slice(0, 50)));
+        }
+
+        function openInventoryLogs() {
+            const logs = JSON.parse(localStorage.getItem('shopease-inventory-logs')) || [];
+            const container = document.getElementById('logs-list-container');
+            container.innerHTML = logs.length ? '' : '<p style="text-align:center; padding:20px; color:#94a3b8;">No history found.</p>';
+            logs.forEach(log => {
+                const item = document.createElement('div');
+                item.className = 'log-item';
+                item.innerHTML = `<div class="log-info"><span class="log-action">${log.name}</span><span class="log-meta">${log.details} • ${log.timestamp}</span></div><span class="log-badge ${log.action.toLowerCase()}">${log.action}</span>`;
+                container.appendChild(item);
+            });
+            document.getElementById('logs-modal').classList.add('show');
+        }
+
+        function openCategoryManager() {
+            renderCategoryChips();
+            document.getElementById('category-modal').classList.add('show');
+        }
+
+        function renderCategoryChips() {
+            const rawCats = JSON.parse(localStorage.getItem('shopease-categories')) || ['Electronics', 'Home Improvement', 'Lighting', 'Smart Home'];
+            const cats = rawCats.map(c => typeof c === 'string' ? { name: c, slug: c.toLowerCase().replace(/ /g, '-'), description: 'Default category', status: 'Active' } : c);
+
+            const container = document.getElementById('category-list-container');
+            if (container) {
+                container.innerHTML = cats.map((cat, idx) => `<div class="cat-chip">${cat.name} <i class="fas fa-times remove-cat" onclick="removeCategory(${idx})"></i></div>`).join('');
+            }
+
+            const catFilter = document.getElementById('inventory-category-filter');
+            if (catFilter) {
+                const currentVal = catFilter.value;
+                catFilter.innerHTML = '<option value="all">All Categories</option>' + cats.map(c => `<option>${c.name}</option>`).join('');
+                catFilter.value = currentVal;
+            }
+            localStorage.setItem('shopease-categories', JSON.stringify(cats));
+        }
+
+        function addNewCategory() {
+            const input = document.getElementById('new-cat-input');
+            const val = input.value.trim();
+            if (!val) return;
+            let rawCats = JSON.parse(localStorage.getItem('shopease-categories')) || [];
+            let cats = rawCats.map(c => typeof c === 'string' ? { name: c, slug: c.toLowerCase().replace(/ /g, '-'), description: 'Default category', status: 'Active' } : c);
+
+            if (!cats.find(c => c.name === val)) {
+                cats.push({ name: val, slug: val.toLowerCase().replace(/ /g, '-'), description: 'Manually added', status: 'Active' });
+                localStorage.setItem('shopease-categories', JSON.stringify(cats));
+                input.value = '';
+                renderCategoryChips();
+                if (currentTab === 'categories') renderCategories();
+            }
+        }
+
+        function removeCategory(idx) {
+            let cats = JSON.parse(localStorage.getItem('shopease-categories')) || [];
+            cats.splice(idx, 1);
+            localStorage.setItem('shopease-categories', JSON.stringify(cats));
+            renderCategoryChips();
+        }
+
+        function handleCSVImport(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const text = e.target.result;
+                const rows = text.split('\n').slice(1);
+                let products = JSON.parse(localStorage.getItem('shopease-products')) || [];
+                rows.forEach(row => {
+                    const cols = row.split(',');
+                    if (cols.length >= 4) {
+                        products.unshift({
+                            name: cols[0].trim(), price: parseFloat(cols[1]) || 0, category: cols[2].trim(), stock: parseInt(cols[3]) || 0,
+                            image: "https://via.placeholder.com/300", status: 'Active', lowStockThreshold: 5, sku: 'SKU-' + Math.random().toString(36).substr(2, 6).toUpperCase()
+                        });
+                    }
+                });
+                localStorage.setItem('shopease-products', JSON.stringify(products));
+                renderInventory();
+                showPremiumToast("Import Success", "CSV products added successfully.");
+            };
+            reader.readAsText(file);
+        }
+
+        function addNewVariantRow() {
+            const row = document.createElement('div');
+            row.className = 'variant-row';
+            row.innerHTML = `<input type="text" class="premium-input var-name" placeholder="e.g. XL - Blue"><input type="number" class="premium-input var-price" placeholder="Price"><input type="number" class="premium-input var-stock" placeholder="Stock"><button type="button" class="action-btn delete" onclick="this.parentElement.remove()"><i class="fas fa-times"></i></button>`;
+            document.getElementById('variants-list-container').appendChild(row);
+        }
+
+        function closeInventoryLogs() { document.getElementById('logs-modal').classList.remove('show'); }
+        function closeCategoryManager() { document.getElementById('category-modal').classList.remove('show'); }
+
+        function renderCategories() {
+            const rawCats = JSON.parse(localStorage.getItem('shopease-categories')) || ['Electronics', 'Home Improvement', 'Lighting', 'Smart Home'];
+            const products = JSON.parse(localStorage.getItem('shopease-products')) || [];
+            const orders = JSON.parse(localStorage.getItem('shopease-orders')) || [];
+            const tbody = document.getElementById('categories-table-body');
+            const searchTerm = document.getElementById('category-search')?.value.toLowerCase() || '';
+            const statusFilter = document.getElementById('cat-status-filter')?.value || 'all';
+
+            if (!tbody) return;
+
+            // Normalize categories to objects
+            const categories = rawCats.map(c => typeof c === 'string' ? {
+                name: c,
+                slug: c.toLowerCase().replace(/ /g, '-'),
+                description: 'Default category',
+                status: 'Active',
+                icon: 'fas fa-folder',
+                priority: 10,
+                featured: false
+            } : c);
+
+            // Calculate Stats
+            let totalRevenue = 0;
+            const catRevenueMap = {};
+
+            orders.forEach(order => {
+                const items = order.items || [];
+                items.forEach(item => {
+                    const prod = products.find(p => p.name === item.name);
+                    const catName = prod ? prod.category : 'Uncategorized';
+                    const revenue = (item.price || 0) * (item.quantity || 1);
+                    catRevenueMap[catName] = (catRevenueMap[catName] || 0) + revenue;
+                    totalRevenue += revenue;
+                });
+            });
+
+            tbody.innerHTML = '';
+            let filteredCats = categories.filter(cat => {
+                const matchesSearch = !searchTerm || cat.name.toLowerCase().includes(searchTerm) || (cat.slug && cat.slug.toLowerCase().includes(searchTerm));
+                const matchesStatus = statusFilter === 'all' || cat.status === statusFilter;
+                return matchesSearch && matchesStatus;
+            });
+
+            // Update Header Stats
+            document.getElementById('cat-stat-total').innerText = categories.length;
+            document.getElementById('cat-stat-revenue').innerText = `GHS ${totalRevenue.toLocaleString()}`;
+            document.getElementById('cat-stat-featured').innerText = categories.filter(c => c.featured).length;
+
+            filteredCats.sort((a, b) => (b.priority || 0) - (a.priority || 0));
+
+            filteredCats.forEach((cat) => {
+                const actualIndex = rawCats.findIndex(c => (typeof c === 'string' ? c : c.name) === cat.name);
+                const prodCount = products.filter(p => p.category === cat.name).length;
+                const revenue = catRevenueMap[cat.name] || 0;
+
+                const tr = document.createElement('tr');
+                tr.className = 'cat-row';
+                tr.innerHTML = `
+                    <td><input type="checkbox" class="cat-row-checkbox" data-index="${actualIndex}" onchange="updateCatBulkActionsBar()"></td>
+                    <td>
+                        <div class="cat-icon-col">
+                            ${cat.icon && cat.icon.startsWith('http') ? `<img src="${cat.icon}" alt="">` : `<i class="${cat.icon || 'fas fa-folder'}"></i>`}
+                        </div>
+                    </td>
+                    <td>
+                        <div style="font-weight: 700; color: #1e293b;">${cat.name}</div>
+                        <div style="font-size: 0.7rem; color: #64748b;">slug: ${cat.slug || 'n/a'}</div>
+                    </td>
+                    <td><div class="priority-badge">${cat.priority || 10}</div></td>
+                    <td>
+                        <div class="growth up" style="font-size: 0.75rem; display: inline-block;">${prodCount} Products</div>
+                    </td>
+                    <td>
+                        <div class="revenue-badge"><i class="fas fa-coins"></i> GHS ${revenue.toLocaleString()}</div>
+                    </td>
+                    <td>
+                        <div class="featured-toggle ${cat.featured ? 'active' : ''}" onclick="toggleCatFeatured(${actualIndex})">
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </td>
+                    <td><span class="status-badge ${cat.status.toLowerCase()}">${cat.status}</span></td>
+                    <td>
+                        <div style="display: flex; gap: 8px; justify-content: flex-end;">
+                            <button class="action-btn" onclick="editCategory(${actualIndex})" title="Edit"><i class="fas fa-edit"></i></button>
+                            <button class="action-btn delete" onclick="deleteCategory(${actualIndex})" title="Delete"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            const masterCheck = document.getElementById('cat-master-checkbox');
+            if (masterCheck) {
+                masterCheck.onchange = (e) => {
+                    const status = e.target.checked;
+                    document.querySelectorAll('.cat-row-checkbox').forEach(cb => { cb.checked = status; });
+                    updateCatBulkActionsBar();
+                };
+            }
+        }
+
+        function updateCatBulkActionsBar() {
+            const selected = document.querySelectorAll('.cat-row-checkbox:checked');
+            const bar = document.getElementById('cat-bulk-actions-bar');
+            const count = document.getElementById('cat-selected-count');
+
+            if (selected.length > 0) {
+                bar.style.display = 'flex';
+                count.innerText = selected.length;
+            } else {
+                bar.style.display = 'none';
+            }
+        }
+
+        function clearCatSelection() {
+            document.querySelectorAll('.cat-row-checkbox, #cat-master-checkbox').forEach(cb => cb.checked = false);
+            updateCatBulkActionsBar();
+        }
+
+        function bulkDeleteCategories() {
+            const selected = Array.from(document.querySelectorAll('.cat-row-checkbox:checked')).map(cb => parseInt(cb.dataset.index));
+            if (selected.length === 0) return;
+
+            if (confirm(`Are you sure you want to delete ${selected.length} categories? Products in these categories will become 'Uncategorized'.`)) {
+                let rawCats = JSON.parse(localStorage.getItem('shopease-categories')) || [];
+                // Sort indices descending to splice safely
+                selected.sort((a, b) => b - a).forEach(idx => {
+                    rawCats.splice(idx, 1);
+                });
+                localStorage.setItem('shopease-categories', JSON.stringify(rawCats));
+                showPremiumToast("Bulk Delete Successful", `${selected.length} categories removed.`);
+                renderCategories();
+                updateCatBulkActionsBar();
+            }
+        }
+
+        function generateCatSlug(val) {
+            const slug = val.toLowerCase().trim()
+                .replace(/[^\w\s-]/g, '')
+                .replace(/[\s_-]+/g, '-')
+                .replace(/^-+|-+$/g, '');
+            const slugField = document.getElementById('cat-slug-field');
+            if (slugField) slugField.value = slug;
+        }
+
+        function toggleCatFeatured(index) {
+            let rawCats = JSON.parse(localStorage.getItem('shopease-categories')) || [];
+            if (typeof rawCats[index] === 'string') {
+                rawCats[index] = {
+                    name: rawCats[index],
+                    slug: rawCats[index].toLowerCase().replace(/ /g, '-'),
+                    featured: true,
+                    status: 'Active',
+                    icon: 'fas fa-folder',
+                    priority: 10
+                };
+            } else {
+                rawCats[index].featured = !rawCats[index].featured;
+            }
+            localStorage.setItem('shopease-categories', JSON.stringify(rawCats));
+            renderCategories();
+            showPremiumToast("Category Updated", "Featured status changed.");
+        }
+
+        function exportCategoriesToCSV() {
+            let rawCats = JSON.parse(localStorage.getItem('shopease-categories')) || [];
+            let csvContent = "data:text/csv;charset=utf-8,Name,Slug,Description,Icon,Priority,Featured,Status\n";
+            rawCats.forEach(c => {
+                const cat = typeof c === 'string' ? { name: c, slug: c.toLowerCase().replace(/ /g, '-'), description: '', icon: '', priority: 10, featured: false, status: 'Active' } : c;
+                const row = [
+                    `"${cat.name}"`,
+                    `"${cat.slug}"`,
+                    `"${cat.description || ''}"`,
+                    `"${cat.icon || ''}"`,
+                    cat.priority || 10,
+                    cat.featured || false,
+                    cat.status || 'Active'
+                ].join(",");
+                csvContent += row + "\n";
+            });
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", "shopease_categories_export.csv");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        function importCategoriesFromCSV(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const text = e.target.result;
+                const rows = text.split('\n').slice(1);
+                let cats = JSON.parse(localStorage.getItem('shopease-categories')) || [];
+                rows.forEach(row => {
+                    if (!row.trim()) return;
+                    const cols = row.split(',').map(c => c.replace(/"/g, ''));
+                    const newCat = {
+                        name: cols[0],
+                        slug: cols[1],
+                        description: cols[2],
+                        icon: cols[3],
+                        priority: parseInt(cols[4] || 10),
+                        featured: cols[5] === 'true',
+                        status: cols[6] || 'Active'
+                    };
+                    if (!cats.find(c => (typeof c === 'string' ? c : c.name) === newCat.name)) {
+                        cats.push(newCat);
+                    }
+                });
+                localStorage.setItem('shopease-categories', JSON.stringify(cats));
+                renderCategories();
+                showPremiumToast("Import Success", `${rows.length} categories processed.`);
+            };
+            reader.readAsText(file);
+        }
+
+        function editCategory(index) {
+            const rawCats = JSON.parse(localStorage.getItem('shopease-categories')) || [];
+            const categories = rawCats.map(c => typeof c === 'string' ? { name: c, slug: c.toLowerCase().replace(/ /g, '-'), description: 'Default category', status: 'Active', icon: 'fas fa-folder', priority: 10, featured: false } : c);
+            const item = categories[index];
+            if (!item) return;
+
+            isEditMode = true;
+            editIndex = index;
+
+            const config = addBtnConfigs['categories'];
+            const container = document.getElementById('dynamic-form-container');
+            const template = document.getElementById(config.template);
+
+            container.innerHTML = '';
+            container.appendChild(template.content.cloneNode(true));
+
+            // Fill Fields
+            container.querySelector('#cat-name-field').value = item.name;
+            container.querySelector('#cat-slug-field').value = item.slug || '';
+            container.querySelector('#cat-desc-field').value = item.description || '';
+            container.querySelector('#cat-icon-field').value = item.icon || '';
+            container.querySelector('#cat-priority-field').value = item.priority || 10;
+            container.querySelector('#cat-status-field').value = item.status || 'Active';
+            container.querySelector('#cat-featured-field').checked = item.featured || false;
+
+            document.getElementById('modal-premium-title').innerText = `Edit Category: ${item.name}`;
+            document.getElementById('submit-btn-text').innerText = "Update Category";
+            openPremiumModal();
+        }
+
+        function deleteCategory(index) {
+            if (!confirm("Are you sure? Products in this category will become 'Uncategorized'.")) return;
+            let rawCats = JSON.parse(localStorage.getItem('shopease-categories')) || [];
+            rawCats.splice(index, 1);
+            localStorage.setItem('shopease-categories', JSON.stringify(rawCats));
+            renderCategories();
+            showPremiumToast("Category Removed", "Dashboard updated.");
+        }
+
+        function deleteItem(key, index, callback) {
+            if (!confirm("Are you sure you want to delete this record?")) return;
+            let data = JSON.parse(localStorage.getItem(key)) || [];
+            data.splice(index, 1);
+            localStorage.setItem(key, JSON.stringify(data));
+            callback();
+            showPremiumToast("Record Removed", "The data has been permanently deleted.");
+        }
+
+        function logout() {
+            const overlay = document.getElementById('logout-overlay');
+            overlay.classList.add('show');
+
+            // Clear verification state on logout
+            sessionStorage.removeItem('admin-verified');
+            sessionStorage.removeItem('admin-verify-attempts');
+
+            // 3 Second Timeout for dramatic effect/security simulation
+            setTimeout(() => {
+                overlay.classList.remove('show');
+                showPremiumToast("Logout Successful", "Admin has logged out successfully.");
+
+                // Short delay to let the toast be seen before redirecting
+                setTimeout(() => {
+                    window.location.href = 'Index.html';
+                }, 1500);
+            }, 3000);
+        }
+
+        // Initialize display based on current tab
+        window.addEventListener('DOMContentLoaded', () => {
+            renderCategoryChips(); // Sync categories globally
+            if (currentTab === 'overview') renderOverview();
+            if (currentTab === 'inventory') renderInventory();
+            if (currentTab === 'orders') renderOrders();
+            if (currentTab === 'customers') renderCustomers();
+            if (currentTab === 'promotions') renderPromotions();
+        });
+
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HubMart | Verified Global Sourcing</title>
+    <!-- Assets -->
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="premium-common.css">
+    <script src="hubmart-shared.js"></script>
+</head>
+
+<body>
+
+    <!-- Top Info Bar (Alibaba Style) -->
+    <div class="top-bar">
+        <div class="container top-bar-inner">
+            <div class="top-bar-left">
+                <span>The world's leading B2B e-commerce marketplace.</span>
+                <div class="ship-to-container" id="countrySelectorContainer">
+                    <div class="ship-to" id="countrySelector" onclick="toggleCountryDropdown(event)">
+                        <img id="currentFlag" src="https://flagcdn.com/w20/us.png" alt="US Flag" class="flag-icon">
+                        <span>Ship to: <strong id="currentCountry">United States / USD</strong></span>
+                        <i data-lucide="chevron-down" class="icon-w14"></i>
+                    </div>
+                    <div class="country-dropdown" id="countryDropdown">
+                        <div class="dropdown-header">Select Region & Currency</div>
+                        <div class="dropdown-list">
+                            <div class="dropdown-item" onclick="selectCountry('us', 'United States / USD')">
+                                <img src="https://flagcdn.com/w20/us.png" alt="US" class="flag-icon"> United States
+                                (USD)
+                            </div>
+                            <div class="dropdown-item" onclick="selectCountry('gb', 'United Kingdom / GBP')">
+                                <img src="https://flagcdn.com/w20/gb.png" alt="UK" class="flag-icon"> United Kingdom
+                                (GBP)
+                            </div>
+                            <div class="dropdown-item" onclick="selectCountry('eu', 'European Union / EUR')">
+                                <img src="https://flagcdn.com/w20/eu.png" alt="EU" class="flag-icon"> European Union
+                                (EUR)
+                            </div>
+                            <div class="dropdown-item" onclick="selectCountry('ca', 'Canada / CAD')">
+                                <img src="https://flagcdn.com/w20/ca.png" alt="Canada" class="flag-icon"> Canada (CAD)
+                            </div>
+                            <div class="dropdown-item" onclick="selectCountry('au', 'Australia / AUD')">
+                                <img src="https://flagcdn.com/w20/au.png" alt="Australia" class="flag-icon"> Australia
+                                (AUD)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="top-links">
+                <a href="#" onclick="openHelp()">Help Center</a>
+                <a href="#" onclick="openAuth('login')">Log In</a>
+                <a href="#" onclick="openAuth('signup')">Sign Up</a>
+                <a href="#" onclick="openOrders()">My Orders</a>
+                <a href="#" onclick="openMessages()">Messages</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Central Search Header -->
+    <header class="main-header">
+        <div class="container header-inner">
+            <!-- Brand Logo -->
+            <a href="Index.html" class="logo">Hub<span>Mart</span></a>
+
+            <!-- Global Search Bar -->
+            <div class="search-section">
+                <input type="text" class="search-input" id="searchInput" placeholder="What are you looking for today?">
+                <button class="search-btn" id="searchBtn">
+                    <i data-lucide="search" class="icon-w20"></i>
+                    Search
+                </button>
+                <div class="search-results-dropdown" id="searchResults">
+                    <!-- Suggestions will appear here -->
+                </div>
+            </div>
+
+            <!-- Header Toolset -->
+            <div class="header-tools">
+                <a href="#" class="tool-item" onclick="openAuth()">
+                    <i data-lucide="user"></i>
+                    <span>Sign In</span>
+                </a>
+                <a href="#" class="tool-item" onclick="openMessages()">
+                    <i data-lucide="mail"></i>
+                    <span>Messages</span>
+                </a>
+                <a href="#" class="tool-item" id="cartTrigger">
+                    <i data-lucide="shopping-cart"></i>
+                    <span>Cart</span>
+                    <span class="cart-counter-badge" id="cartCounter">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Professional Secondary Navigation -->
+    <nav class="nav-bottom">
+        <div class="container nav-bottom-inner">
+            <div class="all-cats">
+                <i data-lucide="menu" class="icon-w18"></i>
+                All Categories
+            </div>
+            <ul class="nav-list">
+                <li><a href="Index.html" class="active">Home</a></li>
+                <li><a href="ready-to-ship.html">Ready to Ship</a></li>
+                <li><a href="Todays deals.html">Today's Deals</a></li>
+                <li><a href="New arrival.html">New Arrivals</a></li>
+                <li><a href="Customer experience.html">Customer Service</a></li>
+                <li><a href="gift-cards.html">Gift Cards</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Area with Sidebar Integration -->
+    <main class="container">
+        <div class="hero-wrapper">
+            <!-- Left Sidebar Navigation -->
+            <aside class="side-categories">
+                <div class="side-item">Machinery & Parts <i data-lucide="chevron-right" class="icon-w14"></i></div>
+                <div class="side-item">Consumer Electronics <i data-lucide="chevron-right" class="icon-w14"></i></div>
+                <div class="side-item">Computer & Software <i data-lucide="chevron-right" class="icon-w14"></i></div>
+                <div class="side-item">Home & Garden <i data-lucide="chevron-right" class="icon-w14"></i></div>
+                <div class="side-item">Apparel & Fas hion <i data-lucide="chevron-right" class="icon-w14"></i></div>
+                <div class="side-item">Beauty & Personal Care <i data-lucide="chevron-right" class="icon-w14"></i></div>
+                <div class="side-item">Sports & Entertainment <i data-lucide="chevron-right" class="icon-w14"></i></div>
+            </aside>
+
+            <!-- Main Banner System -->
+            <div class="main-banners">
+                <section class="banner-box">
+                    <div class="banner-text">
+                        <h1>The New Era of <br> Global Sourcing</h1>
+                        <p>Certified manufacturers. Protected transactions. Fast global delivery.</p>
+                        <a href="#" class="banner-btn">Source Now</a>
+                    </div>
+                </section>
+
+                <div class="promo-grid">
+                    <div class="promo-card">
+                        <h4>Weekly Deals</h4>
+                        <p>Flash sales on trending tech.</p>
+                        <button class="banner-btn" style="padding: 8px 15px; font-size: 12px; margin-top: 10px;"
+                            onclick="addToCart('Industrial Tech Pack', 299.00)">Add to Cart</button>
+                    </div>
+                    <div class="promo-card">
+                        <h4>Verified Suppliers</h4>
+                        <p>Work with top-tier professionals.</p>
+                        <button class="banner-btn" style="padding: 8px 15px; font-size: 12px; margin-top: 10px;"
+                            onclick="addToCart('Verified Pro License', 49.99)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Visual Category Showcase -->
+                <section class="category-showcase">
+                    <div class="container">
+                        <div class="section-header">
+                            <h2 class="section-title">Shop by Category</h2>
+                            <p class="section-subtitle">Find everything you need, from tech to trends.</p>
+                        </div>
+                        <div class="cat-showcase-grid">
+                            <div class="cat-card"
+                                style="background-image: url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=500&auto=format')">
+                                <div class="cat-overlay">
+                                    <h4>Electronics & Gadgets</h4>
+                                    <p>Laptops, Phones & Accessories</p>
+                                    <a href="#">Shop Now <i data-lucide="chevron-right"></i></a>
+                                </div>
+                            </div>
+                            <div class="cat-card"
+                                style="background-image: url('https://images.unsplash.com/photo-1550009158-9ebf69173e03?w=500&auto=format')">
+                                <div class="cat-overlay">
+                                    <h4>Smart Home</h4>
+                                    <p>Connected Living Solutions</p>
+                                    <a href="#">Explore <i data-lucide="chevron-right"></i></a>
+                                </div>
+                            </div>
+                            <div class="cat-card"
+                                style="background-image: url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=500&auto=format')">
+                                <div class="cat-overlay">
+                                    <h4>Trendy Fashion</h4>
+                                    <p>Apparel, Shoes & Watches</p>
+                                    <a href="#">View All <i data-lucide="chevron-right"></i></a>
+                                </div>
+                            </div>
+                            <div class="cat-card"
+                                style="background-image: url('https://images.unsplash.com/photo-1513694203232-719a280e022f?w=500&auto=format')">
+                                <div class="cat-overlay">
+                                    <h4>Home & Living</h4>
+                                    <p>Furniture, Decor & Kitchen</p>
+                                    <a href="#">Browse <i data-lucide="chevron-right"></i></a>
+                                </div>
+                            </div>
+                            <div class="cat-card"
+                                style="background-image: url('https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=500&auto=format')">
+                                <div class="cat-overlay">
+                                    <h4>Beauty & Wellness</h4>
+                                    <p>Skincare & Personal Care</p>
+                                    <a href="#">Discover <i data-lucide="chevron-right"></i></a>
+                                </div>
+                            </div>
+                            <div class="cat-card"
+                                style="background-image: url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=500&auto=format')">
+                                <div class="cat-overlay">
+                                    <h4>Sports & Outdoors</h4>
+                                    <p>Fitness Gear & Activewear</p>
+                                    <a href="#">Details <i data-lucide="chevron-right"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+        </div>
+
+        <!-- Trending Products Section -->
+        <section class="products-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title" id="productGridTitle">Trending Products</h2>
+                    <p class="section-subtitle">Top-rated items loved by our customers.</p>
+                </div>
+                <div class="products-grid" id="productGrid">
+                    <!-- Product 1 -->
+                    <div class="product-card" onclick="alert('View details for Industrial Grade Drill Press')">
+                        <div class="product-img">
+                            <img src="https://th.bing.com/th/id/R.a02831bab22c814d4c4e715196acea7d?rik=VCuLcb4bk%2bYpxQ&pid=ImgRaw&r=0"
+                                alt="Industrial Grade Drill Press">
+                            <div class="product-badge">Trending</div>
+                        </div>
+                        <div class="product-content">
+                            <span class="product-category">Machinery</span>
+                            <h4 class="product-title">Industrial Grade Drill Press</h4>
+                            <div class="product-rating">
+                                <div class="stars">
+                                    <i data-lucide="star" class="star-icon filled"></i>
+                                    <i data-lucide="star" class="star-icon filled"></i>
+                                    <i data-lucide="star" class="star-icon filled"></i>
+                                    <i data-lucide="star" class="star-icon filled"></i>
+                                    <i data-lucide="star" class="star-icon filled"></i>
+                                </div>
+                                <span class="review-count">(124)</span>
+                            </div>
+                            <div class="product-meta">
+                                <span class="product-price">$899.00</span>
+                                <button class="add-btn" title="Add to Cart"
+                                    onclick="event.stopPropagation(); addToCart('Industrial Grade Drill Press', 899.00, 'https://th.bing.com/th/id/R.a02831bab22c814d4c4e715196acea7d?rik=VCuLcb4bk%2bYpxQ&pid=ImgRaw&r=0')">
+                                    <i data-lucide="plus" class="btn-icon"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 2 -->
+                    <div class="product-card" onclick="alert('View details for Smart Hub Controller v2')">
+                        <div class="product-img">
+                            <img src="https://image.made-in-china.com/2f0j00NWkfTcqhOaoG/Mold-and-Molding-for-Soundbox-Speaker-Baffle-Box-Enclosure-Voice-Box.jpg"
+                                alt="Smart Hub Controller v2">
+                            <div class="product-badge">Trending</div>
+                        </div>
+                        <div class="product-content">
+                            <span class="product-category">Electronics</span>
+                            <h4 class="product-title">Smart Hub Controller v2</h4>
+                            <div class="product-rating">
+                                <div class="stars">
+                                    <i data-lucide="star" class="star-icon filled"></i>
+                                    <i data-lucide="star" class="star-icon filled"></i>
+                                    <i data-lucide="star" class="star-icon filled"></i>
+                                    <i data-lucide="star" class="star-icon filled"></i>
+                                    <i data-lucide="star" class="star-icon"></i>
+                                </div>
+                                <span class="review-count">(89)</span>
+                            </div>
+                            <div class="product-meta">
+                                <span class="product-price">$149.50</span>
+                                <button class="add-btn" title="Add to Cart"
+                                    onclick="event.stopPropagation(); addToCart('Smart Hub Controller v2', 149.50, 'https://image.made-in-china.com/2f0j00NWkfTcqhOaoG/Mold-and-Molding-for-Soundbox-Speaker-Baffle-Box-Enclosure-Voice-Box.jpg')">
+                                    <i data-lucide="plus" class="btn-icon"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 3 -->
+                    <div class="product-card" onclick="alert('View details for Ergonomic Office Chair')">
+                        <div class="product-img">
+                            <img src="https://m.media-amazon.com/images/I/71aEiui6YeL.jpg" alt="Ergonomic Office Chair">
+                            <div class="product-badge">Trending</div>
+                        </div>
+                        <div class="product-content">
+                            <span class="product-category">Furniture</span>
+                            <h4 class="product-title">Ergonomic Office Chair</h4>
+                            <div class="product-rating">
+                                <div class="stars">
+                                    <i data-lucide="star" class="star-icon filled"></i>
+                                    <i data-lucide="star" class="star-icon filled"></i>
+                                    <i data-lucide="star" class="star-icon filled"></i>
+                                    <i data-lucide="star" class="star-icon filled"></i>
+                                    <i data-lucide="star" class="star-icon filled"></i>
+                                </div>
+                                <span class="review-count">(256)</span>
+                            </div>
+                            <div class="product-meta">
+                                <span class="product-price">$299.00</span>
+                                <button class="add-btn" title="Add to Cart"
+                                    onclick="event.stopPropagation(); addToCart('Ergonomic Office Chair', 299.00, 'https://m.media-amazon.com/images/I/71aEiui6YeL.jpg')">
+                                    <i data-lucide="plus" style="width: 18px;"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 4 -->
+                    <div class="product-card" onclick="alert('View details for 4K Enterprise Monitor')">
+                        <div class="product-img">
+                            <img src="https://cdn.mos.cms.futurecdn.net/TsocXqyiiZCVC7rRgbgEZ5-1200-80.jpeg"
+                                alt="4K Enterprise Monitor">
+                            <div class="product-badge">Trending</div>
+                        </div>
+                        <div class="product-content">
+                            <span class="product-category">Electronics</span>
+                            <h4 class="product-title">4K Enterprise Monitor</h4>
+                            <div class="product-rating">
+                                <div class="stars">
+                                    <i data-lucide="star" class="star-icon filled"></i>
+                                    <i data-lucide="star" class="star-icon filled"></i>
+                                    <i data-lucide="star" class="star-icon filled"></i>
+                                    <i data-lucide="star" class="star-icon filled"></i>
+                                    <i data-lucide="star" class="star-icon filled"></i>
+                                </div>
+                                <span class="review-count">(67)</span>
+                            </div>
+                            <div class="product-meta">
+                                <span class="product-price">$599.99</span>
+                                <button class="add-btn" title="Add to Cart"
+                                    onclick="event.stopPropagation(); addToCart('4K Enterprise Monitor', 599.99, 'https://cdn.mos.cms.futurecdn.net/TsocXqyiiZCVC7rRgbgEZ5-1200-80.jpeg')">
+                                    <i data-lucide="plus" style="width: 18px;"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Customer Benefits Section -->
+    <section class="services-section">
+        <div class="container">
+            <div class="services-header">
+                <h2>Why Shop With Us</h2>
+                <p>We provide the best shopping experience from checkout to delivery.</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i data-lucide="shield-check"></i>
+                    </div>
+                    <h4>Secure Checkout</h4>
+                    <p>Experience 100% secure payments. Your personal data is encrypted and completely protected.</p>
+                    <a href="#" class="service-link">Learn More <i data-lucide="arrow-right"></i></a>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i data-lucide="truck"></i>
+                    </div>
+                    <h4>Fast & Free Shipping</h4>
+                    <p>Enjoy free nationwide shipping on all orders over $50. Track your package in real-time.</p>
+                    <a href="#" class="service-link">Shipping Policy <i data-lucide="arrow-right"></i></a>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i data-lucide="refresh-cw"></i>
+                    </div>
+                    <h4>30-Day Returns</h4>
+                    <p>Not satisfied? Send it back within 30 days for a full, hassle-free refund on your purchase.</p>
+                    <a href="#" class="service-link">Return Policy <i data-lucide="arrow-right"></i></a>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i data-lucide="headset"></i>
+                    </div>
+                    <h4>24/7 Support</h4>
+                    <p>Our friendly customer support team is always here to help you via chat, email, or daily phone
+                        line.</p>
+                    <a href="#" class="service-link">Contact Us <i data-lucide="arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Exclusive Promo Section -->
+    <section class="rfq-section">
+        <div class="container rfq-inner">
+            <div class="rfq-content">
+                <h2>Join Our VIP Club <br> <span>Get 20% Off</span></h2>
+                <p>Subscribe to our newsletter to receive exclusive deals, early access to sales, and new arrival
+                    alerts.</p>
+                <div class="rfq-stats">
+                    <div class="stat-item">
+                        <strong>2M+</strong>
+                        <span>Happy Customers</span>
+                    </div>
+                    <div class="stat-item">
+                        <strong>4.9/5</strong>
+                        <span>Average Rating</span>
+                    </div>
+                </div>
+            </div>
+            <div class="rfq-form-box">
+                <h3>Unlock Your Discount</h3>
+                <form id="rfqForm">
+                    <input type="text" placeholder="Your Name" required>
+                    <div class="form-row">
+                        <input type="email" placeholder="Email Address" required style="width: 100%;">
+                    </div>
+                    <button type="submit" class="rfq-submit-btn">Subscribe & Save</button>
+                    <p style="font-size: 12px; text-align: center; margin-top: 10px; opacity: 0.7;">By subscribing, you
+                        agree to our Terms of Service & Privacy Policy.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Section -->
+    <section class="trust-section">
+        <div class="container">
+            <div class="trust-grid">
+                <div class="trust-item">
+                    <i data-lucide="check-circle" class="trust-icon"></i>
+                    <h3>Authentic Brands</h3>
+                    <p>Every product is 100% genuine and sourced directly from top globally recognized brands.</p>
+                </div>
+                <div class="trust-item">
+                    <i data-lucide="credit-card" class="trust-icon"></i>
+                    <h3>Flexible Payments</h3>
+                    <p>Pay your way safely with secure credit card processing, PayPal, or buy now pay later options.</p>
+                </div>
+                <div class="trust-item">
+                    <i data-lucide="gift" class="trust-icon"></i>
+                    <h3>Daily Deals</h3>
+                    <p>Check back every day for massive, unbeatable discounts on all your favorite trending items.</p>
+                </div>
+                <div class="trust-item">
+                    <i data-lucide="award" class="trust-icon"></i>
+                    <h3>Quality Guarantee</h3>
+                    <p>We stand by our products with extended warranties and an ironclad satisfaction guarantee.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Brands Strip -->
+    <div class="brand-strip">
+        <div class="container">
+            <div class="brand-wrapper">
+                <span class="brand-item">SONY</span>
+                <span class="brand-item">SAMSUNG</span>
+                <span class="brand-item">NIKE</span>
+                <span class="brand-item">APPLE</span>
+                <span class="brand-item">ADIDAS</span>
+                <span class="brand-item">LG</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mega Footer -->
+    <footer class="mega-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col col-main">
+                    <a href="#" class="logo footer-logo">Hub<span>Mart</span></a>
+                    <p>Your ultimate destination for online shopping. Discover thousands of top-quality products at
+                        unbeatable prices.</p>
+                    <div class="social-links">
+                        <a href="#" title="Facebook"><i data-lucide="facebook"></i></a>
+                        <a href="#" title="Twitter"><i data-lucide="twitter"></i></a>
+                        <a href="#" title="LinkedIn"><i data-lucide="linkedin"></i></a>
+                        <a href="#" title="Instagram"><i data-lucide="instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Customer Care</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Track Order</a></li>
+                        <li><a href="#">Returns & Refunds</a></li>
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>About HubMart</h4>
+                    <ul>
+                        <li><a href="#">Our Story</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Shop With Us</h4>
+                    <ul>
+                        <li><a href="New arrival.html">New Arrivals</a></li>
+                        <li><a href="#">Best Sellers</a></li>
+                        <li><a href="#">Deal of the Day</a></li>
+                        <li><a href="gift-cards.html">Gift Cards</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col col-newsletter">
+                    <h4>Stay Updated</h4>
+                    <p>Receive weekly offers and style news directly in your inbox.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email address">
+                        <button type="submit">Subscribe</button>
+                    </form>
+                    <div class="payment-methods">
+                        <p>Secure Payments via</p>
+                        <div class="payment-icons">
+                            <i data-lucide="credit-card" title="Visa"></i>
+                            <i data-lucide="shield-check" title="Secure Payment"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 HubMart. All rights reserved. | The Joy of Shopping.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Dynamic Modals will be injected by hubmart-shared.js -->
+
+    <script>
+        // Page specific UI Initialization
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('.main-header');
+            if (header) {
+                if (window.scrollY > 40) {
+                    header.classList.add('sticky');
+                } else {
+                    header.classList.remove('sticky');
+                }
+            }
+            
+            // Back to Top Button visibility
+            const btt = document.getElementById('backToTop');
+            if (btt) {
+                if (window.scrollY > 300) {
+                    btt.classList.add('active');
+                } else {
+                    btt.classList.remove('active');
+                }
+            }
+        });
+
+        // Search Logic
+        const searchInput = document.getElementById('searchInput');
+        const searchResults = document.getElementById('searchResults');
+        
+        if (searchInput) {
+            searchInput.addEventListener('input', (e) => {
+                const query = e.target.value.toLowerCase().trim();
+                if (query.length < 1) {
+                    searchResults.classList.remove('active');
+                    return;
+                }
+                // Mock search behavior - redirects to deals page
+                searchResults.innerHTML = `
+                    <div class="search-result-item" style="padding: 12px; cursor: pointer; border-bottom: 1px solid rgba(0,0,0,0.05);" onclick="location.href='Todays deals.html?q=${encodeURIComponent(query)}'">
+                        <div style="display:flex; align-items:center; gap:12px;">
+                            <i data-lucide="search" style="width:16px; opacity:0.6;"></i>
+                            <span>Search for "<strong>${query}</strong>" in All Categories</span>
+                        </div>
+                    </div>
+                `;
+                if (window.lucide) lucide.createIcons();
+                searchResults.classList.add('active');
+            });
+
+        }
+
+        // Back to Top functionality
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Initialize Lucide
+        if (window.lucide) lucide.createIcons();
+    </script>
+
+    <button id="backToTop" class="back-to-top" title="Back to Top" onclick="scrollToTop()">
+        <i data-lucide="arrow-up"></i>
+    </button>
+
+</body>
+</html>

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Lingerie & Loungewear - ShopEase</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="global.css">
+    <link rel="stylesheet" href="category.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <script>
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+    </script>
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <a href="Index.html">ShopEase</a>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="Index.html">Home</a></li>
+                <li><a href="Shop.html" class="active">Shop</a></li>
+                <li><a href="#">Categories</a></li>
+                <li><a href="#">Deals</a></li>
+                <li><a href="#">Admin</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+            <div class="nav-icons">
+                <div class="cart" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cart-count">0</span>
+                </div>
+                <div class="account-wrapper" onclick="handleAccountClick()">
+                    <div class="account">
+                        <i class="fas fa-user"></i>
+                        <span id="nav-user-name" class="nav-user-name"></span>
+                    </div>
+                </div>
+                <div class="menu-toggle" onclick="toggleMenu()">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="category-nav-container">
+        <div class="all-categories-btn">
+            <i class="fas fa-bars"></i>
+            <span>All Categories</span>
+        </div>
+        <nav class="cat-links">
+            <a href="superdeals.html" class="cat-link special">SuperDeals</a>
+            <a href="business.html" class="cat-link">AliExpress Business</a>
+            <a href="home-lighting.html" class="cat-link">Home Improvement & Lighting</a>
+            <a href="lingerie.html" class="cat-link active-cat">Lingerie & Loungewear</a>
+            <a href="#" class="cat-link">More <i class="fas fa-chevron-down" style="font-size: 10px;"></i></a>
+        </nav>
+    </div>
+
+    <main>
+        <section class="shop-hero" style="background: #fff0f5;">
+            <div class="hero-text-content">
+                <h1 style="color: #d63384;">Fashion & Loungewear</h1>
+                <p>Comfort and style for every occasion</p>
+                <a href="#" class="hero-shop-btn" style="background: #d63384;">Shop Style</a>
+            </div>
+            <div class="hero-visual-content">
+                <img src="https://thumbs.dreamstime.com/b/beautiful-asian-young-woman-shopping-bags-smile-standing-clothing-store-happiness-consumerism-sale-people-182478378.jpg"
+                    alt="Lingerie" class="overlap-img img-1">
+                <img src="https://hips.hearstapps.com/vader-prod.s3.amazonaws.com/1698183149-w2000-q60-1-653837e3bbf3f.jpg?crop=1.00xw:0.751xh;0,0.0841xh&resize=980:"
+                    alt="Style" class="overlap-img img-2">
+            </div>
+        </section>
+
+        <section class="deals-section">
+            <div class="deals-grid" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));">
+                <div class="deal-card product-card">
+                    <div class="deal-item-img-wrapper">
+                        <img src="https://hips.hearstapps.com/vader-prod.s3.amazonaws.com/1698183149-w2000-q60-1-653837e3bbf3f.jpg?crop=1.00xw:0.751xh;0,0.0841xh&resize=980:"
+                            class="deal-item-img">
+                    </div>
+                    <div class="deal-item-title">Casual Comfort Set</div>
+                    <div class="deal-item-price">GHS129.00</div>
+                    <button class="add-to-cart-btn"
+                        onclick="addToCart('Comfort Set', 129.00, 'https://hips.hearstapps.com/vader-prod.s3.amazonaws.com/1698183149-w2000-q60-1-653837e3bbf3f.jpg?crop=1.00xw:0.751xh;0,0.0841xh&resize=980:')">Add
+                        to Cart</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3 class="footer-logo">ShopEase</h3>
+                <p>Your trusted online store for quality products.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="Index.html">Home</a></li>
+                    <li><a href="Shop.html">Shop</a></li>
+                    <li><a href="#">Admin</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 ShopEase. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- SHARED GLOBAL COMPONENTS -->
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <span class="close-cart" onclick="toggleCart()">&times;</span>
+        </div>
+        <div id="cart-items" class="cart-items">
+            <p class="empty-msg">Your cart is empty.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total-price">£0.00</span>
+            </div>
+            <button class="checkout-btn" onclick="openCheckout()">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Wishlist Notification -->
+    <div id="wishlist-toast" class="wishlist-toast">Item added to wishlist!</div>
+
+    <!-- Auth Modal -->
+    <div id="auth-modal" class="auth-modal">
+        <div class="auth-container">
+            <span class="close-auth" onclick="closeAuthModal()">&times;</span>
+            <div id="auth-progress-container" class="progress-container" style="display: none;">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <div class="progress-steps">
+                    <span class="step-dot active">1</span>
+                    <span class="step-dot">2</span>
+                </div>
+            </div>
+
+            <div id="login-form-container">
+                <h2>Login</h2>
+                <form id="login-form" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="login-email" placeholder="name@example.com" autocomplete="email"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="login-password" placeholder="••••••••"
+                            autocomplete="current-password" required>
+                    </div>
+                    <button type="submit" class="auth-btn">Sign In</button>
+                    <p class="auth-switch">New to ShopEase? <a href="#" onclick="toggleAuthForms('register')">Create
+                            an Account</a></p>
+                </form>
+            </div>
+
+            <div id="register-form-container" style="display: none;">
+                <div id="reg-step-1">
+                    <h2>Account Details</h2>
+                    <form onsubmit="nextRegStep(event)">
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" id="reg-email" placeholder="name@example.com" autocomplete="email"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="reg-password" placeholder="Min. 8 characters"
+                                autocomplete="new-password" required minlength="8">
+                        </div>
+                        <button type="submit" class="auth-btn">Next Step</button>
+                    </form>
+                </div>
+
+                <div id="reg-step-2" style="display: none;">
+                    <h2>Complete Profile</h2>
+                    <form onsubmit="handleRegister(event)">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="reg-name" placeholder="John Doe" autocomplete="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number (Optional)</label>
+                            <input type="tel" id="reg-phone" placeholder="+44 123 456 7890">
+                        </div>
+                        <div class="auth-buttons-row">
+                            <button type="button" class="btn-back" onclick="prevRegStep()">Back</button>
+                            <button type="submit" class="auth-btn">Create Account</button>
+                        </div>
+                    </form>
+                </div>
+                <p class="auth-switch">Already have an account? <a href="#" onclick="toggleAuthForms('login')">Sign
+                        In</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success & Loader -->
+    <div id="success-popup" class="success-popup">
+        <div class="success-content">
+            <div class="success-icon">✓</div>
+            <h3 id="success-msg">Account Created!</h3>
+        </div>
+    </div>
+
+    <div id="global-loader" class="loader-overlay">
+        <div class="loader"></div>
+        <p>Processing...</p>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="auth-modal">
+        <div class="auth-container checkout-container">
+            <span class="close-auth" onclick="closeCheckout()">&times;</span>
+            <div id="checkout-steps-container">
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="checkout-progress-fill"></div>
+                    </div>
+                    <div class="progress-labels">
+                        <span>Shipping</span>
+                        <span>Payment</span>
+                    </div>
+                </div>
+
+                <!-- Step 1: Shipping -->
+                <div id="checkout-step-1">
+                    <h2>Shipping Details</h2>
+                    <form onsubmit="nextCheckoutStep(event)">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="ship-name" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Address</label>
+                            <input type="text" id="ship-address" placeholder="123 Street Name" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>City</label>
+                                <input type="text" id="ship-city" placeholder="London" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Postcode</label>
+                                <input type="text" id="ship-post" placeholder="NW1 1AA" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="auth-btn">Next: Payment</button>
+                    </form>
+                </div>
+
+                <!-- Step 2: Payment -->
+                <div id="checkout-step-2" style="display: none;">
+                    <h2>Payment Details</h2>
+                    <form onsubmit="handlePayment(event)">
+                        <div class="form-group">
+                            <label>Cardholder Name</label>
+                            <input type="text" id="card-name" placeholder="JOHN DOE" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Card Number</label>
+                            <input type="text" id="card-num" placeholder="0000 0000 0000 0000" maxlength="19" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Expiry Date</label>
+                                <input type="text" id="card-exp" placeholder="MM/YY" maxlength="5" required>
+                            </div>
+                            <div class="form-group">
+                                <label>CVV</label>
+                                <input type="text" id="card-cvv" placeholder="123" maxlength="3" required>
+                            </div>
+                        </div>
+                        <div class="order-summary-box">
+                            <div class="total-row">
+                                <span>Order Total:</span>
+                                <span id="checkout-total">£0.00</span>
+                            </div>
+                        </div>
+                        <div class="auth-buttons-row">
+                            <button type="button" class="btn-back" onclick="prevCheckoutStep()">Back</button>
+                            <button type="submit" class="auth-btn">Pay Now</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

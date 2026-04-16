@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Experience | HubMart</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="premium-common.css">
+    <script src="hubmart-shared.js"></script>
+    <style>
+        .cx-shell {
+            padding: 36px 0 72px;
+        }
+
+        .cx-hero {
+            position: relative;
+            overflow: hidden;
+            border-radius: 28px;
+            padding: 56px;
+            margin-bottom: 28px;
+            background:
+                linear-gradient(135deg, rgba(15, 23, 42, 0.86) 0%, rgba(29, 78, 216, 0.72) 55%, rgba(15, 23, 42, 0.52) 100%),
+                url('https://www.syte.ai/wp-content/uploads/2021/04/happy-woman-shopping-online-at-home-3769747.jpg') center/cover no-repeat;
+            color: #fff;
+            box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18);
+        }
+
+        .cx-hero::before {
+            content: "";
+            position: absolute;
+            inset: auto -80px -120px auto;
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .cx-hero h1 {
+            position: relative;
+            font-size: 3rem;
+            line-height: 1.05;
+            margin-bottom: 16px;
+            max-width: 700px;
+        }
+
+        .cx-hero p {
+            position: relative;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            max-width: 760px;
+            color: rgba(255, 255, 255, 0.88);
+        }
+
+        .cx-highlights {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+            margin-top: 28px;
+            position: relative;
+        }
+
+        .cx-stat {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 18px;
+            padding: 20px;
+            backdrop-filter: blur(8px);
+        }
+
+        .cx-stat strong {
+            display: block;
+            font-size: 1.8rem;
+            margin-bottom: 6px;
+        }
+
+        .cx-section {
+            background: #fff;
+            border-radius: 24px;
+            padding: 32px;
+            box-shadow: 0 16px 36px rgba(15, 23, 42, 0.08);
+        }
+
+        .cx-section + .cx-section {
+            margin-top: 24px;
+        }
+
+        .cx-section-title {
+            font-size: 1.8rem;
+            color: #0f172a;
+            margin-bottom: 12px;
+        }
+
+        .cx-section-intro {
+            color: #475569;
+            line-height: 1.7;
+            margin-bottom: 24px;
+            max-width: 760px;
+        }
+
+        .cx-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .cx-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 24px;
+            background: linear-gradient(180deg, #fff 0%, #f8fbff 100%);
+        }
+
+        .cx-card i {
+            width: 22px;
+            height: 22px;
+            color: #1d4ed8;
+            margin-bottom: 14px;
+        }
+
+        .cx-card h2 {
+            font-size: 1.2rem;
+            color: #0f172a;
+            margin-bottom: 10px;
+        }
+
+        .cx-card p {
+            color: #475569;
+            line-height: 1.7;
+        }
+
+        .cx-timeline {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .cx-step {
+            padding: 22px;
+            border-radius: 18px;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+        }
+
+        .cx-step span {
+            display: inline-flex;
+            width: 34px;
+            height: 34px;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #1d4ed8;
+            color: #fff;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .cx-step h3 {
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+
+        .cx-step p {
+            color: #475569;
+            line-height: 1.6;
+        }
+
+        .cx-premium-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 22px;
+        }
+
+        .cx-feature-panel {
+            border-radius: 22px;
+            padding: 28px;
+            background: linear-gradient(145deg, #0f172a 0%, #1e3a8a 100%);
+            color: #fff;
+            box-shadow: 0 20px 50px rgba(15, 23, 42, 0.16);
+        }
+
+        .cx-feature-panel h3,
+        .cx-side-panel h3,
+        .cx-voice-card h3,
+        .cx-cta h2 {
+            margin-bottom: 14px;
+        }
+
+        .cx-feature-list {
+            display: grid;
+            gap: 14px;
+            margin-top: 20px;
+        }
+
+        .cx-feature-item {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            padding: 14px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .cx-feature-item:first-child {
+            border-top: 0;
+            padding-top: 0;
+        }
+
+        .cx-feature-item i {
+            width: 20px;
+            height: 20px;
+            color: #93c5fd;
+            flex-shrink: 0;
+            margin-top: 3px;
+        }
+
+        .cx-feature-item p,
+        .cx-feature-panel p {
+            color: rgba(255, 255, 255, 0.82);
+            line-height: 1.7;
+        }
+
+        .cx-side-panel {
+            border: 1px solid #e2e8f0;
+            border-radius: 22px;
+            padding: 28px;
+            background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+        }
+
+        .cx-mini-stats {
+            display: grid;
+            gap: 14px;
+            margin-top: 18px;
+        }
+
+        .cx-mini-stat {
+            padding: 16px 18px;
+            border-radius: 16px;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+        }
+
+        .cx-mini-stat strong {
+            display: block;
+            font-size: 1.35rem;
+            color: #0f172a;
+            margin-bottom: 4px;
+        }
+
+        .cx-voice-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .cx-voice-card {
+            padding: 24px;
+            border-radius: 20px;
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+        }
+
+        .cx-voice-card p {
+            color: #475569;
+            line-height: 1.75;
+            margin-bottom: 18px;
+        }
+
+        .cx-voice-meta {
+            color: #0f172a;
+            font-weight: 600;
+        }
+
+        .cx-voice-meta span {
+            display: block;
+            color: #64748b;
+            font-weight: 500;
+            margin-top: 4px;
+        }
+
+        .cx-cta {
+            position: relative;
+            overflow: hidden;
+            border-radius: 24px;
+            padding: 36px;
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 45%, #ffffff 100%);
+            border: 1px solid #bfdbfe;
+        }
+
+        .cx-cta::after {
+            content: "";
+            position: absolute;
+            right: -60px;
+            top: -40px;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background: rgba(29, 78, 216, 0.08);
+        }
+
+        .cx-cta p {
+            max-width: 720px;
+            color: #475569;
+            line-height: 1.75;
+            margin-bottom: 22px;
+            position: relative;
+        }
+
+        .cx-cta-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            position: relative;
+        }
+
+        .cx-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 18px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .cx-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .cx-btn-primary {
+            background: #1d4ed8;
+            color: #fff;
+            box-shadow: 0 14px 28px rgba(29, 78, 216, 0.22);
+        }
+
+        .cx-btn-secondary {
+            background: #fff;
+            color: #0f172a;
+            border: 1px solid #cbd5e1;
+        }
+
+        .cx-service-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .cx-service-card {
+            padding: 24px;
+            border-radius: 20px;
+            background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+            border: 1px solid #dbeafe;
+        }
+
+        .cx-service-card i {
+            width: 22px;
+            height: 22px;
+            color: #1d4ed8;
+            margin-bottom: 14px;
+        }
+
+        .cx-service-card h3 {
+            margin-bottom: 10px;
+            color: #0f172a;
+        }
+
+        .cx-service-card p {
+            color: #475569;
+            line-height: 1.7;
+        }
+
+        .cx-guarantee-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .cx-guarantee {
+            padding: 20px;
+            border-radius: 18px;
+            background: #0f172a;
+            color: #fff;
+        }
+
+        .cx-guarantee i {
+            width: 20px;
+            height: 20px;
+            color: #93c5fd;
+            margin-bottom: 12px;
+        }
+
+        .cx-guarantee h3 {
+            margin-bottom: 8px;
+            font-size: 1.05rem;
+        }
+
+        .cx-guarantee p {
+            color: rgba(255, 255, 255, 0.78);
+            line-height: 1.65;
+            font-size: 0.96rem;
+        }
+
+        .cx-faq {
+            display: grid;
+            gap: 14px;
+        }
+
+        .cx-faq-item {
+            border: 1px solid #dbeafe;
+            border-radius: 18px;
+            background: #fff;
+            overflow: hidden;
+        }
+
+        .cx-faq-question {
+            width: 100%;
+            border: 0;
+            background: transparent;
+            padding: 18px 20px;
+            font: inherit;
+            font-weight: 700;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .cx-faq-question i {
+            width: 18px;
+            height: 18px;
+            color: #1d4ed8;
+            transition: transform 0.2s ease;
+        }
+
+        .cx-faq-item.active .cx-faq-question i {
+            transform: rotate(180deg);
+        }
+
+        .cx-faq-answer {
+            display: none;
+            padding: 0 20px 18px;
+            color: #475569;
+            line-height: 1.75;
+        }
+
+        .cx-faq-item.active .cx-faq-answer {
+            display: block;
+        }
+
+        .cx-command-center {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 22px;
+        }
+
+        .cx-command-panel {
+            border-radius: 24px;
+            padding: 28px;
+            background: linear-gradient(145deg, #081225 0%, #102a56 100%);
+            color: #fff;
+            box-shadow: 0 20px 48px rgba(8, 18, 37, 0.2);
+        }
+
+        .cx-status-list {
+            display: grid;
+            gap: 14px;
+            margin-top: 20px;
+        }
+
+        .cx-status-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 16px 18px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .cx-status-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .cx-status-meta i {
+            width: 20px;
+            height: 20px;
+            color: #93c5fd;
+        }
+
+        .cx-status-label strong {
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        .cx-status-label span,
+        .cx-panel-copy,
+        .cx-metric-card p {
+            color: rgba(255, 255, 255, 0.78);
+            line-height: 1.6;
+        }
+
+        .cx-pill {
+            padding: 8px 12px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .cx-pill-live {
+            background: rgba(34, 197, 94, 0.16);
+            color: #86efac;
+        }
+
+        .cx-pill-watch {
+            background: rgba(251, 191, 36, 0.16);
+            color: #fde68a;
+        }
+
+        .cx-metrics-grid {
+            display: grid;
+            gap: 16px;
+        }
+
+        .cx-metric-card {
+            padding: 22px;
+            border-radius: 20px;
+            background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+            border: 1px solid #dbeafe;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+        }
+
+        .cx-metric-card strong {
+            display: block;
+            font-size: 2rem;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+
+        .cx-metric-card h3 {
+            margin-bottom: 8px;
+            color: #0f172a;
+        }
+
+        @media (max-width: 980px) {
+            .cx-highlights,
+            .cx-timeline,
+            .cx-guarantee-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .cx-grid,
+            .cx-premium-grid,
+            .cx-voice-grid,
+            .cx-service-grid,
+            .cx-command-center {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .cx-shell {
+                padding: 24px 0 48px;
+            }
+
+            .cx-hero {
+                padding: 32px 24px;
+            }
+
+            .cx-hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .cx-highlights,
+            .cx-timeline,
+            .cx-guarantee-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cx-section {
+                padding: 24px 18px;
+            }
+
+            .cx-cta {
+                padding: 26px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top-bar">
+        <div class="container top-bar-inner">
+            <div class="top-bar-left">
+                <span>The world's leading B2B e-commerce marketplace.</span>
+                <div class="ship-to-container" id="countrySelectorContainer">
+                    <div class="ship-to" id="countrySelector" onclick="toggleCountryDropdown(event)">
+                        <img id="currentFlag" src="https://flagcdn.com/w20/us.png" alt="US Flag" class="flag-icon">
+                        <span>Ship to: <strong id="currentCountry">United States / USD</strong></span>
+                        <i data-lucide="chevron-down" class="icon-w14"></i>
+                    </div>
+                    <div class="country-dropdown" id="countryDropdown">
+                        <div class="dropdown-header">Select Region & Currency</div>
+                        <div class="dropdown-list">
+                            <div class="dropdown-item" onclick="selectCountry('us', 'United States / USD')">
+                                <img src="https://flagcdn.com/w20/us.png" alt="US" class="flag-icon"> United States
+                                (USD)
+                            </div>
+                            <div class="dropdown-item" onclick="selectCountry('gb', 'United Kingdom / GBP')">
+                                <img src="https://flagcdn.com/w20/gb.png" alt="UK" class="flag-icon"> United Kingdom
+                                (GBP)
+                            </div>
+                            <div class="dropdown-item" onclick="selectCountry('eu', 'European Union / EUR')">
+                                <img src="https://flagcdn.com/w20/eu.png" alt="EU" class="flag-icon"> European Union
+                                (EUR)
+                            </div>
+                            <div class="dropdown-item" onclick="selectCountry('ca', 'Canada / CAD')">
+                                <img src="https://flagcdn.com/w20/ca.png" alt="Canada" class="flag-icon"> Canada (CAD)
+                            </div>
+                            <div class="dropdown-item" onclick="selectCountry('au', 'Australia / AUD')">
+                                <img src="https://flagcdn.com/w20/au.png" alt="Australia" class="flag-icon"> Australia
+                                (AUD)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="top-links">
+                <a href="#" onclick="openHelp()">Help Center</a>
+                <a href="#" onclick="openAuth('login')">Log In</a>
+                <a href="#" onclick="openAuth('signup')">Sign Up</a>
+                <a href="#" onclick="openOrders()">My Orders</a>
+                <a href="#" onclick="openMessages()">Messages</a>
+            </div>
+        </div>
+    </div>
+
+    <header class="main-header">
+        <div class="container header-inner">
+            <a href="Index.html" class="logo">Hub<span>Mart</span></a>
+
+            <div class="search-section">
+                <input type="text" class="search-input" id="searchInput" placeholder="What are you looking for today?">
+                <button class="search-btn" id="searchBtn">
+                    <i data-lucide="search" class="icon-w20"></i>
+                    Search
+                </button>
+                <div class="search-results-dropdown" id="searchResults"></div>
+            </div>
+
+            <div class="header-tools">
+                <a href="#" class="tool-item" onclick="openAuth()">
+                    <i data-lucide="user"></i>
+                    <span>Sign In</span>
+                </a>
+                <a href="#" class="tool-item" onclick="openMessages()">
+                    <i data-lucide="mail"></i>
+                    <span>Messages</span>
+                </a>
+                <a href="#" class="tool-item" id="cartTrigger">
+                    <i data-lucide="shopping-cart"></i>
+                    <span>Cart</span>
+                    <span class="cart-counter-badge" id="cartCounter">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <nav class="nav-bottom">
+        <div class="container nav-bottom-inner">
+            <div class="all-cats">
+                <i data-lucide="menu" class="icon-w18"></i>
+                All Categories
+            </div>
+            <ul class="nav-list">
+                <li><a href="Index.html">Home</a></li>
+                <li><a href="ready-to-ship.html">Ready to Ship</a></li>
+                <li><a href="Todays deals.html">Today's Deals</a></li>
+                <li><a href="New arrival.html">New Arrivals</a></li>
+                <li><a href="Customer experience.html" class="active">Customer Service</a></li>
+                <li><a href="gift-cards.html">Gift Cards</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container cx-shell">
+        <section class="cx-hero">
+            <h1>Customer Experience That Builds Trust Across Every Order</h1>
+            <p>
+                HubMart's customer experience is designed around clarity, speed, and confidence. From discovery and
+                checkout to shipping updates and support, every step should feel predictable and professional.
+            </p>
+            <div class="cx-highlights">
+                <div class="cx-stat">
+                    <strong>24/7</strong>
+                    <span>support visibility across key channels</span>
+                </div>
+                <div class="cx-stat">
+                    <strong>Fast</strong>
+                    <span>search and browsing paths for high-intent buyers</span>
+                </div>
+                <div class="cx-stat">
+                    <strong>Clear</strong>
+                    <span>order, payment, and delivery communication</span>
+                </div>
+                <div class="cx-stat">
+                    <strong>Trusted</strong>
+                    <span>post-purchase care that improves retention</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="cx-section">
+            <h2 class="cx-section-title">What Customers Expect</h2>
+            <p class="cx-section-intro">
+                Strong customer experience is not only support after a purchase. It includes how easy the platform is
+                to use, how transparent the process feels, and how quickly problems are resolved.
+            </p>
+            <div class="cx-grid">
+                <article class="cx-card">
+                    <i data-lucide="sparkles"></i>
+                    <h2>Simple Product Discovery</h2>
+                    <p>Relevant search, intuitive navigation, and strong product content reduce confusion and shorten the path to purchase.</p>
+                </article>
+                <article class="cx-card">
+                    <i data-lucide="shield-check"></i>
+                    <h2>Confidence at Checkout</h2>
+                    <p>Clear pricing, transparent shipping details, and secure payment signals help customers commit without hesitation.</p>
+                </article>
+                <article class="cx-card">
+                    <i data-lucide="truck"></i>
+                    <h2>Delivery Transparency</h2>
+                    <p>Timely tracking updates and realistic fulfillment expectations prevent frustration after the order is placed.</p>
+                </article>
+                <article class="cx-card">
+                    <i data-lucide="message-square-more"></i>
+                    <h2>Helpful Support</h2>
+                    <p>Accessible support and fast issue handling turn a problem moment into a trust-building moment.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="cx-section">
+            <h2 class="cx-section-title">Customer Journey</h2>
+            <p class="cx-section-intro">
+                The experience should stay strong across the entire lifecycle, not only on the homepage.
+            </p>
+            <div class="cx-timeline">
+                <div class="cx-step">
+                    <span>1</span>
+                    <h3>Discover</h3>
+                    <p>Customers find relevant products quickly through search, categories, and promotions.</p>
+                </div>
+                <div class="cx-step">
+                    <span>2</span>
+                    <h3>Decide</h3>
+                    <p>They compare options, review product details, and understand value without friction.</p>
+                </div>
+                <div class="cx-step">
+                    <span>3</span>
+                    <h3>Purchase</h3>
+                    <p>Checkout feels secure, fast, and transparent with no hidden surprises.</p>
+                </div>
+                <div class="cx-step">
+                    <span>4</span>
+                    <h3>Return</h3>
+                    <p>Post-purchase communication and reliable support increase satisfaction and repeat visits.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="cx-section">
+            <h2 class="cx-section-title">Premium Experience Layer</h2>
+            <p class="cx-section-intro">
+                Premium customer experience comes from proactive service, not just reactive support. These features
+                turn a standard transaction into a stronger long-term relationship.
+            </p>
+            <div class="cx-premium-grid">
+                <div class="cx-feature-panel">
+                    <h3>White-Glove Service Capabilities</h3>
+                    <p>
+                        High-value customers expect speed, certainty, and personalization. A premium experience stack
+                        reduces effort while increasing confidence across every touchpoint.
+                    </p>
+                    <div class="cx-feature-list">
+                        <div class="cx-feature-item">
+                            <i data-lucide="gem"></i>
+                            <div>
+                                <strong>Priority Resolution</strong>
+                                <p>Escalated support paths and faster turnaround for payment, shipping, and returns issues.</p>
+                            </div>
+                        </div>
+                        <div class="cx-feature-item">
+                            <i data-lucide="badge-check"></i>
+                            <div>
+                                <strong>Verified Quality Assurance</strong>
+                                <p>More visible trust signals around suppliers, products, and transaction safety.</p>
+                            </div>
+                        </div>
+                        <div class="cx-feature-item">
+                            <i data-lucide="bot"></i>
+                            <div>
+                                <strong>Smart Assistance</strong>
+                                <p>AI-guided recommendations, support routing, and faster help for common customer needs.</p>
+                            </div>
+                        </div>
+                        <div class="cx-feature-item">
+                            <i data-lucide="gift"></i>
+                            <div>
+                                <strong>Loyalty Rewards</strong>
+                                <p>Repeat-purchase benefits, exclusive offers, and tailored incentives for returning buyers.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <aside class="cx-side-panel">
+                    <h3>Signature Benefits</h3>
+                    <p class="cx-section-intro" style="margin-bottom: 0;">
+                        Premium programs should be visible, measurable, and easy for customers to understand.
+                    </p>
+                    <div class="cx-mini-stats">
+                        <div class="cx-mini-stat">
+                            <strong>Concierge Support</strong>
+                            <span>Dedicated assistance for sensitive or high-value orders.</span>
+                        </div>
+                        <div class="cx-mini-stat">
+                            <strong>VIP Delivery Updates</strong>
+                            <span>More proactive notifications before delays turn into complaints.</span>
+                        </div>
+                        <div class="cx-mini-stat">
+                            <strong>Premium Returns Flow</strong>
+                            <span>Simplified exchanges and transparent return decisions.</span>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <section class="cx-section">
+            <h2 class="cx-section-title">Customer Voice</h2>
+            <p class="cx-section-intro">
+                Premium brands do not only measure transactions. They listen for friction, praise, and repeat intent.
+            </p>
+            <div class="cx-voice-grid">
+                <article class="cx-voice-card">
+                    <h3>“Delivery updates felt proactive.”</h3>
+                    <p>
+                        I knew where my order was at each stage, and support answered before the issue became stressful.
+                    </p>
+                    <div class="cx-voice-meta">Amanda K.<span>Retail buyer</span></div>
+                </article>
+                <article class="cx-voice-card">
+                    <h3>“The platform felt easier to trust.”</h3>
+                    <p>
+                        The supplier details, payment clarity, and checkout flow gave me enough confidence to order faster.
+                    </p>
+                    <div class="cx-voice-meta">Daniel R.<span>Procurement manager</span></div>
+                </article>
+                <article class="cx-voice-card">
+                    <h3>“Support solved the issue quickly.”</h3>
+                    <p>
+                        What stood out was the speed of resolution. I did not have to repeat my problem across multiple steps.
+                    </p>
+                    <div class="cx-voice-meta">Priya S.<span>Returning customer</span></div>
+                </article>
+            </div>
+        </section>
+
+        <section class="cx-section">
+            <h2 class="cx-section-title">Premium Support Channels</h2>
+            <p class="cx-section-intro">
+                Customers expect to move across channels without losing context. Premium service keeps the conversation connected.
+            </p>
+            <div class="cx-service-grid">
+                <article class="cx-service-card">
+                    <i data-lucide="messages-square"></i>
+                    <h3>Live Messaging</h3>
+                    <p>Fast chat assistance for product, payment, and delivery questions with less waiting and less repetition.</p>
+                </article>
+                <article class="cx-service-card">
+                    <i data-lucide="phone-call"></i>
+                    <h3>Priority Callbacks</h3>
+                    <p>Escalation paths for urgent customer issues where speed and human clarity matter most.</p>
+                </article>
+                <article class="cx-service-card">
+                    <i data-lucide="mail-check"></i>
+                    <h3>Follow-Up Email Care</h3>
+                    <p>Structured updates after purchases, exceptions, and resolutions so customers always know the next step.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="cx-section">
+            <h2 class="cx-section-title">Trust and Assurance</h2>
+            <p class="cx-section-intro">
+                Premium experience is reinforced when buyers can clearly see the guarantees behind the platform.
+            </p>
+            <div class="cx-guarantee-grid">
+                <div class="cx-guarantee">
+                    <i data-lucide="shield"></i>
+                    <h3>Secure Payments</h3>
+                    <p>Clear transaction protection messaging reduces anxiety at checkout.</p>
+                </div>
+                <div class="cx-guarantee">
+                    <i data-lucide="package-check"></i>
+                    <h3>Order Accuracy</h3>
+                    <p>Better confirmation and fulfillment visibility lowers post-purchase confusion.</p>
+                </div>
+                <div class="cx-guarantee">
+                    <i data-lucide="rotate-ccw"></i>
+                    <h3>Transparent Returns</h3>
+                    <p>Simple return rules make the brand feel fair and dependable.</p>
+                </div>
+                <div class="cx-guarantee">
+                    <i data-lucide="star"></i>
+                    <h3>Verified Reviews</h3>
+                    <p>Authentic feedback gives customers confidence before they commit.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="cx-section">
+            <h2 class="cx-section-title">Service Command Center</h2>
+            <p class="cx-section-intro">
+                A premium customer journey should feel monitored, proactive, and well managed. This operational layer makes service quality visible.
+            </p>
+            <div class="cx-command-center">
+                <div class="cx-command-panel">
+                    <h3>Live Experience Monitoring</h3>
+                    <p class="cx-panel-copy">
+                        Key service flows are tracked continuously so support teams can spot friction before it becomes a complaint.
+                    </p>
+                    <div class="cx-status-list">
+                        <div class="cx-status-item">
+                            <div class="cx-status-meta">
+                                <i data-lucide="messages-square"></i>
+                                <div class="cx-status-label">
+                                    <strong>Support Queue Health</strong>
+                                    <span>Average response time remains within premium SLA.</span>
+                                </div>
+                            </div>
+                            <span class="cx-pill cx-pill-live">Stable</span>
+                        </div>
+                        <div class="cx-status-item">
+                            <div class="cx-status-meta">
+                                <i data-lucide="truck"></i>
+                                <div class="cx-status-label">
+                                    <strong>Fulfillment Visibility</strong>
+                                    <span>Shipment communication is active across high-priority orders.</span>
+                                </div>
+                            </div>
+                            <span class="cx-pill cx-pill-live">Tracking</span>
+                        </div>
+                        <div class="cx-status-item">
+                            <div class="cx-status-meta">
+                                <i data-lucide="shield-alert"></i>
+                                <div class="cx-status-label">
+                                    <strong>Trust Signals</strong>
+                                    <span>Payment, review, and supplier confidence indicators are surfaced clearly.</span>
+                                </div>
+                            </div>
+                            <span class="cx-pill cx-pill-watch">Watching</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="cx-metrics-grid">
+                    <article class="cx-metric-card">
+                        <strong>92%</strong>
+                        <h3>First-Contact Clarity</h3>
+                        <p>Customers receive enough information in the first response to move forward confidently.</p>
+                    </article>
+                    <article class="cx-metric-card">
+                        <strong>4.8/5</strong>
+                        <h3>Support Satisfaction</h3>
+                        <p>Service quality remains high when communication is timely, consistent, and human-centered.</p>
+                    </article>
+                    <article class="cx-metric-card">
+                        <strong>Real-Time</strong>
+                        <h3>Journey Alerts</h3>
+                        <p>Proactive notifications help teams intervene early when delays or confusion start to appear.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="cx-section">
+            <h2 class="cx-section-title">Frequently Asked Questions</h2>
+            <p class="cx-section-intro">
+                Strong self-service content helps customers solve simple issues immediately while reducing support friction.
+            </p>
+            <div class="cx-faq">
+                <div class="cx-faq-item active">
+                    <button class="cx-faq-question" type="button">
+                        How quickly can customers get help with urgent issues?
+                        <i data-lucide="chevron-down"></i>
+                    </button>
+                    <div class="cx-faq-answer">
+                        Premium support flows prioritize urgent order, payment, and delivery concerns so customers receive faster responses and clearer next steps.
+                    </div>
+                </div>
+                <div class="cx-faq-item">
+                    <button class="cx-faq-question" type="button">
+                        What makes the experience feel more premium?
+                        <i data-lucide="chevron-down"></i>
+                    </button>
+                    <div class="cx-faq-answer">
+                        Premium experience combines responsive support, personalized recommendations, proactive delivery communication, and easy-to-understand trust signals.
+                    </div>
+                </div>
+                <div class="cx-faq-item">
+                    <button class="cx-faq-question" type="button">
+                        Why do self-service tools matter?
+                        <i data-lucide="chevron-down"></i>
+                    </button>
+                    <div class="cx-faq-answer">
+                        Self-service FAQs, order tracking, and return guidance reduce wait time and let customers solve common issues without unnecessary effort.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cx-cta">
+            <h2>Build a More Premium Customer Journey</h2>
+            <p>
+                HubMart can strengthen loyalty through faster support, clearer fulfillment communication, smarter
+                personalization, and higher-trust service design. Premium experience is a system, not a single feature.
+            </p>
+            <div class="cx-cta-actions">
+                <a href="#" class="cx-btn cx-btn-primary" onclick="openHelp(); return false;">
+                    <i data-lucide="headset"></i>
+                    Contact Support
+                </a>
+                <a href="New arrival.html" class="cx-btn cx-btn-secondary">
+                    <i data-lucide="arrow-right"></i>
+                    Explore Featured Offers
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="mega-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col col-main">
+                    <a href="#" class="logo footer-logo">Hub<span>Mart</span></a>
+                    <p>Your ultimate destination for online shopping. Discover thousands of top-quality products at
+                        unbeatable prices.</p>
+                    <div class="social-links">
+                        <a href="#" title="Facebook"><i data-lucide="facebook"></i></a>
+                        <a href="#" title="Twitter"><i data-lucide="twitter"></i></a>
+                        <a href="#" title="LinkedIn"><i data-lucide="linkedin"></i></a>
+                        <a href="#" title="Instagram"><i data-lucide="instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Customer Care</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Track Order</a></li>
+                        <li><a href="#">Returns & Refunds</a></li>
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>About HubMart</h4>
+                    <ul>
+                        <li><a href="#">Our Story</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Shop With Us</h4>
+                    <ul>
+                        <li><a href="New arrival.html">New Arrivals</a></li>
+                        <li><a href="#">Best Sellers</a></li>
+                        <li><a href="#">Deal of the Day</a></li>
+                        <li><a href="gift-cards.html">Gift Cards</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col col-newsletter">
+                    <h4>Stay Updated</h4>
+                    <p>Receive weekly offers and style news directly in your inbox.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email address">
+                        <button type="submit">Subscribe</button>
+                    </form>
+                    <div class="payment-methods">
+                        <p>Secure Payments via</p>
+                        <div class="payment-icons">
+                            <i data-lucide="credit-card" title="Visa"></i>
+                            <i data-lucide="shield-check" title="Secure Payment"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 HubMart. All rights reserved. | The Joy of Shopping.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('.main-header');
+            if (header) {
+                if (window.scrollY > 40) {
+                    header.classList.add('sticky');
+                } else {
+                    header.classList.remove('sticky');
+                }
+            }
+        });
+
+        const searchInput = document.getElementById('searchInput');
+        const searchResults = document.getElementById('searchResults');
+
+        if (searchInput) {
+            searchInput.addEventListener('input', (e) => {
+                const query = e.target.value.toLowerCase().trim();
+                if (query.length < 1) {
+                    searchResults.classList.remove('active');
+                    return;
+                }
+
+                searchResults.innerHTML = `
+                    <div class="search-result-item" style="padding: 12px; cursor: pointer; border-bottom: 1px solid rgba(0,0,0,0.05);" onclick="location.href='Todays deals.html?q=${encodeURIComponent(query)}'">
+                        <div style="display:flex; align-items:center; gap:12px;">
+                            <i data-lucide="search" style="width:16px; opacity:0.6;"></i>
+                            <span>Search for "<strong>${query}</strong>" in All Categories</span>
+                        </div>
+                    </div>
+                `;
+
+                if (window.lucide) {
+                    lucide.createIcons();
+                }
+
+                searchResults.classList.add('active');
+            });
+        }
+
+        document.querySelectorAll('.cx-faq-question').forEach((button) => {
+            button.addEventListener('click', () => {
+                button.parentElement.classList.toggle('active');
+            });
+        });
+
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+    </script>
+
+</body>
+
+</html>

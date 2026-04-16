@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Home Improvement & Lighting - ShopEase</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="global.css">
+    <link rel="stylesheet" href="category.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <script>
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+    </script>
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <a href="Index.html">ShopEase</a>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="Index.html">Home</a></li>
+                <li><a href="Shop.html" class="active">Shop</a></li>
+                <li><a href="#">Categories</a></li>
+                <li><a href="#">Deals</a></li>
+                <li><a href="#">Admin</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+            <div class="nav-icons">
+                <div class="cart" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cart-count">0</span>
+                </div>
+                <div class="account-wrapper" onclick="handleAccountClick()">
+                    <div class="account">
+                        <i class="fas fa-user"></i>
+                        <span id="nav-user-name" class="nav-user-name"></span>
+                    </div>
+                </div>
+                <div class="menu-toggle" onclick="toggleMenu()">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="category-nav-container">
+        <div class="all-categories-btn">
+            <i class="fas fa-bars"></i>
+            <span>All Categories</span>
+        </div>
+        <nav class="cat-links">
+            <a href="superdeals.html" class="cat-link special">SuperDeals</a>
+            <a href="business.html" class="cat-link">AliExpress Business</a>
+            <a href="home-lighting.html" class="cat-link active-cat">Home Improvement & Lighting</a>
+            <a href="lingerie.html" class="cat-link">Lingerie & Loungewear</a>
+            <a href="#" class="cat-link">More <i class="fas fa-chevron-down" style="font-size: 10px;"></i></a>
+        </nav>
+    </div>
+
+    <main>
+        <!-- Hero Banner -->
+        <section class="shop-hero"
+            style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); min-height: 380px;">
+            <div class="hero-text-content">
+                <span
+                    style="background: rgba(255,153,0,0.2); color: #ff9900; padding: 5px 15px; border-radius: 20px; font-size: 12px; font-weight: 600; display: inline-block; margin-bottom: 15px;">
+                    <i class="fas fa-bolt"></i> UP TO 70% OFF
+                </span>
+                <h1 style="color: #fff; font-size: 42px; line-height: 1.2;">Home Improvement<br>& Smart Lighting</h1>
+                <p style="color: rgba(255,255,255,0.7); font-size: 16px; margin-top: 10px;">Transform your space with
+                    smart solutions & premium tools</p>
+                <div style="display: flex; gap: 15px; margin-top: 25px;">
+                    <a href="#products" class="hero-shop-btn"
+                        style="background: #ff9900; color: #fff; padding: 12px 30px; border-radius: 25px; text-decoration: none; font-weight: 600;">Shop
+                        Now</a>
+                    <a href="#" class="hero-shop-btn"
+                        style="background: transparent; color: #fff; padding: 12px 30px; border-radius: 25px; text-decoration: none; font-weight: 600; border: 1px solid rgba(255,255,255,0.3);">View
+                        All</a>
+                </div>
+            </div>
+            <div class="hero-visual-content">
+                <img src="https://m.media-amazon.com/images/I/71Swqqe7XAL._AC_SL1500_.jpg" alt="Smart Home"
+                    class="overlap-img img-1" style="border-radius: 15px; box-shadow: 0 20px 60px rgba(0,0,0,0.4);">
+                <img src="https://m.media-amazon.com/images/I/61CbNR49YgL._AC_SL1500_.jpg" alt="LED Lighting"
+                    class="overlap-img img-2" style="border-radius: 15px; box-shadow: 0 20px 60px rgba(0,0,0,0.4);">
+            </div>
+        </section>
+
+        <!-- Sub-Category Quick Links -->
+        <section style="padding: 30px 5%; background: #fff;">
+            <div style="display: flex; gap: 20px; overflow-x: auto; scrollbar-width: none; padding-bottom: 10px;">
+                <div style="text-align: center; min-width: 100px; cursor: pointer;">
+                    <div
+                        style="width: 70px; height: 70px; background: #fff3e0; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 8px;">
+                        <i class="fas fa-lightbulb" style="font-size: 28px; color: #ff9900;"></i>
+                    </div>
+                    <span style="font-size: 12px; font-weight: 500; color: #333;">Smart Bulbs</span>
+                </div>
+                <div style="text-align: center; min-width: 100px; cursor: pointer;">
+                    <div
+                        style="width: 70px; height: 70px; background: #e3f2fd; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 8px;">
+                        <i class="fas fa-plug" style="font-size: 28px; color: #1976d2;"></i>
+                    </div>
+                    <span style="font-size: 12px; font-weight: 500; color: #333;">Smart Plugs</span>
+                </div>
+                <div style="text-align: center; min-width: 100px; cursor: pointer;">
+                    <div
+                        style="width: 70px; height: 70px; background: #e8f5e9; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 8px;">
+                        <i class="fas fa-tools" style="font-size: 28px; color: #388e3c;"></i>
+                    </div>
+                    <span style="font-size: 12px; font-weight: 500; color: #333;">Power Tools</span>
+                </div>
+                <div style="text-align: center; min-width: 100px; cursor: pointer;">
+                    <div
+                        style="width: 70px; height: 70px; background: #fce4ec; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 8px;">
+                        <i class="fas fa-paint-roller" style="font-size: 28px; color: #c62828;"></i>
+                    </div>
+                    <span style="font-size: 12px; font-weight: 500; color: #333;">Paint & Decor</span>
+                </div>
+                <div style="text-align: center; min-width: 100px; cursor: pointer;">
+                    <div
+                        style="width: 70px; height: 70px; background: #ede7f6; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 8px;">
+                        <i class="fas fa-shower" style="font-size: 28px; color: #5e35b1;"></i>
+                    </div>
+                    <span style="font-size: 12px; font-weight: 500; color: #333;">Bathroom</span>
+                </div>
+                <div style="text-align: center; min-width: 100px; cursor: pointer;">
+                    <div
+                        style="width: 70px; height: 70px; background: #e0f7fa; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 8px;">
+                        <i class="fas fa-door-open" style="font-size: 28px; color: #00838f;"></i>
+                    </div>
+                    <span style="font-size: 12px; font-weight: 500; color: #333;">Hardware</span>
+                </div>
+                <div style="text-align: center; min-width: 100px; cursor: pointer;">
+                    <div
+                        style="width: 70px; height: 70px; background: #fff8e1; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 8px;">
+                        <i class="fas fa-solar-panel" style="font-size: 28px; color: #f9a825;"></i>
+                    </div>
+                    <span style="font-size: 12px; font-weight: 500; color: #333;">Solar</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Grid -->
+        <section id="products" class="deals-section" style="padding: 40px 5%;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+                <h2 style="font-size: 24px; font-weight: 800;">Popular in Home & Lighting</h2>
+                <a href="#" style="color: #ff9900; text-decoration: none; font-weight: 600; font-size: 14px;">See All <i
+                        class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="deals-grid" style="grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px;">
+                <!-- Product 1 -->
+                <div class="deal-card product-card">
+                    <div class="deal-item-img-wrapper">
+                        <img src="https://m.media-amazon.com/images/I/71s3WuJIEhL._AC_SL1500_.jpg" class="deal-item-img"
+                            alt="Smart LED Strip">
+                        <span
+                            style="position: absolute; top: 10px; left: 10px; background: #ff4747; color: #fff; padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 600;">-65%</span>
+                    </div>
+                    <div class="deal-item-title">WiFi Smart LED Strip Lights 10M RGB</div>
+                    <div class="deal-item-price">GHS38.99</div>
+                    <div class="deal-item-original">GHS112.00</div>
+                    <div style="display: flex; align-items: center; gap: 5px; margin-top: 5px;">
+                        <div style="display: flex; color: #ffc107; font-size: 12px;">★★★★★</div>
+                        <span style="color: #999; font-size: 11px;">1,248 sold</span>
+                    </div>
+                    <button class="add-to-cart-btn"
+                        onclick="addToCart('WiFi Smart LED Strip 10M', 38.99, 'https://m.media-amazon.com/images/I/71s3WuJIEhL._AC_SL1500_.jpg')">Add
+                        to Cart</button>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="deal-card product-card">
+                    <div class="deal-item-img-wrapper">
+                        <img src="https://img.homelava.com/179692_0.jpg" class="deal-item-img"
+                            alt="Smart Ceiling Light">
+                        <span
+                            style="position: absolute; top: 10px; left: 10px; background: #ff4747; color: #fff; padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 600;">-52%</span>
+                    </div>
+                    <div class="deal-item-title">Modern LED Ceiling Light Flush Mount</div>
+                    <div class="deal-item-price">GHS89.50</div>
+                    <div class="deal-item-original">GHS185.00</div>
+                    <div style="display: flex; align-items: center; gap: 5px; margin-top: 5px;">
+                        <div style="display: flex; color: #ffc107; font-size: 12px;">★★★★☆</div>
+                        <span style="color: #999; font-size: 11px;">876 sold</span>
+                    </div>
+                    <button class="add-to-cart-btn"
+                        onclick="addToCart('LED Ceiling Light', 89.50, 'https://img.homelava.com/179692_0.jpg')">Add
+                        to Cart</button>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="deal-card product-card">
+                    <div class="deal-item-img-wrapper">
+                        <img src="https://i5.walmartimages.com/asr/c73bdbe1-d4f6-4b3c-91ec-d8c05cc96e58.23ec1a66d78905a0497b0dda0ba79ce2.jpeg"
+                            class="deal-item-img" alt="Smart Plug">
+                        <span
+                            style="position: absolute; top: 10px; left: 10px; background: #ff4747; color: #fff; padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 600;">-40%</span>
+                    </div>
+                    <div class="deal-item-title">WiFi Smart Plug Socket Remote Control</div>
+                    <div class="deal-item-price">GHS22.00</div>
+                    <div class="deal-item-original">GHS37.00</div>
+                    <div style="display: flex; align-items: center; gap: 5px; margin-top: 5px;">
+                        <div style="display: flex; color: #ffc107; font-size: 12px;">★★★★★</div>
+                        <span style="color: #999; font-size: 11px;">3,092 sold</span>
+                    </div>
+                    <button class="add-to-cart-btn"
+                        onclick="addToCart('WiFi Smart Plug', 22.00, 'https://i5.walmartimages.com/asr/c73bdbe1-d4f6-4b3c-91ec-d8c05cc96e58.23ec1a66d78905a0497b0dda0ba79ce2.jpeg')">Add
+                        to Cart</button>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="deal-card product-card">
+                    <div class="deal-item-img-wrapper">
+                        <img src="https://m.media-amazon.com/images/I/61gKFnbAYTL._AC_SX425_.jpg" class="deal-item-img"
+                            alt="Cordless Drill">
+                        <span
+                            style="position: absolute; top: 10px; left: 10px; background: #ff4747; color: #fff; padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 600;">-55%</span>
+                    </div>
+                    <div class="deal-item-title">21V Cordless Electric Drill Power Tool</div>
+                    <div class="deal-item-price">GHS74.32</div>
+                    <div class="deal-item-original">GHS165.00</div>
+                    <div style="display: flex; align-items: center; gap: 5px; margin-top: 5px;">
+                        <div style="display: flex; color: #ffc107; font-size: 12px;">★★★★☆</div>
+                        <span style="color: #999; font-size: 11px;">654 sold</span>
+                    </div>
+                    <button class="add-to-cart-btn"
+                        onclick="addToCart('Cordless Electric Drill', 74.32, 'https://m.media-amazon.com/images/I/61gKFnbAYTL._AC_SX425_.jpg')">Add
+                        to Cart</button>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="deal-card product-card">
+                    <div class="deal-item-img-wrapper">
+                        <img src="https://m.media-amazon.com/images/I/71SKASEhjJL._AC_SL1500_.jpg" class="deal-item-img"
+                            alt="Motion Sensor Light">
+                        <span
+                            style="position: absolute; top: 10px; left: 10px; background: #ff4747; color: #fff; padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 600;">-48%</span>
+                    </div>
+                    <div class="deal-item-title">Solar Motion Sensor Outdoor LED Light</div>
+                    <div class="deal-item-price">GHS29.99</div>
+                    <div class="deal-item-original">GHS58.00</div>
+                    <div style="display: flex; align-items: center; gap: 5px; margin-top: 5px;">
+                        <div style="display: flex; color: #ffc107; font-size: 12px;">★★★★★</div>
+                        <span style="color: #999; font-size: 11px;">2,341 sold</span>
+                    </div>
+                    <button class="add-to-cart-btn"
+                        onclick="addToCart('Solar Motion Sensor Light', 29.99, 'https://m.media-amazon.com/images/I/71SKASEhjJL._AC_SL1500_.jpg')">Add
+                        to Cart</button>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="deal-card product-card">
+                    <div class="deal-item-img-wrapper">
+                        <img src="https://www.superlightingled.com/images/led%20strip%20light/WiFi%20LED%20RGBW%208W%20E27%20Smart%20Bulb%20Wireless%20Magic%20Color%20Light%20Dimmable%20Lamp%20Remote%20Control%20By%20Phone%20iOS%20Android%20and%20Amazon%20Alexa.jpg"
+                            class="deal-item-img" alt="Smart Bulb">
+                        <span
+                            style="position: absolute; top: 10px; left: 10px; background: #ff4747; color: #fff; padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 600;">-60%</span>
+                    </div>
+                    <div class="deal-item-title">WiFi Smart Bulb E27 RGB+W Dimmable</div>
+                    <div class="deal-item-price">GHS12.50</div>
+                    <div class="deal-item-original">GHS31.00</div>
+                    <div style="display: flex; align-items: center; gap: 5px; margin-top: 5px;">
+                        <div style="display: flex; color: #ffc107; font-size: 12px;">★★★★★</div>
+                        <span style="color: #999; font-size: 11px;">5,812 sold</span>
+                    </div>
+                    <button class="add-to-cart-btn"
+                        onclick="addToCart('WiFi Smart Bulb E27', 12.50, 'https://www.superlightingled.com/images/led%20strip%20light/WiFi%20LED%20RGBW%208W%20E27%20Smart%20Bulb%20Wireless%20Magic%20Color%20Light%20Dimmable%20Lamp%20Remote%20Control%20By%20Phone%20iOS%20Android%20and%20Amazon%20Alexa.jpg')">Add
+                        to Cart</button>
+                </div>
+
+                <!-- Product 7 -->
+                <div class="deal-card product-card">
+                    <div class="deal-item-img-wrapper">
+                        <img src="https://m.media-amazon.com/images/I/61qRqybuQ+L._AC_SL1500_.jpg" class="deal-item-img"
+                            alt="Smart Lock">
+                        <span
+                            style="position: absolute; top: 10px; left: 10px; background: #ff4747; color: #fff; padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 600;">-35%</span>
+                    </div>
+                    <div class="deal-item-title">Fingerprint Smart Door Lock Keyless</div>
+                    <div class="deal-item-price">GHS156.00</div>
+                    <div class="deal-item-original">GHS240.00</div>
+                    <div style="display: flex; align-items: center; gap: 5px; margin-top: 5px;">
+                        <div style="display: flex; color: #ffc107; font-size: 12px;">★★★★☆</div>
+                        <span style="color: #999; font-size: 11px;">412 sold</span>
+                    </div>
+                    <button class="add-to-cart-btn"
+                        onclick="addToCart('Smart Door Lock', 156.00, 'https://m.media-amazon.com/images/I/61qRqybuQ+L._AC_SL1500_.jpg')">Add
+                        to Cart</button>
+                </div>
+
+                <!-- Product 8 -->
+                <div class="deal-card product-card">
+                    <div class="deal-item-img-wrapper">
+                        <img src="https://alexnld.com/wp-content/uploads/2018/12/72b51f9f-8945-4b6f-b3e0-9c3907548f6f.jpeg"
+                            class="deal-item-img" alt="Laser Level">
+                        <span
+                            style="position: absolute; top: 10px; left: 10px; background: #ff4747; color: #fff; padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 600;">-42%</span>
+                    </div>
+                    <div class="deal-item-title">Self-Leveling Laser Level 12 Lines</div>
+                    <div class="deal-item-price">GHS85.00</div>
+                    <div class="deal-item-original">GHS147.00</div>
+                    <div style="display: flex; align-items: center; gap: 5px; margin-top: 5px;">
+                        <div style="display: flex; color: #ffc107; font-size: 12px;">★★★★★</div>
+                        <span style="color: #999; font-size: 11px;">987 sold</span>
+                    </div>
+                    <button class="add-to-cart-btn"
+                        onclick="addToCart('Laser Level 12 Lines', 85.00, 'https://alexnld.com/wp-content/uploads/2018/12/72b51f9f-8945-4b6f-b3e0-9c3907548f6f.jpeg')">Add
+                        to Cart</button>
+                </div>
+
+                <!-- Product 9 -->
+                <div class="deal-card product-card">
+                    <div class="deal-item-img-wrapper">
+                        <img src="https://www.solar-tracker.org/images/diy-solar-tracker-project.jpg"
+                            class="deal-item-img" alt="Solar Tracker">
+                        <span
+                            style="position: absolute; top: 10px; left: 10px; background: #ff4747; color: #fff; padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 600;">-5%</span>
+                    </div>
+                    <div class="deal-item-title">UPGRADED! Solar Tracker DIY Kit</div>
+                    <div class="deal-item-price">GHS454.60</div>
+                    <div class="deal-item-original">GHS463.88</div>
+                    <div style="display: flex; align-items: center; gap: 5px; margin-top: 5px;">
+                        <div style="display: flex; color: #ffc107; font-size: 12px;">★★★★★</div>
+                        <span style="color: #999; font-size: 11px;">New</span>
+                    </div>
+                    <button class="add-to-cart-btn"
+                        onclick="addToCart('Solar Tracker DIY Kit', 454.60, 'https://www.solar-tracker.org/images/diy-solar-tracker-project.jpg')">Add
+                        to Cart</button>
+                </div>
+
+                <!-- Product 10 -->
+                <div class="deal-card product-card">
+                    <div class="deal-item-img-wrapper">
+                        <img src="https://m.media-amazon.com/images/I/51CR085sZXL._AC_.jpg" class="deal-item-img"
+                            alt="Strong Magnets">
+                        <span
+                            style="position: absolute; top: 10px; left: 10px; background: #ff4747; color: #fff; padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 600;">-52%</span>
+                    </div>
+                    <div class="deal-item-title">6x2 Small Round Strong Magnets Neodymium</div>
+                    <div class="deal-item-price">GHS133.75</div>
+                    <div class="deal-item-original">GHS278.55</div>
+                    <div style="display: flex; align-items: center; gap: 5px; margin-top: 5px;">
+                        <div style="display: flex; color: #ffc107; font-size: 12px;">★★★★☆</div>
+                        <span style="color: #999; font-size: 11px;">14 sold</span>
+                    </div>
+                    <button class="add-to-cart-btn"
+                        onclick="addToCart('6x2 Round Strong Magnets', 133.75, 'https://ae01.alicdn.com/kf/S3b8c8b8b8b8b4b4b8b8b8b8b8b8b8b8b/6x2mm-Small-Round-Strong-Magnet-Neodymium.jpg')">Add
+                        to Cart</button>
+                </div>
+
+                <!-- Product 11 -->
+                <div class="deal-card product-card">
+                    <div class="deal-item-img-wrapper">
+                        <img src="https://ae01.alicdn.com/kf/S6065-trinocular-microscope.jpg" class="deal-item-img"
+                            alt="Trinocular Microscope">
+                    </div>
+                    <div class="deal-item-title">YCS 6065X Trinocular Microscope Set A</div>
+                    <div class="deal-item-price">GHS2,842.74</div>
+                    <div style="display: flex; align-items: center; gap: 5px; margin-top: 5px;">
+                        <div style="display: flex; color: #ffc107; font-size: 12px;">★★★★★</div>
+                        <span style="color: #999; font-size: 11px;">1 sold</span>
+                    </div>
+                    <button class="add-to-cart-btn"
+                        onclick="addToCart('YCS 6065X Trinocular Microscope', 2842.74, 'https://ae01.alicdn.com/kf/S6065-trinocular-microscope.jpg')">Add
+                        to Cart</button>
+                </div>
+
+                <!-- Product 12 -->
+                <div class="deal-card product-card">
+                    <div class="deal-item-img-wrapper">
+                        <img src="https://ae01.alicdn.com/kf/Sdiy-knife-handle-material.jpg" class="deal-item-img"
+                            alt="DIY Knife Handle">
+                        <span
+                            style="position: absolute; top: 10px; left: 10px; background: #ff4747; color: #fff; padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 600;">-32%</span>
+                    </div>
+                    <div class="deal-item-title">2pcs DIY Knife Handle Material Slabs</div>
+                    <div class="deal-item-price">GHS160.89</div>
+                    <div class="deal-item-original">GHS236.53</div>
+                    <div style="display: flex; align-items: center; gap: 5px; margin-top: 5px;">
+                        <div style="display: flex; color: #ffc107; font-size: 12px;">★★★★½</div>
+                        <span style="color: #999; font-size: 11px;">86 sold</span>
+                    </div>
+                    <button class="add-to-cart-btn"
+                        onclick="addToCart('DIY Knife Handle Material', 160.89, 'https://ae01.alicdn.com/kf/Sdiy-knife-handle-material.jpg')">Add
+                        to Cart</button>
+                </div>
+
+                <!-- Product 13 -->
+                <div class="deal-card product-card">
+                    <div class="deal-item-img-wrapper">
+                        <img src="https://ae01.alicdn.com/kf/Shigh-current-blade-4pin-connector.jpg"
+                            class="deal-item-img" alt="Blade Connector">
+                        <span
+                            style="position: absolute; top: 10px; left: 10px; background: #ff4747; color: #fff; padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 600;">-15%</span>
+                    </div>
+                    <div class="deal-item-title">High Current Blade 4 Pin Battery Connector</div>
+                    <div class="deal-item-price">GHS5.04</div>
+                    <div class="deal-item-original">GHS6.00</div>
+                    <div style="display: flex; align-items: center; gap: 5px; margin-top: 5px;">
+                        <div style="display: flex; color: #ffc107; font-size: 12px;">★★★★½</div>
+                        <span style="color: #999; font-size: 11px;">131 sold</span>
+                    </div>
+                    <button class="add-to-cart-btn"
+                        onclick="addToCart('Blade 4 Pin Battery Connector', 5.04, 'https://ae01.alicdn.com/kf/Shigh-current-blade-4pin-connector.jpg')">Add
+                        to Cart</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3 class="footer-logo">ShopEase</h3>
+                <p>Your trusted online store for quality products.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="Index.html">Home</a></li>
+                    <li><a href="Shop.html">Shop</a></li>
+                    <li><a href="#">Admin</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 ShopEase. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- SHARED GLOBAL COMPONENTS -->
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <span class="close-cart" onclick="toggleCart()">&times;</span>
+        </div>
+        <div id="cart-items" class="cart-items">
+            <p class="empty-msg">Your cart is empty.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total-price">£0.00</span>
+            </div>
+            <button class="checkout-btn" onclick="openCheckout()">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Wishlist Notification -->
+    <div id="wishlist-toast" class="wishlist-toast">Item added to wishlist!</div>
+
+    <!-- Auth Modal -->
+    <div id="auth-modal" class="auth-modal">
+        <div class="auth-container">
+            <span class="close-auth" onclick="closeAuthModal()">&times;</span>
+            <div id="auth-progress-container" class="progress-container" style="display: none;">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <div class="progress-steps">
+                    <span class="step-dot active">1</span>
+                    <span class="step-dot">2</span>
+                </div>
+            </div>
+
+            <div id="login-form-container">
+                <h2>Login</h2>
+                <form id="login-form" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="login-email" placeholder="name@example.com" autocomplete="email"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="login-password" placeholder="••••••••"
+                            autocomplete="current-password" required>
+                    </div>
+                    <button type="submit" class="auth-btn">Sign In</button>
+                    <p class="auth-switch">New to ShopEase? <a href="#" onclick="toggleAuthForms('register')">Create
+                            an Account</a></p>
+                </form>
+            </div>
+
+            <div id="register-form-container" style="display: none;">
+                <div id="reg-step-1">
+                    <h2>Account Details</h2>
+                    <form onsubmit="nextRegStep(event)">
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" id="reg-email" placeholder="name@example.com" autocomplete="email"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="reg-password" placeholder="Min. 8 characters"
+                                autocomplete="new-password" required minlength="8">
+                        </div>
+                        <button type="submit" class="auth-btn">Next Step</button>
+                    </form>
+                </div>
+
+                <div id="reg-step-2" style="display: none;">
+                    <h2>Complete Profile</h2>
+                    <form onsubmit="handleRegister(event)">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="reg-name" placeholder="John Doe" autocomplete="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number (Optional)</label>
+                            <input type="tel" id="reg-phone" placeholder="+44 123 456 7890">
+                        </div>
+                        <div class="auth-buttons-row">
+                            <button type="button" class="btn-back" onclick="prevRegStep()">Back</button>
+                            <button type="submit" class="auth-btn">Create Account</button>
+                        </div>
+                    </form>
+                </div>
+                <p class="auth-switch">Already have an account? <a href="#" onclick="toggleAuthForms('login')">Sign
+                        In</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success & Loader -->
+    <div id="success-popup" class="success-popup">
+        <div class="success-content">
+            <div class="success-icon">✓</div>
+            <h3 id="success-msg">Account Created!</h3>
+        </div>
+    </div>
+
+    <div id="global-loader" class="loader-overlay">
+        <div class="loader"></div>
+        <p>Processing...</p>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="auth-modal">
+        <div class="auth-container checkout-container">
+            <span class="close-auth" onclick="closeCheckout()">&times;</span>
+            <div id="checkout-steps-container">
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="checkout-progress-fill"></div>
+                    </div>
+                    <div class="progress-labels">
+                        <span>Shipping</span>
+                        <span>Payment</span>
+                    </div>
+                </div>
+
+                <!-- Step 1: Shipping -->
+                <div id="checkout-step-1">
+                    <h2>Shipping Details</h2>
+                    <form onsubmit="nextCheckoutStep(event)">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="ship-name" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Address</label>
+                            <input type="text" id="ship-address" placeholder="123 Street Name" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>City</label>
+                                <input type="text" id="ship-city" placeholder="London" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Postcode</label>
+                                <input type="text" id="ship-post" placeholder="NW1 1AA" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="auth-btn">Next: Payment</button>
+                    </form>
+                </div>
+
+                <!-- Step 2: Payment -->
+                <div id="checkout-step-2" style="display: none;">
+                    <h2>Payment Details</h2>
+                    <form onsubmit="handlePayment(event)">
+                        <div class="form-group">
+                            <label>Cardholder Name</label>
+                            <input type="text" id="card-name" placeholder="JOHN DOE" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Card Number</label>
+                            <input type="text" id="card-num" placeholder="0000 0000 0000 0000" maxlength="19" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Expiry Date</label>
+                                <input type="text" id="card-exp" placeholder="MM/YY" maxlength="5" required>
+                            </div>
+                            <div class="form-group">
+                                <label>CVV</label>
+                                <input type="text" id="card-cvv" placeholder="123" maxlength="3" required>
+                            </div>
+                        </div>
+                        <div class="order-summary-box">
+                            <div class="total-row">
+                                <span>Order Total:</span>
+                                <span id="checkout-total">£0.00</span>
+                            </div>
+                        </div>
+                        <div class="auth-buttons-row">
+                            <button type="button" class="btn-back" onclick="prevCheckoutStep()">Back</button>
+                            <button type="submit" class="auth-btn">Pay Now</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

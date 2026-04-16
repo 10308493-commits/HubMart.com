@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Shop - ShopEase</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="global.css">
+    <link rel="stylesheet" href="shop.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <script>
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+    </script>
+</head>
+
+<body>
+
+    <header id="header">
+        <nav class="navbar">
+
+            <div class="logo">
+                <a href="Index.html">Shop<span>Ease</span></a>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="Index.html">Home</a></li>
+                <li class="shop-dropdown">
+                    <a href="Shop.html" class="active">Shop <i class="fas fa-chevron-down"
+                            style="font-size: 10px;"></i></a>
+                    <div class="dropdown-content">
+                        <a href="home-lighting.html">Lighting</a>
+                        <a href="lingerie.html">Fashion</a>
+                        <a href="superdeals.html">Super Deals</a>
+                    </div>
+                </li>
+                <li><a href="superdeals.html">Categories</a></li>
+                <li><a href="Deals.html">Deals</a></li>
+                <li><a href="Admin.html">Admin</a></li>
+                <li><a href="Contact.html">Contact</a></li>
+            </ul>
+
+            <!-- Search Bar -->
+            <div class="search-box">
+                <div class="search-input-wrapper">
+                    <input type="text" id="product-search" placeholder="Search products..."
+                        oninput="handleSearch(this.value)">
+                    <div id="search-results" class="search-results-dropdown"></div>
+                </div>
+                <button onclick="performSearch()"><i class="fas fa-search"></i></button>
+            </div>
+
+            <!-- Icons -->
+            <div class="nav-icons">
+                <div class="cart" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cart-count">0</span>
+                </div>
+
+                <div class="account-wrapper" onclick="handleAccountClick()">
+                    <div class="account">
+                        <i class="fas fa-user"></i>
+                        <span id="nav-user-name" class="nav-user-name"></span>
+                        <div class="dropdown" id="account-dropdown">
+                            <div id="guest-options">
+                                <a href="#" onclick="event.stopPropagation(); openAuthModal('login')">Login</a>
+                                <a href="#" onclick="event.stopPropagation(); openAuthModal('register')">Register</a>
+                            </div>
+                            <div id="user-options" style="display: none;">
+                                <a href="#">My Orders</a>
+                                <a href="#" onclick="logout()">Logout</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Toggle -->
+                <div class="menu-toggle" onclick="toggleMenu()">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+
+        </nav>
+    </header>
+
+
+
+    <!-- Floating Sidebar Icons -->
+    <div class="floating-sidebar">
+        <i class="fas fa-shopping-cart side-icon" onclick="toggleCart()"></i>
+        <i class="fas fa-comment-dots side-icon"></i>
+        <i class="fas fa-ticket-alt side-icon"></i>
+        <i class="fas fa-pen side-icon"></i>
+    </div>
+
+    <main>
+        <!-- AliExpress Style Hero -->
+        <section class="shop-hero">
+            <div class="hero-text-content">
+                <div class="shop-badge">Explore Our Collection</div>
+                <h1>Elevate Your Digital <span>Lifestyle</span></h1>
+                <p>Premium technology curated for precision, performance, and style.</p>
+                <div class="shop-hero-features">
+                    <span><i class="fas fa-shipping-fast"></i> Global Shipping</span>
+                    <span><i class="fas fa-shield-alt"></i> Official Warranty</span>
+                </div>
+                <a href="#deals" class="hero-shop-btn">View All Deals</a>
+            </div>
+
+            <div class="hero-visual-content">
+                <img src="shop_hero_retail.png" alt="Featured Marketplace Collection" class="shop-main-img">
+                <div class="shop-glow"></div>
+            </div>
+        </section>
+
+
+        <!-- Today's Deals Section -->
+        <section class="deals-section">
+            <h2 style="font-size: 42px; margin-bottom: 20px;">Today's deals</h2>
+            <div class="deals-grid">
+                <!-- Bundle Deals -->
+                <div class="deal-card">
+                    <h3>Bundle deals</h3>
+                    <div class="deal-header-pill">
+                        <i class="fas fa-shopping-bag" style="color: #ff9900;"></i>
+                        <span>3+ from US $2.99 each</span>
+                        <i class="fas fa-chevron-right" style="font-size: 10px;"></i>
+                    </div>
+
+                    <div class="deal-products-container">
+                        <div class="deal-item">
+                            <div class="deal-item-img-wrapper">
+                                <img src="https://tse4.mm.bing.net/th/id/OIP.SNCrO50-viGdjymVXJu9ogHaHa?rs=1&pid=ImgDetMain&o=7&rm=3"
+                                    class="deal-item-img">
+                            </div>
+                            <div class="deal-item-title">1-5pcs Silicone Face Lifting...</div>
+                            <div class="deal-item-price">GHS26.29</div>
+                            <div class="deal-item-original">GHS581.45</div>
+                        </div>
+                        <div class="deal-item">
+                            <div class="deal-item-img-wrapper">
+                                <img src="https://m.media-amazon.com/images/I/61gKFnbAYTL._AC_SX425_.jpg"
+                                    class="deal-item-img">
+                            </div>
+                            <div class="deal-item-title">Two in one women's electric...</div>
+                            <div class="deal-item-price">GHS83.92</div>
+                            <div class="deal-item-original">GHS259.39</div>
+                        </div>
+                        <div class="deal-item">
+                            <div class="deal-item-img-wrapper">
+                                <img src="https://www.automasterly.com/wp-content/uploads/2021/09/Best-LED-strip-light-for-car-boot-YIJINSHENG.jpg"
+                                    class="deal-item-img">
+                            </div>
+                            <div class="deal-item-title">Car high brightness trunk lighting...</div>
+                            <div class="deal-item-price">GHS74.32</div>
+                            <div class="deal-item-original">GHS233.91</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SuperDeals -->
+                <div class="deal-card">
+                    <h3>SuperDeals</h3>
+                    <div class="deal-header-pill">
+                        <i class="fas fa-clock" style="color: #ff4747;"></i>
+                        <span>Ends in: <span class="timer">20:55:02</span></span>
+                        <i class="fas fa-chevron-right" style="font-size: 10px;"></i>
+                    </div>
+
+                    <div class="deal-products-container" style="position: relative;">
+                        <!-- Arrows for visual effect -->
+                        <div class="arrow-controls">
+                            <div class="deal-arrow prev"><i class="fas fa-chevron-left"></i></div>
+                            <div class="deal-arrow next"><i class="fas fa-chevron-right"></i></div>
+                        </div>
+
+                        <div class="deal-item">
+                            <div class="deal-item-img-wrapper">
+                                <img src="https://tse3.mm.bing.net/th/id/OIP.4aNKB7g4QRdYjHVVpJMWIQHaHa?rs=1&pid=ImgDetMain&o=7&rm=3"
+                                    class="deal-item-img">
+                            </div>
+                            <div class="deal-item-title">2000x25 HD Monocular...</div>
+                            <div class="deal-item-price">GHS11.89</div>
+                            <div class="deal-item-original">GHS123.30</div>
+                        </div>
+                        <div class="deal-item">
+                            <div class="deal-item-img-wrapper">
+                                <img src="https://m.media-amazon.com/images/I/51ZYVQM81AL._SY300_SX300_QL70_ML2_.jpg"
+                                    class="deal-item-img">
+                            </div>
+                            <div class="deal-item-title">Highly absorbent double-sided...</div>
+                            <div class="deal-item-price">GHS11.89</div>
+                            <div class="deal-item-original">GHS101.80</div>
+                        </div>
+                        <div class="deal-item">
+                            <div class="deal-item-img-wrapper">
+                                <img src="https://www.woolichracing.co.uk/images/products/obd2-advanced-scanner.jpg"
+                                    class="deal-item-img">
+                            </div>
+                            <div class="deal-item-title">Advanced OBD2 Scanning...</div>
+                            <div class="deal-item-price">GHS86.15</div>
+                            <div class="deal-item-original">GHS329.56</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Just Arrived (Dynamic Admin Products) -->
+            <section class="just-arrived-section" id="just-arrived">
+                <div class="container">
+                    <div class="section-title">
+                        <h2>Just <span>Arrived</span></h2>
+                        <p>Latest additions to our store by our curators.</p>
+                    </div>
+                    <div class="dynamic-products-grid" id="dynamic-products-container">
+                        <!-- Dynamic products will be injected here -->
+                    </div>
+                </div>
+            </section>
+            <!-- SuperBuyer Business Section -->
+            <section class="super-buyer-section">
+                <div class="super-buyer-banner">
+                    <div class="banner-content-left">
+                        <img src="https://img.alicdn.com/imgextra/i4/O1CN015Iu8oV1Z8m0u9111U_!!6000000003152-2-tps-120-28.png"
+                            alt="SuperBuyer" style="height: 30px; margin-bottom: 20px;">
+                        <div class="banner-features">
+                            <span class="feature-item"><i class="fas fa-tag"></i> Tax exemptions</span>
+                            <span class="feature-item"><i class="fas fa-credit-card"></i> Express payment</span>
+                            <span class="feature-item"><i class="fas fa-hand-holding-usd"></i> Financial support</span>
+                        </div>
+                        <a href="#" class="btn-shop-now">Shop now</a>
+                    </div>
+                    <div class="banner-stats-right">
+                        <div class="stat-box">
+                            <h2>5M+</h2>
+                            <p>Factory direct supply</p>
+                        </div>
+                        <div class="stat-box">
+                            <h2>20M+</h2>
+                            <p>Value dropshipping items</p>
+                        </div>
+                        <div class="stat-box">
+                            <h2>10</h2>
+                            <p>Local warehouses worldwide</p>
+                        </div>
+                        <div class="stat-box">
+                            <h2>24H</h2>
+                            <p>Personalized sourcing service</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="buyer-cards-row">
+                    <!-- Bulk Saver Hub -->
+                    <div class="buyer-card">
+                        <div class="buyer-card-header">
+                            <h3>Bulk Saver Hub</h3>
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                        <div class="buyer-prod-grid">
+                            <div class="deal-item">
+                                <div class="deal-item-img-wrapper"><img
+                                        src="https://tse3.mm.bing.net/th/id/OIP.4aNKB7g4QRdYjHVVpJMWIQHaHa?rs=1&pid=ImgDetMain&o=7&rm=3"
+                                        class="deal-item-img"></div>
+                                <div class="buyer-item-price">GHS6.74 <span class="price-each">each,</span></div>
+                                <div class="min-qty">≥3 pcs</div>
+                            </div>
+                            <div class="deal-item">
+                                <div class="deal-item-img-wrapper"><img
+                                        src="https://i5.walmartimages.com/asr/faa7c643-7cea-4098-af78-257a5fd4b747.50ab3e478aeaab18822e1bd9290985e1.jpeg?odnHeight=612&odnWidth=612&odnBg=FFFFFF"
+                                        class="deal-item-img"></div>
+                                <div class="buyer-item-price">GHS7.03 <span class="price-each">each,</span></div>
+                                <div class="min-qty">≥3 pcs</div>
+                            </div>
+                            <div class="deal-item">
+                                <div class="deal-item-img-wrapper"><img
+                                        src="https://i.etsystatic.com/7787062/r/il/8ec92e/4779255959/il_570xN.4779255959_6mmv.jpg"
+                                        class="deal-item-img"></div>
+                                <div class="buyer-item-price">GHS33.43 <span class="price-each">each,</span></div>
+                                <div class="min-qty">≥3 pcs</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Buy again -->
+                    <div class="buyer-card">
+                        <div class="buyer-card-header">
+                            <h3>Buy again</h3>
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                        <div class="buyer-prod-grid">
+                            <div class="deal-item">
+                                <div class="deal-item-img-wrapper"><img
+                                        src="https://m.media-amazon.com/images/I/61gKFnbAYTL._AC_SX425_.jpg"
+                                        class="deal-item-img"></div>
+                                <div class="buyer-item-price">GHS11.89</div>
+                                <div class="deal-item-original">GHS73.36</div>
+                            </div>
+                            <div class="deal-item">
+                                <div class="deal-item-img-wrapper"><img
+                                        src="https://m.media-amazon.com/images/I/51ZYVQM81AL._SY300_SX300_QL70_ML2_.jpg"
+                                        class="deal-item-img"></div>
+                                <div class="buyer-item-price">GHS11.89</div>
+                                <div class="deal-item-original">GHS55.83</div>
+                            </div>
+                            <div class="deal-item">
+                                <div class="deal-item-img-wrapper"><img
+                                        src="https://m.media-amazon.com/images/I/71SqRoI8yAL._AC_SL1500_.jpg"
+                                        class="deal-item-img"></div>
+                                <div class="buyer-item-price">GHS72.80 <span class="price-each">each,</span></div>
+                                <div class="min-qty">≥3 pcs</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- More to Love Section -->
+            <!-- More to Love Section -->
+            <section class="more-to-love-section section-padding">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>More to <span>Love</span></h2>
+                        <p>Discover personalized deals and trending products picked just for you.</p>
+                    </div>
+
+                    <div class="more-to-love-grid">
+                        <!-- Flash Deals -->
+                        <div class="love-card flash-deals">
+                            <div class="love-card-header">
+                                <div class="love-icon-wrap">
+                                    <i class="fas fa-bolt"></i>
+                                </div>
+                                <div class="love-meta">
+                                    <h3>Flash Deals</h3>
+                                    <div class="love-timer">
+                                        <i class="far fa-clock"></i>
+                                        <span class="timer">02:45:30</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="love-products">
+                                <div class="love-product">
+                                    <div class="love-product-img">
+                                        <img src="https://tse2.mm.bing.net/th/id/OIP.4aNKB7g4QRdYjHVVpJMWIQHaHa?rs=1&pid=ImgDetMain&o=7&rm=3"
+                                            alt="Wireless Earbuds">
+                                        <span class="love-tag tag-sale">-65%</span>
+                                    </div>
+                                    <div class="love-product-details">
+                                        <h4>Wireless Earbuds Pro</h4>
+                                        <div class="love-pricing">
+                                            <span class="curr-price">GHS45.99</span>
+                                            <span class="old-price">GHS129.99</span>
+                                        </div>
+                                        <div class="love-progress">
+                                            <div class="progress-bar p-75"></div>
+                                        </div>
+                                        <div class="love-stats">
+                                            <span>245 sold</span>
+                                        </div>
+                                        <button class="love-add-btn" aria-label="Add Wireless Earbuds Pro to cart"
+                                            onclick="addToCart('Wireless Earbuds Pro', 45.99, 'https://tse2.mm.bing.net/th/id/OIP.4aNKB7g4QRdYjHVVpJMWIQHaHa?rs=1&pid=ImgDetMain&o=7&rm=3')">
+                                            <i class="fas fa-plus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="love-product">
+                                    <div class="love-product-img">
+                                        <img src="https://m.media-amazon.com/images/I/51ZYVQM81AL._SY300_SX300_QL70_ML2_.jpg"
+                                            alt="Smart Watch">
+                                        <span class="love-tag tag-sale">-72%</span>
+                                    </div>
+                                    <div class="love-product-details">
+                                        <h4>Smart Watch Ultra</h4>
+                                        <div class="love-pricing">
+                                            <span class="curr-price">GHS89.99</span>
+                                            <span class="old-price">GHS319.99</span>
+                                        </div>
+                                        <div class="love-progress">
+                                            <div class="progress-bar p-60"></div>
+                                        </div>
+                                        <div class="love-stats">
+                                            <span>189 sold</span>
+                                        </div>
+                                        <button class="love-add-btn" aria-label="Add Smart Watch Ultra to cart"
+                                            onclick="addToCart('Smart Watch Ultra', 89.99, 'https://m.media-amazon.com/images/I/51ZYVQM81AL._SY300_SX300_QL70_ML2_.jpg')">
+                                            <i class="fas fa-plus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="love-card-footer">
+                                <a href="#" class="see-more-link">See All Deals <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+
+                        <!-- Trending Now -->
+                        <div class="love-card trending">
+                            <div class="love-card-header">
+                                <div class="love-icon-wrap hot">
+                                    <i class="fas fa-fire"></i>
+                                </div>
+                                <div class="love-meta">
+                                    <h3>Trending Now</h3>
+                                    <p>Hot picks this week</p>
+                                </div>
+                            </div>
+                            <div class="love-products">
+                                <div class="love-product">
+                                    <div class="love-product-img">
+                                        <img src="https://i5.walmartimages.com/asr/faa7c643-7cea-4098-af78-257a5fd4b747.50ab3e478aeaab18822e1bd9290985e1.jpeg?odnHeight=612&odnWidth=612&odnBg=FFFFFF"
+                                            alt="LED Strip">
+                                        <span class="love-tag tag-hot">HOT</span>
+                                    </div>
+                                    <div class="love-product-details">
+                                        <h4>LED Strip Lights</h4>
+                                        <div class="love-pricing">
+                                            <span class="curr-price">GHS23.99</span>
+                                        </div>
+                                        <div class="love-stats">
+                                            <span><i class="fas fa-chart-line"></i> 1.2k sold</span>
+                                        </div>
+                                        <button class="love-add-btn" aria-label="Add LED Strip Lights to cart"
+                                            onclick="addToCart('LED Strip Lights', 23.99, 'https://i5.walmartimages.com/asr/faa7c643-7cea-4098-af78-257a5fd4b747.50ab3e478aeaab18822e1bd9290985e1.jpeg?odnHeight=612&odnWidth=612&odnBg=FFFFFF')">
+                                            <i class="fas fa-plus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="love-product">
+                                    <div class="love-product-img">
+                                        <img src="https://i.etsystatic.com/7787062/r/il/8ec92e/4779255959/il_570xN.4779255959_6mmv.jpg"
+                                            alt="Phone Case">
+                                        <span class="love-tag tag-new">NEW</span>
+                                    </div>
+                                    <div class="love-product-details">
+                                        <h4>Phone Case Premium</h4>
+                                        <div class="love-pricing">
+                                            <span class="curr-price">GHS15.99</span>
+                                        </div>
+                                        <div class="love-stats">
+                                            <span><i class="fas fa-chart-line"></i> 892 sold</span>
+                                        </div>
+                                        <button class="love-add-btn" aria-label="Add Phone Case Premium to cart"
+                                            onclick="addToCart('Phone Case Premium', 15.99, 'https://i.etsystatic.com/7787062/r/il/8ec92e/4779255959/il_570xN.4779255959_6mmv.jpg')">
+                                            <i class="fas fa-plus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="love-card-footer">
+                                <a href="#" class="see-more-link">Explore Trends <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+
+                        <!-- Just for You -->
+                        <div class="love-card personalized">
+                            <div class="love-card-header">
+                                <div class="love-icon-wrap personal">
+                                    <i class="fas fa-heart"></i>
+                                </div>
+                                <div class="love-meta">
+                                    <h3>Just for You</h3>
+                                    <p>Based on your style</p>
+                                </div>
+                            </div>
+                            <div class="love-products">
+                                <div class="love-product">
+                                    <div class="love-product-img">
+                                        <img src="https://tse3.mm.bing.net/th/id/OIP.SNCrO50-viGdjymVXJu9ogHaHa?rs=1&pid=ImgDetMain&o=7&rm=3"
+                                            alt="Facial Device">
+                                    </div>
+                                    <div class="love-product-details">
+                                        <h4>Silicone Face Lifting</h4>
+                                        <div class="love-pricing">
+                                            <span class="curr-price">GHS26.29</span>
+                                        </div>
+                                        <button class="love-add-btn" aria-label="Add Silicone Face Lifting to cart"
+                                            onclick="addToCart('Silicone Face Lifting', 26.29, 'https://tse3.mm.bing.net/th/id/OIP.SNCrO50-viGdjymVXJu9ogHaHa?rs=1&pid=ImgDetMain&o=7&rm=3')">
+                                            <i class="fas fa-plus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="love-product">
+                                    <div class="love-product-img">
+                                        <img src="https://m.media-amazon.com/images/I/61gKFnbAYTL._AC_SX425_.jpg"
+                                            alt="Electric Shaver">
+                                    </div>
+                                    <div class="love-product-details">
+                                        <h4>Women's Electric Shaver</h4>
+                                        <div class="love-pricing">
+                                            <span class="curr-price">GHS83.92</span>
+                                        </div>
+                                        <button class="love-add-btn" aria-label="Add Women's Electric Shaver to cart"
+                                            onclick="addToCart('Women\'s Electric Shaver', 83.92, 'https://m.media-amazon.com/images/I/61gKFnbAYTL._AC_SX425_.jpg')">
+                                            <i class="fas fa-plus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="love-card-footer">
+                                <a href="#" class="see-more-link">View Recommendations <i
+                                        class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+    </main>
+
+    <!-- About Us Section -->
+    <section class="about-section">
+        <div class="container">
+            <h2>About ShopEase</h2>
+            <p class="about-subtitle">Your Trusted Online Shopping Destination</p>
+
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80"
+                        alt="About ShopEase">
+                </div>
+                <div class="about-text">
+                    <h3>Who We Are</h3>
+                    <p>ShopEase is a leading online marketplace dedicated to providing quality products at unbeatable
+                        prices. Since our inception, we've been committed to creating a seamless shopping experience for
+                        customers worldwide.</p>
+
+                    <h3>Our Mission</h3>
+                    <p>To make quality products accessible to everyone through a convenient, secure, and enjoyable
+                        online shopping experience.</p>
+
+                    <h3>Why Choose Us</h3>
+                    <ul class="about-features">
+                        <li><i class="fas fa-check-circle"></i> Wide selection of products</li>
+                        <li><i class="fas fa-check-circle"></i> Fast and reliable shipping</li>
+                        <li><i class="fas fa-check-circle"></i> Secure payment options</li>
+                        <li><i class="fas fa-check-circle"></i> 24/7 customer support</li>
+                        <li><i class="fas fa-check-circle"></i> Easy returns and refunds</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="about-stats">
+                <div class="stat-item">
+                    <i class="fas fa-users"></i>
+                    <h3>1M+</h3>
+                    <p>Happy Customers</p>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-box-open"></i>
+                    <h3>50K+</h3>
+                    <p>Products</p>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-store"></i>
+                    <h3>100+</h3>
+                    <p>Partner Stores</p>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-globe"></i>
+                    <h3>30+</h3>
+                    <p>Countries Served</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section">
+        <div class="container">
+            <h2>Our Services</h2>
+            <p class="services-subtitle">Comprehensive solutions for all your shopping needs</p>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon-wrapper">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <h3>Fast Shipping</h3>
+                    <p>Get your products delivered quickly with our express shipping options. We partner with top
+                        logistics providers worldwide.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon-wrapper">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Secure Payments</h3>
+                    <p>Shop with confidence using our secure payment gateway. Multiple payment methods including credit
+                        cards, PayPal, and more.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon-wrapper">
+                        <i class="fas fa-undo"></i>
+                    </div>
+                    <h3>Easy Returns</h3>
+                    <p>Not satisfied? Return your purchase within 30 days for a full refund. No questions asked.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon-wrapper">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>24/7 Support</h3>
+                    <p>Our dedicated customer support team is available around the clock to assist you with any queries.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon-wrapper">
+                        <i class="fas fa-tags"></i>
+                    </div>
+                    <h3>Best Deals</h3>
+                    <p>Enjoy unbeatable prices and exclusive discounts on thousands of products. New deals added daily!
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon-wrapper">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h3>Buyer Protection</h3>
+                    <p>Every purchase is protected. Get full refund if items arrive damaged or not as described.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-container">
+
+            <div class="footer-col">
+                <h3 class="footer-logo">ShopEase</h3>
+                <p>Your trusted online store for quality products at unbeatable prices.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="Index.html">Home</a></li>
+                    <li><a href="Shop.html">Shop</a></li>
+                    <li><a href="#">Top Selling</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Customer Service</h4>
+                <ul>
+                    <li><a href="#">My Account</a></li>
+                    <li><a href="#">Order Tracking</a></li>
+                    <li><a href="#">Wishlist</a></li>
+                    <li><a href="#">Returns</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Subscribe</h4>
+                <p>Get updates on new products and special offers.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter your email">
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 ShopEase. All Rights Reserved.</p>
+
+            <div class="social-icons">
+                <a href="#">🌐</a>
+                <a href="#">📘</a>
+                <a href="#">📸</a>
+                <a href="#">🐦</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SHARED GLOBAL COMPONENTS -->
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <span class="close-cart" onclick="toggleCart()">&times;</span>
+        </div>
+        <div id="cart-items" class="cart-items">
+            <p class="empty-msg">Your cart is empty.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total-price">£0.00</span>
+            </div>
+            <button class="checkout-btn" onclick="openCheckout()">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Wishlist Notification -->
+    <div id="wishlist-toast" class="wishlist-toast">Item added to wishlist!</div>
+
+    <!-- Cart Toast Notification -->
+    <div id="cart-toast" class="cart-toast">
+        <i class="fas fa-check-circle"></i>
+        <span></span>
+    </div>
+
+    <!-- Auth Modal -->
+    <div id="auth-modal" class="auth-modal">
+        <div class="auth-container">
+            <span class="close-auth" onclick="closeAuthModal()">&times;</span>
+            <div id="auth-progress-container" class="progress-container" style="display: none;">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <div class="progress-steps">
+                    <span class="step-dot active">1</span>
+                    <span class="step-dot">2</span>
+                </div>
+            </div>
+
+            <div id="login-form-container">
+                <h2>Login</h2>
+                <form id="login-form" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="login-email" placeholder="name@example.com" autocomplete="email"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="login-password" placeholder="••••••••"
+                            autocomplete="current-password" required>
+                    </div>
+                    <button type="submit" class="auth-btn">Sign In</button>
+                    <p class="auth-switch">New to ShopEase? <a href="#" onclick="toggleAuthForms('register')">Create
+                            an
+                            Account</a></p>
+                </form>
+            </div>
+
+            <div id="register-form-container" style="display: none;">
+                <div id="reg-step-1">
+                    <h2>Account Details</h2>
+                    <form onsubmit="nextRegStep(event)">
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" id="reg-email" placeholder="name@example.com" autocomplete="email"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="reg-password" placeholder="Min. 8 characters"
+                                autocomplete="new-password" required minlength="8">
+                        </div>
+                        <button type="submit" class="auth-btn">Next Step</button>
+                    </form>
+                </div>
+
+                <div id="reg-step-2" style="display: none;">
+                    <h2>Complete Profile</h2>
+                    <form onsubmit="handleRegister(event)">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="reg-name" placeholder="John Doe" autocomplete="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number (Optional)</label>
+                            <input type="tel" id="reg-phone" placeholder="+44 123 456 7890">
+                        </div>
+                        <div class="auth-buttons-row">
+                            <button type="button" class="btn-back" onclick="prevRegStep()">Back</button>
+                            <button type="submit" class="auth-btn">Create Account</button>
+                        </div>
+                    </form>
+                </div>
+                <p class="auth-switch">Already have an account? <a href="#" onclick="toggleAuthForms('login')">Sign
+                        In</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success & Loader -->
+    <div id="success-popup" class="success-popup">
+        <div class="success-content">
+            <div class="success-icon">✓</div>
+            <h3 id="success-msg">Account Created!</h3>
+        </div>
+    </div>
+
+    <div id="global-loader" class="loader-overlay">
+        <div class="loader"></div>
+        <p>Processing...</p>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="auth-modal">
+        <div class="auth-container checkout-container">
+            <span class="close-auth" onclick="closeCheckout()">&times;</span>
+            <div id="checkout-steps-container">
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="checkout-progress-fill"></div>
+                    </div>
+                    <div class="progress-labels">
+                        <span>Shipping</span>
+                        <span>Payment</span>
+                    </div>
+                </div>
+
+                <!-- Step 1: Shipping -->
+                <div id="checkout-step-1">
+                    <h2>Shipping Details</h2>
+                    <form onsubmit="nextCheckoutStep(event)">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="ship-name" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Address</label>
+                            <input type="text" id="ship-address" placeholder="123 Street Name" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>City</label>
+                                <input type="text" id="ship-city" placeholder="London" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Postcode</label>
+                                <input type="text" id="ship-post" placeholder="NW1 1AA" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="auth-btn">Next: Payment</button>
+                    </form>
+                </div>
+
+                <!-- Step 2: Payment -->
+                <div id="checkout-step-2" style="display: none;">
+                    <h2>Payment Details</h2>
+                    <form onsubmit="handlePayment(event)">
+                        <div class="form-group">
+                            <label>Cardholder Name</label>
+                            <input type="text" id="card-name" placeholder="JOHN DOE" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Card Number</label>
+                            <input type="text" id="card-num" placeholder="0000 0000 0000 0000" maxlength="19" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Expiry Date</label>
+                                <input type="text" id="card-exp" placeholder="MM/YY" maxlength="5" required>
+                            </div>
+                            <div class="form-group">
+                                <label>CVV</label>
+                                <input type="text" id="card-cvv" placeholder="123" maxlength="3" required>
+                            </div>
+                        </div>
+                        <div class="order-summary-box">
+                            <div class="total-row">
+                                <span>Order Total:</span>
+                                <span id="checkout-total">£0.00</span>
+                            </div>
+                        </div>
+                        <div class="auth-buttons-row">
+                            <button type="button" class="btn-back" onclick="prevCheckoutStep()">Back</button>
+                            <button type="submit" class="auth-btn">Pay Now</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <script src="script.js"></script>
+
+    <!-- Special Deal Popup Functions -->
+    <script>
+        // Special Deal Popup Functions
+        function openSpecialDeal() {
+            const specialDealPopup = document.getElementById('special-deal-popup');
+            specialDealPopup.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            startDealCountdown();
+        }
+
+        function closeSpecialDeal() {
+            const specialDealPopup = document.getElementById('special-deal-popup');
+            specialDealPopup.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function claimSpecialDeal() {
+            // Add the special deal product to cart
+            addToCart('Premium Wireless Earbuds Pro', 29.99, 'https://tse2.mm.bing.net/th/id/OIP.4aNKB7g4QRdYjHVVpJMWIQHaHa?rs=1&pid=ImgDetMain&o=7&rm=3');
+
+            // Show success message
+            showSuccessMessage('Special deal added to cart!');
+
+            // Close popup
+            closeSpecialDeal();
+        }
+
+        function showSuccessMessage(message) {
+            // Create success notification
+            const notification = document.createElement('div');
+            notification.className = 'success-notification';
+            notification.innerHTML = `
+                <i class="fas fa-check-circle"></i>
+                <span>${message}</span>
+            `;
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: linear-gradient(135deg, #28a745, #20c997);
+                color: white;
+                padding: 15px 20px;
+                border-radius: 10px;
+                box-shadow: 0 8px 25px rgba(40, 167, 69, 0.3);
+                z-index: 10001;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                font-weight: 600;
+                animation: slideIn 0.3s ease;
+            `;
+
+            document.body.appendChild(notification);
+
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        // Deal Countdown Timer
+        function startDealCountdown() {
+            // Set the target date (2 hours from now for urgency)
+            const targetDate = new Date();
+            targetDate.setHours(targetDate.getHours() + 2);
+
+            function updateDealTimer() {
+                const now = new Date().getTime();
+                const distance = targetDate - now;
+
+                if (distance < 0) {
+                    document.getElementById('deal-countdown').innerHTML = '<span class="deal-time-unit">EXPIRED</span>';
+                    return;
+                }
+
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                // Update the deal countdown display
+                const dealCountdownElement = document.getElementById('deal-countdown');
+                if (dealCountdownElement) {
+                    dealCountdownElement.innerHTML = `
+                        <span class="deal-time-unit">${String(hours).padStart(2, '0')}<span>Hours</span></span>
+                        <span class="deal-time-unit">${String(minutes).padStart(2, '0')}<span>Minutes</span></span>
+                        <span class="deal-time-unit">${String(seconds).padStart(2, '0')}<span>Seconds</span></span>
+                    `;
+                }
+            }
+
+            // Update immediately
+            updateDealTimer();
+            // Update every second
+            setInterval(updateDealTimer, 1000);
+        }
+
+        // Auto-open special deal after 3 seconds
+        setTimeout(() => {
+            openSpecialDeal();
+        }, 3000);
+
+        // Close popup when pressing Escape key
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') {
+                closeSpecialDeal();
+            }
+        });
+
+        // Add CSS animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+            
+            @keyframes slideOut {
+                from {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+                to {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+            }
+            
+            .success-notification {
+                animation: slideIn 0.3s ease;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+
+    <!-- Countdown Timer Script -->
+    <script>
+        // Countdown Timer Function
+        function startCountdown() {
+            // Set the target date (2 days, 15 hours, 42 minutes, 28 seconds from now)
+            const targetDate = new Date();
+            targetDate.setDate(targetDate.getDate() + 2);
+            targetDate.setHours(targetDate.getHours() + 15);
+            targetDate.setMinutes(targetDate.getMinutes() + 42);
+            targetDate.setSeconds(targetDate.getSeconds() + 28);
+
+            function updateTimer() {
+                const now = new Date().getTime();
+                const distance = targetDate - now;
+
+                if (distance < 0) {
+                    document.querySelector('.countdown').innerHTML = '<span class="time-unit">EXPIRED</span>';
+                    return;
+                }
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                // Update the countdown display
+                const countdownElement = document.querySelector('.countdown');
+                if (countdownElement) {
+                    countdownElement.innerHTML = `
+                        <span class="time-unit">${String(days).padStart(2, '0')}<span class="time-label">Days</span></span>
+                        <span class="time-unit">${String(hours).padStart(2, '0')}<span class="time-label">Hrs</span></span>
+                        <span class="time-unit">${String(minutes).padStart(2, '0')}<span class="time-label">Min</span></span>
+                        <span class="time-unit">${String(seconds).padStart(2, '0')}<span class="time-label">Sec</span></span>
+                    `;
+                }
+            }
+
+            // Update immediately
+            updateTimer();
+            // Update every second
+            setInterval(updateTimer, 1000);
+        }
+
+        // Dynamic Product Loader (Admin -> Shop)
+        function loadDynamicProducts() {
+            const container = document.getElementById('dynamic-products-container');
+            if (!container) return;
+
+            const adminProducts = JSON.parse(localStorage.getItem('shopease-products')) || [];
+            if (adminProducts.length === 0) {
+                container.innerHTML = '<p style="text-align: center; grid-column: 1/-1; color: #64748b;">No new items recently. Check back soon!</p>';
+                return;
+            }
+
+            container.innerHTML = adminProducts.map(p => {
+                const img = p.image || (p.images ? p.images[0] : '');
+                const oldPrice = p.discount > 0 ? (p.price / (1 - p.discount / 100)).toFixed(2) : null;
+
+                return `
+                    <div class="dynamic-product-card">
+                        ${p.isFeatured ? '<span class="dynamic-prod-badge">Featured</span>' : ''}
+                        <img src="${img}" alt="${p.name}" class="dynamic-prod-img">
+                        <div class="dynamic-prod-info">
+                            <span class="dynamic-prod-cat">${p.category}</span>
+                            <h3 class="dynamic-prod-title">${p.name}</h3>
+                            <div class="dynamic-prod-footer">
+                                <div class="price-wrap">
+                                    <span class="dynamic-prod-price">GHS ${p.price.toFixed(2)}</span>
+                                    ${oldPrice ? `<span style="text-decoration: line-through; color: #94a3b8; font-size: 0.8rem; margin-left: 8px;">GHS ${oldPrice}</span>` : ''}
+                                </div>
+                                <button class="dynamic-add-btn" title="Add to Cart" onclick="addToCart('${p.name.replace(/'/g, "\\'")}', ${p.price}, '${img}')">
+                                    <i class="fas fa-cart-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Start the countdown when the page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            startCountdown();
+            loadDynamicProducts();
+        });
+    </script>
+</body>
+
+</html>

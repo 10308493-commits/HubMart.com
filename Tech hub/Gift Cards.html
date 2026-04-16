@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gift Cards | HubMart</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="premium-common.css">
+    <script src="hubmart-shared.js"></script>
+    <style>
+        .gift-hero {
+            position: relative;
+            overflow: hidden;
+            border-radius: 28px;
+            margin: 28px 0 40px;
+            min-height: 560px;
+            color: #fff;
+            background: #0f172a;
+        }
+
+        .gift-hero-track {
+            position: relative;
+            min-height: 560px;
+        }
+
+        .gift-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.55s ease;
+        }
+
+        .gift-slide.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .gift-slide-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            transform: scale(1.04);
+        }
+
+        .gift-slide-overlay {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at top right, rgba(251, 146, 60, 0.28), transparent 28%),
+                linear-gradient(90deg, rgba(15, 23, 42, 0.94) 0%, rgba(15, 23, 42, 0.74) 46%, rgba(15, 23, 42, 0.38) 100%);
+        }
+
+        .gift-hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 680px;
+            padding: 72px 56px;
+        }
+
+        .gift-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(251, 146, 60, 0.14);
+            border: 1px solid rgba(251, 146, 60, 0.32);
+            color: #fdba74;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 18px;
+        }
+
+        .gift-hero h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            line-height: 0.98;
+            margin-bottom: 18px;
+        }
+
+        .gift-hero p {
+            max-width: 600px;
+            color: #cbd5e1;
+            font-size: 1.05rem;
+            margin-bottom: 28px;
+        }
+
+        .gift-hero-actions {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .gift-btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 22px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: #fff;
+            background: rgba(255, 255, 255, 0.08);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .gift-section {
+            margin-bottom: 72px;
+        }
+
+        .gift-card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+        }
+
+        .gift-card-grid .product-card {
+            overflow: visible;
+        }
+
+        .gift-card-grid .product-img {
+            height: 190px;
+            border-radius: 18px;
+            margin: 18px 18px 0;
+            border: none;
+            background:
+                linear-gradient(135deg, rgba(251, 146, 60, 0.95), rgba(249, 115, 22, 0.75)),
+                #fb923c;
+            position: relative;
+        }
+
+        .gift-card-grid .product-img::after {
+            content: '';
+            position: absolute;
+            inset: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 14px;
+        }
+
+        .gift-card-grid .product-img img {
+            object-fit: cover;
+            opacity: 0.92;
+            mix-blend-mode: screen;
+        }
+
+        .gift-chip-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 28px;
+        }
+
+        .gift-chip {
+            padding: 10px 14px;
+            border-radius: 999px;
+            background: #fff7ed;
+            color: #9a3412;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .gift-hero-controls {
+            position: absolute;
+            inset: auto 26px 24px 26px;
+            z-index: 3;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .gift-hero-dots {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .gift-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 999px;
+            border: none;
+            background: rgba(255, 255, 255, 0.32);
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .gift-dot.active {
+            width: 34px;
+            background: #fb923c;
+        }
+
+        .gift-hero-nav {
+            display: flex;
+            gap: 10px;
+        }
+
+        .gift-nav-btn {
+            width: 46px;
+            height: 46px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.25s ease, background 0.25s ease;
+        }
+
+        .gift-nav-btn:hover {
+            background: rgba(251, 146, 60, 0.9);
+            transform: translateY(-1px);
+        }
+
+        .gift-benefits {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .gift-benefit-card {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 24px;
+        }
+
+        .gift-benefit-card i {
+            width: 28px;
+            height: 28px;
+            color: var(--brand-orange);
+            margin-bottom: 18px;
+        }
+
+        .gift-banner {
+            padding: 36px;
+            border-radius: 24px;
+            background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+            border: 1px solid #fdba74;
+            display: grid;
+            grid-template-columns: 1.4fr 0.9fr;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .gift-banner p {
+            color: #7c2d12;
+            margin: 12px 0 18px;
+        }
+
+        .gift-banner-stat {
+            background: rgba(255, 255, 255, 0.72);
+            border-radius: 20px;
+            padding: 22px;
+        }
+
+        .gift-banner-stat strong {
+            display: block;
+            font-family: 'Outfit', sans-serif;
+            font-size: 2rem;
+            color: #9a3412;
+            margin-bottom: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .gift-hero {
+                min-height: 620px;
+            }
+
+            .gift-hero-track,
+            .gift-slide {
+                min-height: 620px;
+            }
+
+            .gift-hero-content {
+                padding: 48px 24px 112px;
+            }
+
+            .gift-hero-controls {
+                left: 18px;
+                right: 18px;
+                bottom: 18px;
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .gift-banner {
+                grid-template-columns: 1fr;
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="top-bar">
+        <div class="container top-bar-inner">
+            <div class="top-bar-left">
+                <span>The world's leading B2B e-commerce marketplace.</span>
+                <div class="ship-to-container" id="countrySelectorContainer">
+                    <div class="ship-to" id="countrySelector" onclick="toggleCountryDropdown(event)">
+                        <img id="currentFlag" src="https://flagcdn.com/w20/us.png" alt="US Flag" class="flag-icon">
+                        <span>Ship to: <strong id="currentCountry">United States / USD</strong></span>
+                        <i data-lucide="chevron-down" class="icon-w14"></i>
+                    </div>
+                    <div class="country-dropdown" id="countryDropdown">
+                        <div class="dropdown-header">Select Region & Currency</div>
+                        <div class="dropdown-list">
+                            <div class="dropdown-item" onclick="selectCountry('us', 'United States / USD')"><img src="https://flagcdn.com/w20/us.png" alt="US" class="flag-icon"> United States (USD)</div>
+                            <div class="dropdown-item" onclick="selectCountry('gb', 'United Kingdom / GBP')"><img src="https://flagcdn.com/w20/gb.png" alt="UK" class="flag-icon"> United Kingdom (GBP)</div>
+                            <div class="dropdown-item" onclick="selectCountry('eu', 'European Union / EUR')"><img src="https://flagcdn.com/w20/eu.png" alt="EU" class="flag-icon"> European Union (EUR)</div>
+                            <div class="dropdown-item" onclick="selectCountry('ca', 'Canada / CAD')"><img src="https://flagcdn.com/w20/ca.png" alt="Canada" class="flag-icon"> Canada (CAD)</div>
+                            <div class="dropdown-item" onclick="selectCountry('au', 'Australia / AUD')"><img src="https://flagcdn.com/w20/au.png" alt="Australia" class="flag-icon"> Australia (AUD)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="top-links">
+                <a href="#" onclick="openHelp()">Help Center</a>
+                <a href="#" onclick="openAuth('login')">Log In</a>
+                <a href="#" onclick="openAuth('signup')">Sign Up</a>
+                <a href="#" onclick="openOrders()">My Orders</a>
+                <a href="#" onclick="openMessages()">Messages</a>
+            </div>
+        </div>
+    </div>
+
+    <header class="main-header">
+        <div class="container header-inner">
+            <a href="Index.html" class="logo">Hub<span>Mart</span></a>
+            <div class="search-section">
+                <input type="text" class="search-input" id="searchInput" placeholder="Search gift cards, occasions, or brands">
+                <button class="search-btn" id="searchBtn">
+                    <i data-lucide="search" class="icon-w20"></i>
+                    Search
+                </button>
+                <div class="search-results-dropdown" id="searchResults"></div>
+            </div>
+            <div class="header-tools">
+                <a href="#" class="tool-item" onclick="openAuth()">
+                    <i data-lucide="user"></i>
+                    <span>Sign In</span>
+                </a>
+                <a href="#" class="tool-item" onclick="openMessages()">
+                    <i data-lucide="mail"></i>
+                    <span>Messages</span>
+                </a>
+                <a href="#" class="tool-item" id="cartTrigger">
+                    <i data-lucide="shopping-cart"></i>
+                    <span>Cart</span>
+                    <span class="cart-counter-badge" id="cartCounter">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <nav class="nav-bottom">
+        <div class="container nav-bottom-inner">
+            <div class="all-cats">
+                <i data-lucide="menu" class="icon-w18"></i>
+                All Categories
+            </div>
+            <ul class="nav-list">
+                <li><a href="Index.html">Home</a></li>
+                <li><a href="ready-to-ship.html">Ready to Ship</a></li>
+                <li><a href="Todays deals.html">Today's Deals</a></li>
+                <li><a href="New arrival.html">New Arrivals</a></li>
+                <li><a href="Customer experience.html">Customer Service</a></li>
+                <li><a href="gift-cards.html" class="active">Gift Cards</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="gift-hero" id="giftHero">
+            <div class="gift-hero-track">
+                <article class="gift-slide active">
+                    <div class="gift-slide-bg" style="background-image:url('https://tse1.mm.bing.net/th/id/OIP.en655K1xLigDq0CKquLJRgHaD4?rs=1&pid=ImgDetMain&o=7&rm=3');"></div>
+                    <div class="gift-slide-overlay"></div>
+                    <div class="gift-hero-content">
+                        <div class="gift-kicker">
+                            <i data-lucide="gift"></i>
+                            Digital + Physical Options
+                        </div>
+                        <h1>Gift cards that feel personal, fast, and useful.</h1>
+                        <p>Send instant digital cards, premium boxed cards, or bulk reward packages for teams. Every order is secured, trackable, and ready for checkout in minutes.</p>
+                        <div class="gift-hero-actions">
+                            <a href="#giftCardGrid" class="banner-btn">Shop Gift Cards</a>
+                            <a href="#corporateGifting" class="gift-btn-secondary">Corporate Gifting</a>
+                        </div>
+                        <div class="gift-chip-row">
+                            <span class="gift-chip">Instant email delivery</span>
+                            <span class="gift-chip">Custom amounts available</span>
+                            <span class="gift-chip">Bulk team gifting</span>
+                        </div>
+                    </div>
+                </article>
+                <article class="gift-slide">
+                    <div class="gift-slide-bg" style="background-image:url('https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_126ab356-44d8-4a06-89b4-fcdcc8df0245,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/16389927-77c7-412e-ba24-6d1c59b01bc7/digital-gift-card-emailed-in-approximately-2-hours-or-less-B9Mv2K.png');"></div>
+                    <div class="gift-slide-overlay"></div>
+                    <div class="gift-hero-content">
+                        <div class="gift-kicker">
+                            <i data-lucide="sparkles"></i>
+                            Celebration Moments
+                        </div>
+                        <h1>Turn birthdays and milestones into instant shopping credit.</h1>
+                        <p>Choose premium boxed designs, elegant digital delivery, and flexible balances that recipients can spend across fashion, home, and tech.</p>
+                        <div class="gift-hero-actions">
+                            <a href="#giftCardGrid" class="banner-btn">Browse Premium Cards</a>
+                            <a href="#corporateGifting" class="gift-btn-secondary">See Bulk Options</a>
+                        </div>
+                        <div class="gift-chip-row">
+                            <span class="gift-chip">Luxury presentation</span>
+                            <span class="gift-chip">Birthday-ready</span>
+                            <span class="gift-chip">Instant checkout</span>
+                        </div>
+                    </div>
+                </article>
+                <article class="gift-slide">
+                    <div class="gift-slide-bg" style="background-image:url('https://th.bing.com/th/id/R.10f924fe8436143d4f22b471a4d360a6?rik=fkJyeSMcR1vFxA&pid=ImgRaw&r=0');"></div>
+                    <div class="gift-slide-overlay"></div>
+                    <div class="gift-hero-content">
+                        <div class="gift-kicker">
+                            <i data-lucide="building-2"></i>
+                            Corporate Rewards
+                        </div>
+                        <h1>Reward teams, partners, and clients with tracked gift card campaigns.</h1>
+                        <p>Launch recognition programs and client thank-you drops with bulk issuing, fast turnaround, and support for branded gifting workflows.</p>
+                        <div class="gift-hero-actions">
+                            <a href="#corporateGifting" class="banner-btn">Start Team Gifting</a>
+                            <a href="#giftCardGrid" class="gift-btn-secondary">View Card Values</a>
+                        </div>
+                        <div class="gift-chip-row">
+                            <span class="gift-chip">Bulk fulfillment</span>
+                            <span class="gift-chip">Tracked delivery</span>
+                            <span class="gift-chip">Business-ready</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            <div class="gift-hero-controls">
+                <div class="gift-hero-dots">
+                    <button type="button" class="gift-dot active" aria-label="Show slide 1" data-slide-index="0"></button>
+                    <button type="button" class="gift-dot" aria-label="Show slide 2" data-slide-index="1"></button>
+                    <button type="button" class="gift-dot" aria-label="Show slide 3" data-slide-index="2"></button>
+                </div>
+                <div class="gift-hero-nav">
+                    <button type="button" class="gift-nav-btn" id="giftPrev" aria-label="Previous slide">
+                        <i data-lucide="arrow-left"></i>
+                    </button>
+                    <button type="button" class="gift-nav-btn" id="giftNext" aria-label="Next slide">
+                        <i data-lucide="arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="gift-section" id="giftCardGrid">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Featured Gift Cards</h2>
+                    <p class="section-subtitle">Search these cards directly from the header search bar.</p>
+                </div>
+            </div>
+            <div class="gift-card-grid">
+                <article class="product-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1512428559087-560fa5ceab42?w=900&auto=format&fit=crop" alt="HubMart Starter Gift Card">
+                    </div>
+                    <div class="product-content">
+                        <span class="product-category">Digital Gift Card</span>
+                        <h3 class="product-title">HubMart Starter Gift Card</h3>
+                        <p class="section-subtitle">Perfect for first-time shoppers and quick thank-you gifts.</p>
+                        <div class="product-meta">
+                            <span class="product-price">$25.00</span>
+                            <button class="add-btn" onclick="addToCart('HubMart Starter Gift Card', 25.00, 'https://images.unsplash.com/photo-1512428559087-560fa5ceab42?w=900&auto=format&fit=crop')">
+                                <i data-lucide="plus" class="btn-icon"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?w=900&auto=format&fit=crop" alt="Celebration Gold Gift Card">
+                    </div>
+                    <div class="product-content">
+                        <span class="product-category">Premium Boxed Card</span>
+                        <h3 class="product-title">Celebration Gold Gift Card</h3>
+                        <p class="section-subtitle">Luxury presentation packaging for birthdays and milestones.</p>
+                        <div class="product-meta">
+                            <span class="product-price">$50.00</span>
+                            <button class="add-btn" onclick="addToCart('Celebration Gold Gift Card', 50.00, 'https://images.unsplash.com/photo-1513151233558-d860c5398176?w=900&auto=format&fit=crop')">
+                                <i data-lucide="plus" class="btn-icon"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1513885535751-8b9238bd345a?w=900&auto=format&fit=crop" alt="Holiday Family Gift Card">
+                    </div>
+                    <div class="product-content">
+                        <span class="product-category">Seasonal Collection</span>
+                        <h3 class="product-title">Holiday Family Gift Card</h3>
+                        <p class="section-subtitle">Built for festive shopping across home, fashion, and electronics.</p>
+                        <div class="product-meta">
+                            <span class="product-price">$100.00</span>
+                            <button class="add-btn" onclick="addToCart('Holiday Family Gift Card', 100.00, 'https://images.unsplash.com/photo-1513885535751-8b9238bd345a?w=900&auto=format&fit=crop')">
+                                <i data-lucide="plus" class="btn-icon"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=900&auto=format&fit=crop" alt="Corporate Reward Gift Card">
+                    </div>
+                    <div class="product-content">
+                        <span class="product-category">Business Rewards</span>
+                        <h3 class="product-title">Corporate Reward Gift Card</h3>
+                        <p class="section-subtitle">Ideal for employee recognition, referral rewards, and client gifts.</p>
+                        <div class="product-meta">
+                            <span class="product-price">$250.00</span>
+                            <button class="add-btn" onclick="addToCart('Corporate Reward Gift Card', 250.00, 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=900&auto=format&fit=crop')">
+                                <i data-lucide="plus" class="btn-icon"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="gift-section">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Why Customers Use HubMart Gift Cards</h2>
+                    <p class="section-subtitle">Built for speed, flexibility, and better gifting control.</p>
+                </div>
+            </div>
+            <div class="gift-benefits">
+                <div class="gift-benefit-card">
+                    <i data-lucide="send"></i>
+                    <h3 class="product-title">Instant Delivery</h3>
+                    <p class="section-subtitle">Digital codes can be sent immediately after checkout for last-minute gifting.</p>
+                </div>
+                <div class="gift-benefit-card">
+                    <i data-lucide="wallet"></i>
+                    <h3 class="product-title">Flexible Balances</h3>
+                    <p class="section-subtitle">Choose fixed values or combine multiple cards for larger purchases.</p>
+                </div>
+                <div class="gift-benefit-card">
+                    <i data-lucide="shield-check"></i>
+                    <h3 class="product-title">Secure Redemption</h3>
+                    <p class="section-subtitle">Tracked checkout and verified account redemption reduce support friction.</p>
+                </div>
+                <div class="gift-benefit-card">
+                    <i data-lucide="building-2"></i>
+                    <h3 class="product-title">Business Ready</h3>
+                    <p class="section-subtitle">Bulk fulfilment supports employee rewards, promotions, and client appreciation.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="gift-section" id="corporateGifting">
+            <div class="gift-banner">
+                <div>
+                    <h2 class="section-title">Corporate Gifting That Scales</h2>
+                    <p>Need 25, 250, or 2,500 gift cards? HubMart can package branded digital reward drops or physical premium cards for teams, partners, and campaigns.</p>
+                    <a href="#" class="banner-btn" onclick="openHelp()">Talk to Sales</a>
+                </div>
+                <div class="gift-banner-stat">
+                    <strong>48 hrs</strong>
+                    <p class="section-subtitle">Average turnaround for approved bulk gift card requests.</p>
+                    <strong>3 formats</strong>
+                    <p class="section-subtitle">Email codes, printable vouchers, or premium packaged cards.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="mega-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col col-main">
+                    <a href="Index.html" class="logo footer-logo">Hub<span>Mart</span></a>
+                    <p>Your ultimate destination for online shopping. Discover thousands of top-quality products at unbeatable prices.</p>
+                    <div class="social-links">
+                        <a href="#" title="Facebook"><i data-lucide="facebook"></i></a>
+                        <a href="#" title="Twitter"><i data-lucide="twitter"></i></a>
+                        <a href="#" title="LinkedIn"><i data-lucide="linkedin"></i></a>
+                        <a href="#" title="Instagram"><i data-lucide="instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Customer Care</h4>
+                    <ul>
+                        <li><a href="#" onclick="openHelp()">Help Center</a></li>
+                        <li><a href="#">Track Order</a></li>
+                        <li><a href="#">Returns & Refunds</a></li>
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="Customer experience.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>About HubMart</h4>
+                    <ul>
+                        <li><a href="Index.html">Our Story</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Shop With Us</h4>
+                    <ul>
+                        <li><a href="New arrival.html">New Arrivals</a></li>
+                        <li><a href="Todays deals.html">Deal of the Day</a></li>
+                        <li><a href="ready-to-ship.html">Ready to Ship</a></li>
+                        <li><a href="gift-cards.html">Gift Cards</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col col-newsletter">
+                    <h4>Stay Updated</h4>
+                    <p>Receive weekly offers and style news directly in your inbox.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email address">
+                        <button type="submit">Subscribe</button>
+                    </form>
+                    <div class="payment-methods">
+                        <p>Secure Payments via</p>
+                        <div class="payment-icons">
+                            <i data-lucide="credit-card" title="Visa"></i>
+                            <i data-lucide="shield-check" title="Secure Payment"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 HubMart. All rights reserved. | The Joy of Shopping.</p>
+            </div>
+        </div>
+    </footer>
+    <script>
+        const giftHero = document.getElementById('giftHero');
+        const giftSlides = Array.from(document.querySelectorAll('.gift-slide'));
+        const giftDots = Array.from(document.querySelectorAll('.gift-dot'));
+        const giftPrev = document.getElementById('giftPrev');
+        const giftNext = document.getElementById('giftNext');
+        let giftSlideIndex = 0;
+        let giftSlideTimer;
+
+        function renderGiftSlide(index) {
+            giftSlideIndex = (index + giftSlides.length) % giftSlides.length;
+            giftSlides.forEach((slide, slideIndex) => {
+                slide.classList.toggle('active', slideIndex === giftSlideIndex);
+            });
+            giftDots.forEach((dot, dotIndex) => {
+                dot.classList.toggle('active', dotIndex === giftSlideIndex);
+            });
+        }
+
+        function startGiftSlider() {
+            clearInterval(giftSlideTimer);
+            giftSlideTimer = setInterval(() => {
+                renderGiftSlide(giftSlideIndex + 1);
+            }, 5000);
+        }
+
+        giftPrev?.addEventListener('click', () => {
+            renderGiftSlide(giftSlideIndex - 1);
+            startGiftSlider();
+        });
+
+        giftNext?.addEventListener('click', () => {
+            renderGiftSlide(giftSlideIndex + 1);
+            startGiftSlider();
+        });
+
+        giftDots.forEach((dot) => {
+            dot.addEventListener('click', () => {
+                renderGiftSlide(Number(dot.dataset.slideIndex));
+                startGiftSlider();
+            });
+        });
+
+        giftHero?.addEventListener('mouseenter', () => clearInterval(giftSlideTimer));
+        giftHero?.addEventListener('mouseleave', startGiftSlider);
+
+        renderGiftSlide(0);
+        startGiftSlider();
+    </script>
+</body>
+
+</html>
